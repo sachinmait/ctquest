@@ -1,3 +1,5 @@
+> Latest assessment repair: 66/66 automated tests, 177 prediction options and 174 worksheet choice options explicitly tested. See [ASSESSMENT-REPAIR.md](ASSESSMENT-REPAIR.md). Browser verification of repaired deployment is pending.
+
 # CT Quest — Product refinement test report
 
 **20 December 2026 | Release candidate.** Prior release results are historical, not evidence for this redesign.

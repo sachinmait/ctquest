@@ -2,8 +2,8 @@
   "missionId": "G6-U3-M3",
   "lessonVersion": 1,
   "title": "AI Ethics Charter",
-  "scenario": "Write a classroom AI ethics charter with clear rules you and your classmates can follow.",
-  "objective": "An ethics rule should describe an action people can follow.",
+  "scenario": "Bring together privacy, fairness, fact-checking, academic honesty, and human oversight. Draft your editable 5-Rule Classroom AI Ethics Charter; complete with clear reasons and concrete examples; ready for classroom discussion and A4 display.",
+  "objective": "Synthesise privacy, fairness, truthfulness, attribution, and human oversight into an actionable 5-rule Classroom AI Ethics Charter.",
   "companion": "Tara",
   "connect": {
     "story": "A great charter isn't a vague poster full of buzzwords; each rule names a clear civic value, explains WHY it matters, and gives a concrete classroom example everyone can follow.",
@@ -23,7 +23,9 @@
         "text": "'Trust every score above 80% automatically.'"
       }
     ],
-    "predictionNote": "Concrete and verifiable. Good ethics rules tell people exactly what action to take and why."
+    "predictionNote": "Concrete and verifiable. Good ethics rules tell people exactly what action to take and why.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "A useful charter rule describes an action that classmates can check and follow."
   },
   "offline": {
     "summary": "Collaborate as a class to vote on and adopt 5 Classroom AI Ethics Charter rules, signing or displaying the agreed class norms (using anonymous class name 'Grade 6 Section A' if posted publicly).",
@@ -159,7 +161,7 @@
       "suggestedSteps": [
         {
           "id": "ch-1",
-          "label": "Rule 1 (Privacy): Use anonymous aggregate data; never upload student PII",
+          "label": "Rule 1 (Privacy): Use non-identifying aggregate data; never upload student PII",
           "icon": "check"
         },
         {
@@ -206,12 +208,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "AI Ethics Charter",
-    "explanation": "An ethics rule should describe an action people can follow.",
-    "everydayExample": "Turn broad values into practical classroom actions. Privacy means keeping unnecessary personal information out of tools.",
-    "keyRule": "An ethics rule should describe an action people can follow."
+    "conceptTitle": "Core Concept: AI Ethics Charter",
+    "explanation": "A great charter isn't a vague poster full of buzzwords; each rule names a clear civic value, explains WHY it matters, and gives a concrete classroom example everyone can follow.",
+    "everydayExample": "Bring together privacy, fairness, fact-checking, academic honesty, and human oversight. Draft your editable 5-Rule Classroom AI Ethics Charter; complete with clear reasons and concrete examples; ready for classroom discussion and A4 display.",
+    "keyRule": "Concrete and verifiable. Good ethics rules tell people exactly what action to take and why."
   },
   "workedExample": {
+    "title": "Worked Example: AI Ethics Charter",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Synthesise privacy, fairness, truthfulness, attribution, and human oversight into an actionable 5-rule Classroom AI Ethics Charter.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Concrete and verifiable. Good ethics rules tell people exactly what action to take and why.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Connect each numbered pillar on the left to the concrete action that puts it into practice.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Rules for an AI club",
     "summary": "Turn broad values into practical classroom actions.",
     "steps": [

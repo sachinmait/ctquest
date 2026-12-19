@@ -2,8 +2,8 @@
   "missionId": "G6-U1-M1",
   "lessonVersion": 1,
   "title": "Pixel Matrices and Edges",
-  "scenario": "Explore how a computer finds an edge by comparing brightness values in a grid of pixels.",
-  "objective": "A filter calculates local differences; it does not recognise a whole object by itself.",
+  "scenario": "How does computer vision spot an edge inside an image without human eyes? Slide a real 3×3 mathematical edge kernel across a 5×5 numeric pixel grid and inspect every multiply-and-add output.",
+  "objective": "Modify pixel brightness matrices, apply 3×3 edge-detection convolution filters, and interpret numeric edge responses on uniform vs. boundary regions.",
   "companion": "Binni",
   "connect": {
     "story": "To a computer, a photograph is just a grid (matrix) of brightness numbers. Early vision layers slide small 3×3 weight grids called filters (kernels) across pixels; uniform areas cancel to 0, while sharp borders light up with large positive or negative sums.",
@@ -23,7 +23,9 @@
         "text": "99 — because uniform gray is the sharpest edge."
       }
     ],
-    "predictionNote": "Correct. Flat, uniform regions cancel out to 0 so edge filters isolate only brightness changes."
+    "predictionNote": "Correct. Flat, uniform regions cancel out to 0 so edge filters isolate only brightness changes.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Multiply the identical pixels by their weights. Compare the sum of the negative and positive weights."
   },
   "offline": {
     "summary": "Work in pairs with 5×5 squared digit grids (e.g., a vertical bar or L-shape in 0s and 9s); slide a cut-out 3×3 paper window across the grid and compute two output cells by hand.",
@@ -301,12 +303,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Pixel Matrices and Edges",
-    "explanation": "A filter calculates local differences; it does not recognise a whole object by itself.",
-    "everydayExample": "See how a small filter responds to a sharp change. A row of brightness values 20, 20, 20 has no sudden change.",
-    "keyRule": "A filter calculates local differences; it does not recognise a whole object by itself."
+    "conceptTitle": "Core Concept: Pixel Matrices and Edges",
+    "explanation": "To a computer, a photograph is just a grid (matrix) of brightness numbers. Early vision layers slide small 3×3 weight grids called filters (kernels) across pixels; uniform areas cancel to 0, while sharp borders light up with large positive or negative sums.",
+    "everydayExample": "How does computer vision spot an edge inside an image without human eyes? Slide a real 3×3 mathematical edge kernel across a 5×5 numeric pixel grid and inspect every multiply-and-add output.",
+    "keyRule": "Correct. Flat, uniform regions cancel out to 0 so edge filters isolate only brightness changes."
   },
   "workedExample": {
+    "title": "Worked Example: Pixel Matrices and Edges",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Modify pixel brightness matrices, apply 3×3 edge-detection convolution filters, and interpret numeric edge responses on uniform vs. boundary regions.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Flat, uniform regions cancel out to 0 so edge filters isolate only brightness changes.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Look at what happens when Left = 0 and Right = 9 versus when Left = 9 and Right = 9.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Find a bright-dark edge",
     "summary": "See how a small filter responds to a sharp change.",
     "steps": [

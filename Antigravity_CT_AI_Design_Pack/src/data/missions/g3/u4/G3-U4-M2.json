@@ -2,8 +2,8 @@
   "missionId": "G3-U4-M2",
   "lessonVersion": 1,
   "title": "Do Robots Have Feelings?",
-  "scenario": "Kiko is comparing a friend, a pet and a talking speaker. Do machines really have feelings?",
-  "objective": "A machine's words or smile do not prove it has feelings.",
+  "scenario": "Kiko is comparing a classmate, a friendly pet dog, and a talking smart speaker. Help separate real living feelings from programmed machine replies.",
+  "objective": "Recognise that computers, robots, and voice assistants follow human-written code and do not have real feelings, consciousness, or friendships.",
   "companion": "Kiko",
   "connect": {
     "story": "A voice assistant can say 'Good morning.' or 'I am happy to help.' in a cheerful voice; but does it actually FEEL happy inside? Let's check carefully.",
@@ -23,7 +23,9 @@
         "text": "The speaker is secretly a living pet."
       }
     ],
-    "predictionNote": "True. Machines play programmed words and sounds; only living beings like classmates and pets truly feel joy, sadness, or hunger."
+    "predictionNote": "True. Machines play programmed words and sounds; only living beings like classmates and pets truly feel joy, sadness, or hunger.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Does a device have feelings, or does it play words according to instructions?"
   },
   "offline": {
     "summary": "Roleplay in groups of three: a Classmate, a Pet Dog, and a Programmed Speaker following a paper script card. Notice how only the human and pet truly feel.",
@@ -68,7 +70,7 @@
       "id": "q1",
       "step": "play",
       "type": "choice",
-      "prompt": "A talking simple robot says 'Ouch.' when dropped. Does the robot actually feel pain?",
+      "prompt": "A talking toy robot says 'Ouch.' when dropped. Does the robot actually feel pain?",
       "options": [
         {
           "id": "a",
@@ -251,12 +253,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Do Robots Have Feelings?",
-    "explanation": "A machine's words or smile do not prove it has feelings.",
-    "everydayExample": "Can a smiling simple really feel happy? A simple plays a laugh when a button is pressed.",
-    "keyRule": "A machine's words or smile do not prove it has feelings."
+    "conceptTitle": "Core Concept: Do Robots Have Feelings?",
+    "explanation": "A voice assistant can say 'Good morning.' or 'I am happy to help.' in a cheerful voice; but does it actually FEEL happy inside? Let's check carefully.",
+    "everydayExample": "Kiko is comparing a classmate, a friendly pet dog, and a talking smart speaker. Help separate real living feelings from programmed machine replies.",
+    "keyRule": "True. Machines play programmed words and sounds; only living beings like classmates and pets truly feel joy, sadness, or hunger."
   },
   "workedExample": {
+    "title": "Worked Example: Do Robots Have Feelings?",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Recognise that computers, robots, and voice assistants follow human-written code and do not have real feelings, consciousness, or friendships.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "True. Machines play programmed words and sounds; only living beings like classmates and pets truly feel joy, sadness, or hunger.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Remember Input → Process → Output: a bump sensor triggers a recorded sound.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "The smiling toy",
     "summary": "Can a smiling toy really feel happy?",
     "steps": [

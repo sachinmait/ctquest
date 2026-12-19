@@ -6,3 +6,8 @@ Read root AGENTS.md and nested AGENTS.md, then docs/PRODUCT-REFINEMENT.md. The s
 - Every objective check must reflect actual computation or task completion. Open responses and community evidence need human review; no fictitious observations or training.
 - Run full browser QA and update docs/PRODUCT-REFINEMENT.md with actual results before deployment. Do not claim passing where tests were unavailable. Add screenshots for desktop, 390px, 320px, 200% zoom and real device when available.
 - Do not deploy from an automated coding session unless explicitly authorised.
+
+## Content and assessment preservation (mandatory)
+- Treat the original instructional fields in all 59 mission configs as canonical. Do not shorten, replace or remove original scenarios, learning goals, concept explanations, worked examples, teacher/offline guidance, questions, answer keys, artifacts or evidence. New child-friendly examples and summaries must be additive, never destructive.
+- Read docs/ASSESSMENT-REPAIR.md. Always run the assessment regression tests. Verify both correct and incorrect options, and correct-to-incorrect edits. Never show a success banner or mark a step complete merely because an option was selected. Do not award automated mastery for human-review tasks.
+- Before release run actual browser-based tests of complex engines and confirm assessment feedback independently. Do not claim real-browser results from jsdom.

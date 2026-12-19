@@ -2,8 +2,8 @@
   "missionId": "G5-U2-M2",
   "lessonVersion": 1,
   "title": "Data Cleaning Lab",
-  "scenario": "A school data table has missing, impossible and repeated readings. Find and explain the problems.",
-  "objective": "Keep the raw data and explain every cleaning decision.",
+  "scenario": "Our 10-day classroom audit CSV (sample-data.csv) has real-world data flaws: a blank measurement, an impossible 500°C typo, an exact duplicate row, AND a legitimately hot afternoon. Clean the data honestly without erasing real facts.",
+  "objective": "Audit raw CSV records without mutating source data, flag missing/impossible/duplicate rows accurately, preserve explainable high extremes, and compare before/after averages.",
   "companion": "Nila",
   "connect": {
     "story": "One single typo like 500°C can pull a classroom's average temperature from 30.9°C up to 73.7°C. Yet blindly deleting every high number can hide real heatwaves; so data scientists inspect every anomaly carefully.",
@@ -23,7 +23,9 @@
         "text": "Change 35°C to 500°C."
       }
     ],
-    "predictionNote": "Great scientific integrity. Keep realistic extremes and only flag or remove verified errors, blanks, or duplicates."
+    "predictionNote": "Great scientific integrity. Keep realistic extremes and only flag or remove verified errors, blanks, or duplicates.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "A high value is not necessarily an error. Think about the temperature and whether the measurement is plausible."
   },
   "offline": {
     "summary": "Review a printed sample audit sheet in pairs: circle missing blanks, cross-check impossible values against physical classroom limits, spot repeated days, and debate whether Day 6 (35°C) is valid.",
@@ -215,12 +217,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Data Cleaning Lab",
-    "explanation": "Keep the raw data and explain every cleaning decision.",
-    "everydayExample": "Check measurements without losing the original records. Monday 12 L, Tuesday blank, Wednesday 16 L.",
-    "keyRule": "Keep the raw data and explain every cleaning decision."
+    "conceptTitle": "Core Concept: Data Cleaning Lab",
+    "explanation": "One single typo like 500°C can pull a classroom's average temperature from 30.9°C up to 73.7°C. Yet blindly deleting every high number can hide real heatwaves; so data scientists inspect every anomaly carefully.",
+    "everydayExample": "Our 10-day classroom audit CSV (sample-data.csv) has real-world data flaws: a blank measurement, an impossible 500°C typo, an exact duplicate row, AND a legitimately hot afternoon. Clean the data honestly without erasing real facts.",
+    "keyRule": "Great scientific integrity. Keep realistic extremes and only flag or remove verified errors, blanks, or duplicates."
   },
   "workedExample": {
+    "title": "Worked Example: Data Cleaning Lab",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Audit raw CSV records without mutating source data, flag missing/impossible/duplicate rows accurately, preserve explainable high extremes, and compare before/after averages.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Great scientific integrity. Keep realistic extremes and only flag or remove verified errors, blanks, or duplicates.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Ask: Did the classroom really use 0 fan minutes on a 31°C day, or did someone just forget to write the number?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Clean a water table",
     "summary": "Check measurements without losing the original records.",
     "steps": [

@@ -2,8 +2,8 @@
   "missionId": "G6-U2-M2",
   "lessonVersion": 1,
   "title": "AI Fact-Checker Lab",
-  "scenario": "Check fictional AI claims against the provided reference sources. Which are supported, contradicted or not yet verified?",
-  "objective": "A claim needs relevant evidence; missing evidence is not the same as contradiction.",
+  "scenario": "A fictional AI summary drafted four claims for a school science-and-civics newsletter; some match verified reference cards, one is a classic hallucinated contradiction, and one cannot be confirmed at all. Audit every claim with exact source citations.",
+  "objective": "Cross-check AI-generated claims against reviewed local reference sources, classify Supported vs. Contradicted vs. Insufficient Evidence accurately, and cite exact source IDs.",
   "companion": "Nila",
   "connect": {
     "story": "Great fact-checkers NEVER guess. When a reviewed reference proves a claim true, cite it; when a source directly refutes it, mark Contradicted; and when NO verified source confirms or denies it, honestly mark 'Insufficient Evidence'.",
@@ -23,7 +23,9 @@
         "text": "Invent a fake page number to back it up."
       }
     ],
-    "predictionNote": "Correct. Admitting 'Insufficient Evidence' stops unverified claims from spreading."
+    "predictionNote": "Correct. Admitting 'Insufficient Evidence' stops unverified claims from spreading.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Absence of supporting evidence is not permission to invent evidence or accept the claim."
   },
   "offline": {
     "summary": "Compare 3 printed AI-style summary sentences against your approved classroom science or social studies textbook, underlining the exact page/paragraph that confirms, contradicts, or leaves a claim unverified.",
@@ -232,12 +234,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "AI Fact-Checker Lab",
-    "explanation": "A claim needs relevant evidence; missing evidence is not the same as contradiction.",
-    "everydayExample": "Use source evidence rather than confident wording. A story claims a club meets on Fridays.",
-    "keyRule": "A claim needs relevant evidence; missing evidence is not the same as contradiction."
+    "conceptTitle": "Core Concept: AI Fact-Checker Lab",
+    "explanation": "Great fact-checkers NEVER guess. When a reviewed reference proves a claim true, cite it; when a source directly refutes it, mark Contradicted; and when NO verified source confirms or denies it, honestly mark 'Insufficient Evidence'.",
+    "everydayExample": "A fictional AI summary drafted four claims for a school science-and-civics newsletter; some match verified reference cards, one is a classic hallucinated contradiction, and one cannot be confirmed at all. Audit every claim with exact source citations.",
+    "keyRule": "Correct. Admitting 'Insufficient Evidence' stops unverified claims from spreading."
   },
   "workedExample": {
+    "title": "Worked Example: AI Fact-Checker Lab",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Cross-check AI-generated claims against reviewed local reference sources, classify Supported vs. Contradicted vs. Insufficient Evidence accurately, and cite exact source IDs.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Admitting 'Insufficient Evidence' stops unverified claims from spreading.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Ask: Did the textbook explicitly say the opposite, OR did the textbook simply not mention that detail?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Check a fictional claim",
     "summary": "Use source evidence rather than confident wording.",
     "steps": [

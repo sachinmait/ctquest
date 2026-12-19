@@ -2,8 +2,8 @@
   "missionId": "G3-U3-M4",
   "lessonVersion": 1,
   "title": "Smart Device Design",
-  "scenario": "Invent a helpful smart school bag or plant pot. Choose signals, rules and actions.",
-  "objective": "A smart device needs an input, a rule and an output.",
+  "scenario": "Unit 3.3 Project. Design a 'Smart School Bag' or 'Smart Plant Pot' by pairing sensors, rules, and outputs; plus two test cases.",
+  "objective": "Design a labelled smart school bag or plant pot with clear Input → Process → Output rules and testable scenarios.",
   "companion": "Binni",
   "connect": {
     "story": "Inventors design devices to solve everyday school needs; like reminding you when a water bottle is missing or when a classroom plant pot gets dry.",
@@ -23,7 +23,9 @@
         "text": "A paintbrush"
       }
     ],
-    "predictionNote": "Correct. A soil moisture sensor measures dryness (Input), and a light or chime warns students (Output)."
+    "predictionNote": "Correct. A soil moisture sensor measures dryness (Input), and a light or chime warns students (Output).",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Which part can measure how much water is present in the soil, rather than give a warning?"
   },
   "offline": {
     "summary": "Sketch your Smart School Bag or Smart Plant Pot on paper with coloured arrows labelling every Input Sensor, Processing Rule, and Output Part.",
@@ -265,12 +267,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Smart Device Design",
-    "explanation": "A smart device needs an input, a rule and an output.",
-    "everydayExample": "Design a device that can react to darkness. A light sensor measures how bright a room is.",
-    "keyRule": "A smart device needs an input, a rule and an output."
+    "conceptTitle": "Core Concept: Smart Device Design",
+    "explanation": "Inventors design devices to solve everyday school needs; like reminding you when a water bottle is missing or when a classroom plant pot gets dry.",
+    "everydayExample": "Unit 3.3 Project. Design a 'Smart School Bag' or 'Smart Plant Pot' by pairing sensors, rules, and outputs; plus two test cases.",
+    "keyRule": "Correct. A soil moisture sensor measures dryness (Input), and a light or chime warns students (Output)."
   },
   "workedExample": {
+    "title": "Worked Example: Smart Device Design",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Design a labelled smart school bag or plant pot with clear Input → Process → Output rules and testable scenarios.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. A soil moisture sensor measures dryness (Input), and a light or chime warns students (Output).",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Remember the IPO model from Unit 3.3.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A helpful night light",
     "summary": "Design a device that can react to darkness.",
     "steps": [

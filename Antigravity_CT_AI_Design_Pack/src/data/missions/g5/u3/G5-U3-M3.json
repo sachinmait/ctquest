@@ -2,8 +2,8 @@
   "missionId": "G5-U3-M3",
   "lessonVersion": 1,
   "title": "Stress Testing",
-  "scenario": "Find out whether a trained model works as well with darker or altered pictures as with clear ones.",
-  "objective": "Stress tests reveal weaknesses that normal tests may miss.",
+  "scenario": "A classifier looks great on bright, clean desks; until lighting dims or backgrounds darken. Stress-test a bright-only Paper vs. Plastic model on clear vs. dim/altered conditions, log failures, and see what improves robustness.",
+  "objective": "Compare held-out accuracy across clear vs. dim/altered stress conditions, analyse nearest-neighbour failure causes, and compile a Train-Test Stress Test Report.",
   "companion": "Binni",
   "connect": {
     "story": "In real engineering, you never stop after the first high accuracy score. Stress testing deliberately tests harder lighting, dim shadows, and darker backgrounds to expose fragile models before they fail in the real world.",
@@ -23,7 +23,9 @@
         "text": "Lighting changes never affect pixel features."
       }
     ],
-    "predictionNote": "Correct. Changing lighting shifts the underlying pixel numbers; so training data needs realistic lighting coverage."
+    "predictionNote": "Correct. Changing lighting shifts the underlying pixel numbers; so training data needs realistic lighting coverage.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "The classifier compares numerical pixel features. Think about what happens to those values when light changes."
   },
   "offline": {
     "summary": "Place classroom paper and plastic objects first on a bright white sheet and then on a dark shaded folder (without filming people); note how shadows change perceived brightness and contrast.",
@@ -112,7 +114,7 @@
         "questionOptions": [
           {
             "id": "a",
-            "text": "Add representative dim-shade training examples to the training split and re-evaluate on the locked separate test set."
+            "text": "Add representative dim-shade training examples to the training split and re-evaluate on the locked disjoint test set."
           },
           {
             "id": "b",
@@ -206,12 +208,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Stress Testing",
-    "explanation": "Stress tests reveal weaknesses that normal tests may miss.",
-    "everydayExample": "Find where a trained system makes more mistakes. Suppose 8 of 10 clear shapes are classified correctly.",
-    "keyRule": "Stress tests reveal weaknesses that normal tests may miss."
+    "conceptTitle": "Core Concept: Stress Testing",
+    "explanation": "In real engineering, you never stop after the first high accuracy score. Stress testing deliberately tests harder lighting, dim shadows, and darker backgrounds to expose fragile models before they fail in the real world.",
+    "everydayExample": "A classifier looks great on bright, clean desks; until lighting dims or backgrounds darken. Stress-test a bright-only Paper vs. Plastic model on clear vs. dim/altered conditions, log failures, and see what improves robustness.",
+    "keyRule": "Correct. Changing lighting shifts the underlying pixel numbers; so training data needs realistic lighting coverage."
   },
   "workedExample": {
+    "title": "Worked Example: Stress Testing",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Compare held-out accuracy across clear vs. dim/altered stress conditions, analyse nearest-neighbour failure causes, and compile a Train-Test Stress Test Report.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Changing lighting shifts the underlying pixel numbers; so training data needs realistic lighting coverage.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "If a school recycling kiosk sits in a shaded hallway, which number matters most; the bright-desk score or the dim-shade score?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Test a shape classifier in poor light",
     "summary": "Find where a trained system makes more mistakes.",
     "steps": [

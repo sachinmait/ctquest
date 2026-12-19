@@ -2,8 +2,8 @@
   "missionId": "G3-U2-M1",
   "lessonVersion": 1,
   "title": "Attribute Hunt",
-  "scenario": "Binni has leaves, seeds and stones from the schoolyard. Can you sort them in different ways?",
-  "objective": "One clear rule at a time makes sorting fair.",
+  "scenario": "Binni gathered fallen neem leaves, mango leaves, tamarind seeds, and pebbles from the schoolyard. Help sort them by shared attributes; then switch the sorting rule.",
+  "objective": "Group natural and classroom objects by a chosen attribute (shape, texture, or living/non-living) and show how changing the rule changes the groups.",
   "companion": "Binni",
   "connect": {
     "story": "An attribute is a property you can observe; like colour, shape, size, or texture. The same pile of objects can be sorted in more than one helpful way.",
@@ -23,7 +23,9 @@
         "text": "Only pebbles can be sorted."
       }
     ],
-    "predictionNote": "Exactly. Sorting depends on which attribute rule you pick."
+    "predictionNote": "Exactly. Sorting depends on which attribute rule you pick.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "A smooth green leaf and a rough green leaf share a colour but not a texture. Could their groups change?"
   },
   "offline": {
     "summary": "Collect 8–10 safe fallen leaves, dry seeds, or classroom items (buttons, crayons, erasers). Sort them on a desk by one attribute, then re-sort by a second attribute.",
@@ -420,12 +422,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Attribute Hunt",
-    "explanation": "One clear rule at a time makes sorting fair.",
-    "everydayExample": "Can you sort a collection in more than one way? A smooth stone and a smooth shell feel alike.",
-    "keyRule": "One clear rule at a time makes sorting fair."
+    "conceptTitle": "Core Concept: Attribute Hunt",
+    "explanation": "An attribute is a property you can observe; like colour, shape, size, or texture. The same pile of objects can be sorted in more than one helpful way.",
+    "everydayExample": "Binni gathered fallen neem leaves, mango leaves, tamarind seeds, and pebbles from the schoolyard. Help sort them by shared attributes; then switch the sorting rule.",
+    "keyRule": "Exactly. Sorting depends on which attribute rule you pick."
   },
   "workedExample": {
+    "title": "Worked Example: Attribute Hunt",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Group natural and classroom objects by a chosen attribute (shape, texture, or living/non-living) and show how changing the rule changes the groups.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exactly. Sorting depends on which attribute rule you pick.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about what your eyes or fingers notice about a leaf or pebble.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Sort a picnic basket",
     "summary": "Can you sort a collection in more than one way?",
     "steps": [

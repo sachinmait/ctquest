@@ -177,6 +177,34 @@ export function computeMissionProgress(
   };
 }
 
+/**
+ * Clear a stale successful MCQ record only when the currently saved option
+ * demonstrably does not match the original answer key. Do not delete answers.
+ */
+export function reconcileChoiceChecks(envelope: ProgressEnvelope, getConfig: (id: string) => MissionLessonConfig | undefined | null): ProgressEnvelope {
+  const drafts = { ...envelope.drafts };
+  const progress = { ...envelope.progress };
+  let changed = false;
+  for (const [id, draft] of Object.entries(drafts)) {
+    const config = getConfig(id);
+    if (!config || !draft?.checks || !draft?.answers) continue;
+    const invalid = config.worksheet.filter(task => task.type === 'choice' &&
+      draft.checks[task.id]?.passed && draft.answers[task.id] !== task.answerId);
+    if (!invalid.length) continue;
+    const checks = { ...draft.checks };
+    const replaySolvedIndependent = { ...draft.replaySolvedIndependent };
+    for (const task of invalid) {
+      delete checks[task.id];
+      delete replaySolvedIndependent[task.id];
+    }
+    const repaired = {...draft, checks, replaySolvedIndependent, teacherReviewed:false};
+    drafts[id] = repaired;
+    progress[id] = computeMissionProgress(repaired, config);
+    changed = true;
+  }
+  return changed ? {...envelope, drafts, progress} : envelope;
+}
+
 export function createDefaultEnvelope(guestMode = false): ProgressEnvelope {
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,

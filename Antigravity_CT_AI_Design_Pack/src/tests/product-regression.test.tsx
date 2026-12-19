@@ -14,7 +14,7 @@ describe('Product release regression', () => {
     for (const mission of all) {
       const cfg=getMissionLessonConfig(mission.id)!;
       expect(cfg.workedExample?.steps.length, mission.id).toBeGreaterThanOrEqual(3);
-      expect(cfg.workedExample?.steps[0]?.label, mission.id).not.toMatch(/Identify the goal/);
+      expect((cfg.practiceExample ?? cfg.workedExample)?.steps[0]?.label, mission.id).not.toMatch(/Identify the goal/);
       for(const t of cfg.worksheet) if(t.type === 'reorder') {
         expect(t.cards.every(c=>typeof c.text==='string' && c.text.trim()), mission.id).toBe(true);
       }

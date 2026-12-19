@@ -23,7 +23,9 @@
         "text": "The rock moves out of the way."
       }
     ],
-    "predictionNote": "Exactly. Machines do not guess around obstacles unless our instructions steer around them."
+    "predictionNote": "Exactly. Machines do not guess around obstacles unless our instructions steer around them.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Trace one step to the right from the start. Which square would you reach?"
   },
   "offline": {
     "summary": "Build a taped or chalk floor grid in a clear classroom area and guide a partner acting as a 'robot' (with eyes open for safety!) using spoken or paper arrow cards.",

@@ -23,7 +23,9 @@
         "text": "Order never matters in a recipe."
       }
     ],
-    "predictionNote": "Correct. Some steps have strict prerequisites (glass before water), while other steps (like adding lemon or sugar) can be swapped safely."
+    "predictionNote": "Correct. Some steps have strict prerequisites (glass before water), while other steps (like adding lemon or sugar) can be swapped safely.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Imagine an empty glass and a spoon. What must be inside the glass before stirring can mix a drink?"
   },
   "offline": {
     "summary": "Away from the screen, work with a partner using six paper recipe cards to test which steps can swap and which cannot.",

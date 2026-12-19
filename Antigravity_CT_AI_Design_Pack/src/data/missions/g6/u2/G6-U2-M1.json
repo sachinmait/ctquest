@@ -2,8 +2,8 @@
   "missionId": "G6-U2-M1",
   "lessonVersion": 1,
   "title": "Next-Word Prediction",
-  "scenario": "Count how often words follow other words, then try predicting the next word using those counts.",
-  "objective": "Word likelihood measures patterns, not whether a statement is true.",
+  "scenario": "How do text generators write fluent sentences; and why can they still invent fake facts ('hallucinations')? Inspect our corpus-derived next-word frequency table (exact 3:1 ratio!) and sample next words using seeded probability.",
+  "objective": "Count corpus next-word transitions, interpret exact percentage shares (e.g., 3:1 = 75% vs 25%), sample with seeded probability, and explain why plausible wording is not verified truth.",
   "companion": "Nila",
   "connect": {
     "story": "This lab is an EXPLICITLY SIMPLIFIED word-frequency game; NOT a large language model (LLM) and NOT a thinking mind. Yet it illustrates one core truth about generative text AI: predicting likely next tokens optimises for fluency, NOT factual verification.",
@@ -23,7 +23,9 @@
         "text": "'shines' = 100% because 'sets' never counts."
       }
     ],
-    "predictionNote": "Correct. 3 out of 4 occurrences = 75%, and 1 out of 4 = 25%."
+    "predictionNote": "Correct. 3 out of 4 occurrences = 75%, and 1 out of 4 = 25%.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "There are four follow-on occurrences in total. Divide each word frequency by four."
   },
   "offline": {
     "summary": "Play the Classroom Dice/Slip Next-Word Game: write 3 slips saying 'shines' and 1 slip saying 'sets' into an envelope labelled 'sun'; draw with replacement 8 times to experience 3:1 probabilistic continuation.",
@@ -205,12 +207,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Next-Word Prediction",
-    "explanation": "Word likelihood measures patterns, not whether a statement is true.",
-    "everydayExample": "Use a small text collection to predict the next word. Suppose 'I like' is followed by 'mangoes' three times and 'apples' once.",
-    "keyRule": "Word likelihood measures patterns, not whether a statement is true."
+    "conceptTitle": "Core Concept: Next-Word Prediction",
+    "explanation": "This lab is an EXPLICITLY SIMPLIFIED word-frequency game; NOT a large language model (LLM) and NOT a thinking mind. Yet it illustrates one core truth about generative text AI: predicting likely next tokens optimises for fluency, NOT factual verification.",
+    "everydayExample": "How do text generators write fluent sentences; and why can they still invent fake facts ('hallucinations')? Inspect our corpus-derived next-word frequency table (exact 3:1 ratio!) and sample next words using seeded probability.",
+    "keyRule": "Correct. 3 out of 4 occurrences = 75%, and 1 out of 4 = 25%."
   },
   "workedExample": {
+    "title": "Worked Example: Next-Word Prediction",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Count corpus next-word transitions, interpret exact percentage shares (e.g., 3:1 = 75% vs 25%), sample with seeded probability, and explain why plausible wording is not verified truth.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. 3 out of 4 occurrences = 75%, and 1 out of 4 = 25%.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Fluency (sounding smooth) and accuracy (matching real-world facts) are two different things.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Predict a sentence",
     "summary": "Use a small text collection to predict the next word.",
     "steps": [

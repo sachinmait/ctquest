@@ -2,8 +2,8 @@
   "missionId": "G4-U1-M1",
   "lessonVersion": 1,
   "title": "Power of Loops",
-  "scenario": "Binni wrote the same dance steps again and again. Can a repeat loop make the instructions shorter?",
-  "objective": "A repeat loop saves instructions without changing their order.",
+  "scenario": "Binni wrote 12 repeated dance steps by hand. Help shorten repeated clapping and tapping steps into a single clean Repeat 4 loop and compare the traces.",
+  "objective": "Compress repeated actions into a Repeat loop and verify that Repeat 4 produces the exact same trace as writing the steps 4 times.",
   "companion": "Binni",
   "connect": {
     "story": "In math, 3 + 3 + 3 + 3 is shortened to 4 × 3. In programming, repeating the same steps 4 times is shortened to a Repeat 4 loop.",
@@ -23,7 +23,9 @@
         "text": "Only 3 actions total."
       }
     ],
-    "predictionNote": "Exact. 4 repeats × 3 steps = 12 total actions, written with just 3 blocks inside one loop."
+    "predictionNote": "Exact. 4 repeats × 3 steps = 12 total actions, written with just 3 blocks inside one loop.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Count the actions inside one repeat, then multiply by the number of repeats."
   },
   "offline": {
     "summary": "Clap and tap a 12-beat classroom rhythm (Clap–Clap–Tap × 4), then write both the long 12-step version and the short 'Repeat 4 [Clap, Clap, Tap]' version on paper.",
@@ -292,12 +294,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Power of Loops",
-    "explanation": "A repeat loop saves instructions without changing their order.",
-    "everydayExample": "Shorten a dance routine without changing it. Clap, spin, clap, spin, clap, spin.",
-    "keyRule": "A repeat loop saves instructions without changing their order."
+    "conceptTitle": "Core Concept: Power of Loops",
+    "explanation": "In math, 3 + 3 + 3 + 3 is shortened to 4 × 3. In programming, repeating the same steps 4 times is shortened to a Repeat 4 loop.",
+    "everydayExample": "Binni wrote 12 repeated dance steps by hand. Help shorten repeated clapping and tapping steps into a single clean Repeat 4 loop and compare the traces.",
+    "keyRule": "Exact. 4 repeats × 3 steps = 12 total actions, written with just 3 blocks inside one loop."
   },
   "workedExample": {
+    "title": "Worked Example: Power of Loops",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Compress repeated actions into a Repeat loop and verify that Repeat 4 produces the exact same trace as writing the steps 4 times.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. 4 repeats × 3 steps = 12 total actions, written with just 3 blocks inside one loop.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Compare writing 12 identical cards versus 1 Repeat 4 card wrapping 3 actions.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A dance loop",
     "summary": "Shorten a dance routine without changing it.",
     "steps": [

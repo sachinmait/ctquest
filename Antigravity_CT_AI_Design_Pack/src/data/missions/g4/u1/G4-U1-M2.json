@@ -2,8 +2,8 @@
   "missionId": "G4-U1-M2",
   "lessonVersion": 1,
   "title": "If-Then-Else in Daily Life",
-  "scenario": "The monsoon clouds are coming. Help Tara decide what to take on a rainy day and a sunny day.",
-  "objective": "Test both the true and false paths of an if-else rule.",
+  "scenario": "Monsoon clouds are rolling in. Help Tara write an If-Then-Else weather rule (If raining → take umbrella, Else → wear sun cap) and verify BOTH paths.",
+  "objective": "Construct If-Then-Else conditional logic and test both True and False branches systematically.",
   "companion": "Tara",
   "connect": {
     "story": "In daily life our choices change with conditions: IF it is raining, THEN carry an umbrella, ELSE wear a sun cap. Both branches must be tested.",
@@ -23,7 +23,9 @@
         "text": "Zero test cases needed."
       }
     ],
-    "predictionNote": "Exact. Always test both TRUE and FALSE so a hidden bug cannot hide in the Else branch."
+    "predictionNote": "Exact. Always test both TRUE and FALSE so a hidden bug cannot hide in the Else branch.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Imagine one rainy day and one sunny day. Do they take the same path through the rule?"
   },
   "offline": {
     "summary": "Roleplay weather and schoolyard If-Then-Else decision cards in pairs: one student flips a 'TRUE/FALSE' condition card while the other follows the exact branch.",
@@ -281,12 +283,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "If-Then-Else in Daily Life",
-    "explanation": "Test both the true and false paths of an if-else rule.",
-    "everydayExample": "Write a rule with two possible actions. Is the ground wet?",
-    "keyRule": "Test both the true and false paths of an if-else rule."
+    "conceptTitle": "Core Concept: If-Then-Else in Daily Life",
+    "explanation": "In daily life our choices change with conditions: IF it is raining, THEN carry an umbrella, ELSE wear a sun cap. Both branches must be tested.",
+    "everydayExample": "Monsoon clouds are rolling in. Help Tara write an If-Then-Else weather rule (If raining → take umbrella, Else → wear sun cap) and verify BOTH paths.",
+    "keyRule": "Exact. Always test both TRUE and FALSE so a hidden bug cannot hide in the Else branch."
   },
   "workedExample": {
+    "title": "Worked Example: If-Then-Else in Daily Life",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Construct If-Then-Else conditional logic and test both True and False branches systematically.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. Always test both TRUE and FALSE so a hidden bug cannot hide in the Else branch.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "When the IF condition is FALSE, the program follows the ELSE path.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Choose a garden activity",
     "summary": "Write a rule with two possible actions.",
     "steps": [

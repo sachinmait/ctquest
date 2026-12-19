@@ -2,8 +2,8 @@
   "missionId": "G3-U3-M3",
   "lessonVersion": 1,
   "title": "Visual Blocks",
-  "scenario": "Make a garden character hop, chime and stop when it bumps into a rock.",
-  "objective": "An event tells a program when to start an action.",
+  "scenario": "Kiko wants a garden story character to hop and chime when tapped; and pause safely when it bumps a rock. Build your first event-driven visual block program.",
+  "objective": "Arrange event-trigger and action blocks in a safe visual interpreter and verify the computed execution trace.",
   "companion": "Kiko",
   "connect": {
     "story": "An Event is something that happens; like a tap on a screen or bumping into a stone. Event blocks tell a program WHICH actions to run when that event occurs.",
@@ -23,7 +23,9 @@
         "text": "Never—event blocks do nothing."
       }
     ],
-    "predictionNote": "Correct. Choosing the right Event Trigger makes sure actions run at the right moment."
+    "predictionNote": "Correct. Choosing the right Event Trigger makes sure actions run at the right moment.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Look at the trigger written above Hop. Which event starts those actions?"
   },
   "offline": {
     "summary": "Arrange paper code cards ('On Tap', 'On Bump', 'Clap', 'Hop', 'Stop') on your desk and have a partner act out the exact block sequence when you tap the desk.",
@@ -321,12 +323,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Visual Blocks",
-    "explanation": "An event tells a program when to start an action.",
-    "everydayExample": "Use blocks to make a character react. When the space key is pressed.",
-    "keyRule": "An event tells a program when to start an action."
+    "conceptTitle": "Core Concept: Visual Blocks",
+    "explanation": "An Event is something that happens; like a tap on a screen or bumping into a stone. Event blocks tell a program WHICH actions to run when that event occurs.",
+    "everydayExample": "Kiko wants a garden story character to hop and chime when tapped; and pause safely when it bumps a rock. Build your first event-driven visual block program.",
+    "keyRule": "Correct. Choosing the right Event Trigger makes sure actions run at the right moment."
   },
   "workedExample": {
+    "title": "Worked Example: Visual Blocks",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Arrange event-trigger and action blocks in a safe visual interpreter and verify the computed execution trace.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Choosing the right Event Trigger makes sure actions run at the right moment.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think of 'On Tap' as a doorbell trigger.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A jumping sprite",
     "summary": "Use blocks to make a character react.",
     "steps": [

@@ -2,8 +2,8 @@
   "missionId": "G3-U3-M1",
   "lessonVersion": 1,
   "title": "Machine vs. Human",
-  "scenario": "Binni is comparing a broom, a fan and an automatic door. What goes in, and what comes out?",
-  "objective": "Machines follow their design and instructions.",
+  "scenario": "Binni is comparing a classroom broom, a ceiling fan, and an automatic sliding door. Help map each one's Input, Process, and Output; and spot which ones use sensors.",
+  "objective": "Explain the Input → Process → Output model and distinguish manual tools, switch-controlled machines, and sensor-driven machines.",
   "companion": "Binni",
   "connect": {
     "story": "Not every helpful tool is a 'smart' machine; and even a sensor-driven sliding door is NOT thinking or alive; it simply follows an Input → Process → Output rule.",
@@ -23,7 +23,9 @@
         "text": "A regular ceiling fan controlled only by a wall switch"
       }
     ],
-    "predictionNote": "Correct. The sliding door uses a motion sensor as its input; yet it still just follows a simple programmed rule, not human thought."
+    "predictionNote": "Correct. The sliding door uses a motion sensor as its input; yet it still just follows a simple programmed rule, not human thought.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Look for a device that detects something without a person using a switch."
   },
   "offline": {
     "summary": "Walk around the classroom safely and list 3 objects: one manual tool (chalk/broom), one switch machine (fan/light), and one sensor device (if present or pictured).",
@@ -302,12 +304,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Machine vs. Human",
-    "explanation": "Machines follow their design and instructions.",
-    "everydayExample": "Discover what goes into a machine and what comes out. A finger presses the switch.",
-    "keyRule": "Machines follow their design and instructions."
+    "conceptTitle": "Core Concept: Machine vs. Human",
+    "explanation": "Not every helpful tool is a 'smart' machine; and even a sensor-driven sliding door is NOT thinking or alive; it simply follows an Input → Process → Output rule.",
+    "everydayExample": "Binni is comparing a classroom broom, a ceiling fan, and an automatic sliding door. Help map each one's Input, Process, and Output; and spot which ones use sensors.",
+    "keyRule": "Correct. The sliding door uses a motion sensor as its input; yet it still just follows a simple programmed rule, not human thought."
   },
   "workedExample": {
+    "title": "Worked Example: Machine vs. Human",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Explain the Input → Process → Output model and distinguish manual tools, switch-controlled machines, and sensor-driven machines.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. The sliding door uses a motion sensor as its input; yet it still just follows a simple programmed rule, not human thought.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think Input → Process → Output: machines follow rules, not feelings.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A light switch",
     "summary": "Discover what goes into a machine and what comes out.",
     "steps": [

@@ -2,11 +2,11 @@
   "missionId": "G6-U1-M3",
   "lessonVersion": 1,
   "title": "Connecting ML to Interactive Apps",
-  "scenario": "Train a small text classifier using word counts. Test what happens when meaning is tricky.",
-  "objective": "Word frequency can be useful but does not capture every meaning or context.",
+  "scenario": "Train a real browser-local bag-of-words text sentiment classifier for a classroom feedback app; then intentionally try to break it with negation ('not helpful') and mixed phrases to discover its real limitations.",
+  "objective": "Train a local word-frequency text classifier, evaluate it on disjoint test sentences, test tricky counterexamples, and explain bag-of-words limitations.",
   "companion": "Binni",
   "connect": {
-    "story": "Many interactive apps connect a lightweight ML model to buttons or messages. Here you'll train a 100% on-device Naive Bayes word-count classifier; and see firsthand why counting isolated words gets fooled by 'not good' or sarcasm.",
+    "story": "Many interactive apps connect a lightweight ML model to buttons or messages. Here you'll train a 100% browser-local Naive Bayes word-count classifier; and see firsthand why counting isolated words gets fooled by 'not good' or sarcasm.",
     "priorLink": "Science / Math: conditional probability, word frequency counts, and testing edge-case failures.",
     "predictionQuestion": "A simple bag-of-words classifier sees the sentence 'The game was NOT fun or helpful.' Why might it mistakenly predict POSITIVE?",
     "predictionOptions": [
@@ -23,7 +23,9 @@
         "text": "Because English sentences cannot contain the word 'not'."
       }
     ],
-    "predictionNote": "Sharp ML debugging. Bag-of-words models treat sentences like a shuffled jar of words, losing word order and negation."
+    "predictionNote": "Sharp ML debugging. Bag-of-words models treat sentences like a shuffled jar of words, losing word order and negation.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Consider what a word-count model loses when it ignores word order and the effect of negation."
   },
   "offline": {
     "summary": "Roleplay a 'Jar of Words' classifier in pairs: cut feedback sentences into individual word slips, shake them in a cup so word order disappears, and see how easily 'not great' looks identical to 'great'.",
@@ -66,7 +68,7 @@
       "id": "q1",
       "step": "play",
       "type": "choice",
-      "prompt": "Before connecting a simple sentiment classifier to a school suggestion box, why should developers test negation & sarcasm counterexamples?",
+      "prompt": "Before connecting a toy sentiment classifier to a school suggestion box, why should developers test negation & sarcasm counterexamples?",
       "options": [
         {
           "id": "a",
@@ -92,7 +94,7 @@
       "id": "q2",
       "step": "challenge",
       "type": "text-classifier",
-      "prompt": "Train & evaluate our on-device Naive Bayes sentiment classifier on classroom app reviews, inspect the tricky negation counterexample in the separate test table, and test your own tricky phrase.",
+      "prompt": "Train & evaluate our browser-local Naive Bayes sentiment classifier on classroom app reviews, inspect the tricky negation counterexample in the disjoint test table, and test your own tricky phrase.",
       "config": {
         "disclaimer": "100% Browser-Local Bag-of-Words Classifier (Laplace-smoothed Naive Bayes): Zero cloud APIs or external LLMs. Notice how isolated word counts work well on clear phrases yet struggle with negation.",
         "starterTrain": [
@@ -227,7 +229,7 @@
         },
         {
           "id": "u61-3",
-          "label": "Text ML app: local Naive Bayes tested on separate messages",
+          "label": "Text ML app: local Naive Bayes tested on disjoint messages",
           "icon": "check"
         },
         {
@@ -259,12 +261,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Connecting ML to Interactive Apps",
-    "explanation": "Word frequency can be useful but does not capture every meaning or context.",
-    "everydayExample": "Use word counts to classify example sentences. Use labelled examples about sport and music.",
-    "keyRule": "Word frequency can be useful but does not capture every meaning or context."
+    "conceptTitle": "Core Concept: Connecting ML to Interactive Apps",
+    "explanation": "Many interactive apps connect a lightweight ML model to buttons or messages. Here you'll train a 100% browser-local Naive Bayes word-count classifier; and see firsthand why counting isolated words gets fooled by 'not good' or sarcasm.",
+    "everydayExample": "Train a real browser-local bag-of-words text sentiment classifier for a classroom feedback app; then intentionally try to break it with negation ('not helpful') and mixed phrases to discover its real limitations.",
+    "keyRule": "Sharp ML debugging. Bag-of-words models treat sentences like a shuffled jar of words, losing word order and negation."
   },
   "workedExample": {
+    "title": "Worked Example: Connecting ML to Interactive Apps",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Train a local word-frequency text classifier, evaluate it on disjoint test sentences, test tricky counterexamples, and explain bag-of-words limitations.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Sharp ML debugging. Bag-of-words models treat sentences like a shuffled jar of words, losing word order and negation.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Remember our Grade 5 stress-test lesson: good engineers try to break their own models before launch.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Classify short messages",
     "summary": "Use word counts to classify example sentences.",
     "steps": [

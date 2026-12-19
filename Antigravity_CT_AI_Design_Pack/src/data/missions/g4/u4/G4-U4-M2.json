@@ -2,8 +2,8 @@
   "missionId": "G4-U4-M2",
   "lessonVersion": 1,
   "title": "Stop, Look, Ask",
-  "scenario": "A surprising message appears in a fictional class story. Practise stopping, looking and asking.",
-  "objective": "If a claim is not supported, say you do not know yet.",
+  "scenario": "A surprising fictional rumor popped up in a class storybook: 'All rain clouds turned into cotton candy.' Practice the 3-step Stop → Look → Ask verification habit.",
+  "objective": "Apply the 3-step Stop–Look–Ask verification routine to fictional claims and choose 'insufficient evidence / verify with trusted adult' when sources are missing.",
   "companion": "Nila",
   "connect": {
     "story": "Exciting or scary rumors spread fast when people forward them without checking. One simple habit protects everyone: STOP before sharing → LOOK at the source → ASK a teacher or parent.",
@@ -23,7 +23,9 @@
         "text": "Believe it just because it uses exclamation marks!!!"
       }
     ],
-    "predictionNote": "Correct. Pausing first breaks the chain of rumors so you have time to Look and Ask."
+    "predictionNote": "Correct. Pausing first breaks the chain of rumors so you have time to Look and Ask.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "What can you do before a surprising message reaches anyone else?"
   },
   "offline": {
     "summary": "Roleplay receiving a silly fictional rumor ('The school garden mango tree grew purple square mangoes overnight.') and walk through Stop, Look, and Ask with a partner.",
@@ -255,12 +257,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Stop, Look, Ask",
-    "explanation": "If a claim is not supported, say you do not know yet.",
-    "everydayExample": "Practise checking a surprising fictional message. Do not forward the message immediately.",
-    "keyRule": "If a claim is not supported, say you do not know yet."
+    "conceptTitle": "Core Concept: Stop, Look, Ask",
+    "explanation": "Exciting or scary rumors spread fast when people forward them without checking. One simple habit protects everyone: STOP before sharing → LOOK at the source → ASK a teacher or parent.",
+    "everydayExample": "A surprising fictional rumor popped up in a class storybook: 'All rain clouds turned into cotton candy.' Practice the 3-step Stop → Look → Ask verification habit.",
+    "keyRule": "Correct. Pausing first breaks the chain of rumors so you have time to Look and Ask."
   },
   "workedExample": {
+    "title": "Worked Example: Stop, Look, Ask",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Apply the 3-step Stop–Look–Ask verification routine to fictional claims and choose 'insufficient evidence / verify with trusted adult' when sources are missing.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Pausing first breaks the chain of rumors so you have time to Look and Ask.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Saying 'not enough evidence yet' is what great detectives and scientists do.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "School picnic rumour",
     "summary": "Practise checking a surprising fictional message.",
     "steps": [

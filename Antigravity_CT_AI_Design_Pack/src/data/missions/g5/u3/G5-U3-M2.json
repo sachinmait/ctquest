@@ -2,8 +2,8 @@
   "missionId": "G5-U3-M2",
   "lessonVersion": 1,
   "title": "Hands-On Training",
-  "scenario": "Choose labelled object pictures, train a small model and test it on pictures it has not seen before.",
-  "objective": "Use new examples for testing rather than reusing training items.",
+  "scenario": "Now train a real browser-local pixel classifier on our bundled non-personal Paper vs. Plastic classroom object images. Every thumbnail's RGB pixels are measured live in your browser; zero webcam, zero personal photos, zero cloud servers.",
+  "objective": "Select balanced training specimens from locally packaged object images, train a real in-browser kNN classifier on extracted pixel features, and evaluate on a locked independent holdout set.",
   "companion": "Binni",
   "connect": {
     "story": "Each 24×24 object image is converted directly into 4 transparent pixel features in your browser: brightness (luminance), edge density, colour saturation, and colour warmth. Watch how balanced training data improves real holdout predictions.",
@@ -23,7 +23,9 @@
         "text": "One single paper image is enough for every lighting condition."
       }
     ],
-    "predictionNote": "Correct. Diverse, balanced training examples help the classifier generalise to new lighting conditions."
+    "predictionNote": "Correct. Diverse, balanced training examples help the classifier generalise to new lighting conditions.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Imagine testing on an object in the shade after seeing objects only in bright light."
   },
   "offline": {
     "summary": "Collect 6–10 teacher-approved non-personal classroom objects (notebook scraps, cardboard strips, clean plastic bottles/cups) on a table and compare matte vs glossy texture and colour features without filming anyone.",
@@ -67,7 +69,7 @@
       "id": "q1",
       "step": "play",
       "type": "choice",
-      "prompt": "How does our on-device object classifier turn a 24×24 pixel picture of a bottle or paper sheet into numbers it can compare?",
+      "prompt": "How does our browser-local object classifier turn a 24×24 pixel picture of a bottle or paper sheet into numbers it can compare?",
       "options": [
         {
           "id": "a",
@@ -93,7 +95,7 @@
       "id": "q2",
       "step": "challenge",
       "type": "classifier-lab",
-      "prompt": "Train a real on-device Paper vs. Plastic pixel classifier. Select at least 3 Paper and 3 Plastic training images (try all 10!), train with k=3, and evaluate on the 6 locked independent test objects.",
+      "prompt": "Train a real browser-local Paper vs. Plastic pixel classifier. Select at least 3 Paper and 3 Plastic training images (try all 10!), train with k=3, and evaluate on the 6 locked independent test objects.",
       "config": {
         "datasetKind": "material-objects",
         "mode": "train-test",
@@ -116,7 +118,7 @@
         "questionOptions": [
           {
             "id": "a",
-            "text": "The 6 test specimens are strictly separate from the 10 training specimens, and predictions were computed purely from pixel features without seeing test labels."
+            "text": "The 6 test specimens are strictly disjoint from the 10 training specimens, and predictions were computed purely from pixel features without seeing test labels."
           },
           {
             "id": "b",
@@ -210,12 +212,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Hands-On Training",
-    "explanation": "Use new examples for testing rather than reusing training items.",
-    "everydayExample": "Build a small classifier and test it honestly. Choose varied labelled circles and squares.",
-    "keyRule": "Use new examples for testing rather than reusing training items."
+    "conceptTitle": "Core Concept: Hands-On Training",
+    "explanation": "Each 24×24 object image is converted directly into 4 transparent pixel features in your browser: brightness (luminance), edge density, colour saturation, and colour warmth. Watch how balanced training data improves real holdout predictions.",
+    "everydayExample": "Now train a real browser-local pixel classifier on our bundled non-personal Paper vs. Plastic classroom object images. Every thumbnail's RGB pixels are measured live in your browser; zero webcam, zero personal photos, zero cloud servers.",
+    "keyRule": "Correct. Diverse, balanced training examples help the classifier generalise to new lighting conditions."
   },
   "workedExample": {
+    "title": "Worked Example: Hands-On Training",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Select balanced training specimens from locally packaged object images, train a real in-browser kNN classifier on extracted pixel features, and evaluate on a locked independent holdout set.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Diverse, balanced training examples help the classifier generalise to new lighting conditions.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Look under each specimen thumbnail to see the 4 extracted feature numbers (`lumi`, `edge`, `satu`, `warm`).",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Teach a shape classifier",
     "summary": "Build a small classifier and test it honestly.",
     "steps": [

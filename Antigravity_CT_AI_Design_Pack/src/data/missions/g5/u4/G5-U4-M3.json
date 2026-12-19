@@ -2,8 +2,8 @@
   "missionId": "G5-U4-M3",
   "lessonVersion": 1,
   "title": "Debiasing Challenge",
-  "scenario": "Can a more balanced training collection improve a model? Compare scores on separate test examples.",
-  "objective": "Improvement needs measured evidence on independent test examples.",
+  "scenario": "Time to fix the skewed fruit classifier. Balance the training dataset with underrepresented Green Raw Mangoes and Shaded Apples, aim to exceed our >85% classroom goal on the locked benchmark, and then test on a brand-new Fresh Unseen Holdout.",
+  "objective": "Balance training representation across subgroups, measure before/after accuracy on a locked benchmark against an >85% goal, verify generalisation on a separate unseen holdout, and state remaining limitations.",
   "companion": "Tara",
   "connect": {
     "story": "Exceeding 85% on a classroom benchmark is an exciting engineering goal; NOT a magic guarantee of perfection. True scientists verify on a completely fresh unseen holdout AND openly list what could still fool the model.",
@@ -23,7 +23,9 @@
         "text": "To copy the holdout labels back into the training data."
       }
     ],
-    "predictionNote": "Real scientific rigor. Independent holdout testing + honest limitation statements prevent overconfidence."
+    "predictionNote": "Real scientific rigor. Independent holdout testing + honest limitation statements prevent overconfidence.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "A tuning benchmark has already influenced your choices. What does a fresh holdout tell you?"
   },
   "offline": {
     "summary": "Design a balanced dataset collection plan on paper covering at least 4 fruit varieties/lighting conditions with equal counts per class, and sketch a Before vs After subgroup accuracy table.",
@@ -196,12 +198,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Debiasing Challenge",
-    "explanation": "Improvement needs measured evidence on independent test examples.",
-    "everydayExample": "Explore whether more balanced examples help. In a pretend test, group A scores 8/10 and group B scores 4/10.",
-    "keyRule": "Improvement needs measured evidence on independent test examples."
+    "conceptTitle": "Core Concept: Debiasing Challenge",
+    "explanation": "Exceeding 85% on a classroom benchmark is an exciting engineering goal; NOT a magic guarantee of perfection. True scientists verify on a completely fresh unseen holdout AND openly list what could still fool the model.",
+    "everydayExample": "Time to fix the skewed fruit classifier. Balance the training dataset with underrepresented Green Raw Mangoes and Shaded Apples, aim to exceed our >85% classroom goal on the locked benchmark, and then test on a brand-new Fresh Unseen Holdout.",
+    "keyRule": "Real scientific rigor. Independent holdout testing + honest limitation statements prevent overconfidence."
   },
   "workedExample": {
+    "title": "Worked Example: Debiasing Challenge",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Balance training representation across subgroups, measure before/after accuracy on a locked benchmark against an >85% goal, verify generalisation on a separate unseen holdout, and state remaining limitations.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Real scientific rigor. Independent holdout testing + honest limitation statements prevent overconfidence.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: What happens to the other 15%, or to a brand-new fruit colour never included in the dataset?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Improve a fruit classifier",
     "summary": "Explore whether more balanced examples help.",
     "steps": [

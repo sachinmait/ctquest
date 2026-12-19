@@ -2,8 +2,8 @@
   "missionId": "G4-U2-M1",
   "lessonVersion": 1,
   "title": "Binary Basics",
-  "scenario": "Binni found five secret number cards. Switch them on and off to make numbers using binary.",
-  "objective": "Each bit is either 0 or 1, and its place gives it a value.",
+  "scenario": "Binni found five secret dot cards with values 16, 8, 4, 2, and 1. Toggle the bits ON (1) and OFF (0) to represent numbers 1–31 (and see how 00000 makes 0!).",
+  "objective": "Encode and decode 5-bit binary numbers (16, 8, 4, 2, 1 place values) across 1–31 with 0 explained.",
   "companion": "Binni",
   "connect": {
     "story": "Computers store every number using just two states: OFF (0) and ON (1). With 5 place-value cards (16, 8, 4, 2, 1), each place doubles from right to left.",
@@ -23,7 +23,9 @@
         "text": "8 + 4 + 2 + 1 = 15 → Binary 01111"
       }
     ],
-    "predictionNote": "Exact. 16 + 0 + 4 + 0 + 1 = 21, written left-to-right as 10101."
+    "predictionNote": "Exact. 16 + 0 + 4 + 0 + 1 = 21, written left-to-right as 10101.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Try adding place values from the largest card until you reach 21 exactly."
   },
   "offline": {
     "summary": "Make 5 paper binary dot cards (16 dots, 8 dots, 4 dots, 2 dots, 1 dot) and flip them face-up (1) or face-down (0) to show your partner's secret number between 1 and 31.",
@@ -196,12 +198,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Binary Basics",
-    "explanation": "Each bit is either 0 or 1, and its place gives it a value.",
-    "everydayExample": "Use powers of two to make numbers. Switch on 8 and 2. Leave the other cards off.",
-    "keyRule": "Each bit is either 0 or 1, and its place gives it a value."
+    "conceptTitle": "Core Concept: Binary Basics",
+    "explanation": "Computers store every number using just two states: OFF (0) and ON (1). With 5 place-value cards (16, 8, 4, 2, 1), each place doubles from right to left.",
+    "everydayExample": "Binni found five secret dot cards with values 16, 8, 4, 2, and 1. Toggle the bits ON (1) and OFF (0) to represent numbers 1–31 (and see how 00000 makes 0!).",
+    "keyRule": "Exact. 16 + 0 + 4 + 0 + 1 = 21, written left-to-right as 10101."
   },
   "workedExample": {
+    "title": "Worked Example: Binary Basics",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Encode and decode 5-bit binary numbers (16, 8, 4, 2, 1 place values) across 1–31 with 0 explained.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. 16 + 0 + 4 + 0 + 1 = 21, written left-to-right as 10101.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Add all five place values together: 16 + 8 + 4 + 2 + 1.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Secret number cards",
     "summary": "Use powers of two to make numbers.",
     "steps": [

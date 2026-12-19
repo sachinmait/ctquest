@@ -2,8 +2,8 @@
   "missionId": "G6-U2-M3",
   "lessonVersion": 1,
   "title": "Prompt Engineering and Honesty",
-  "scenario": "Improve a vague AI prompt by being specific, checking facts and giving honest credit for help.",
-  "objective": "A good prompt is specific, and the output still needs checking.",
+  "scenario": "Clear instructions lead to clearer drafts; and academic honesty ensures your own thinking stays at the centre. Upgrade a vague prompt with Task, Context, Audience, and Verification ingredients, resolve honesty scenarios, and draft an attribution note.",
+  "objective": "Transform vague prompts into structured instructions with verification rules, distinguish acceptable brainstorming from plagiarism, and write honest attribution disclosures.",
   "companion": "Nila",
   "connect": {
     "story": "Writing a good prompt is like giving a clear brief; specify the Task, Context, Audience, and Verification boundaries. Just as important: NEVER pass off AI-written work as your own original writing; always think, verify, rewrite in your own voice, and credit tools honestly.",
@@ -23,7 +23,9 @@
         "text": "Submitting unverified AI quotes without reading them."
       }
     ],
-    "predictionNote": "Correct. Transparent brainstorming + independent verification + your own writing keeps learning real."
+    "predictionNote": "Correct. Transparent brainstorming + independent verification + your own writing keeps learning real.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Distinguish help with brainstorming from submitting work you did not write or verify."
   },
   "offline": {
     "summary": "Discuss in small groups where the line falls between 'helpful study coach/brainstorming' and 'plagiarism', and draft a 2-sentence Classroom Attribution Template on paper.",
@@ -259,12 +261,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Prompt Engineering and Honesty",
-    "explanation": "A good prompt is specific, and the output still needs checking.",
-    "everydayExample": "Write useful instructions and check the result. Ask for a five-day revision plan for a specific topic.",
-    "keyRule": "A good prompt is specific, and the output still needs checking."
+    "conceptTitle": "Core Concept: Prompt Engineering and Honesty",
+    "explanation": "Writing a good prompt is like giving a clear brief; specify the Task, Context, Audience, and Verification boundaries. Just as important: NEVER pass off AI-written work as your own original writing; always think, verify, rewrite in your own voice, and credit tools honestly.",
+    "everydayExample": "Clear instructions lead to clearer drafts; and academic honesty ensures your own thinking stays at the centre. Upgrade a vague prompt with Task, Context, Audience, and Verification ingredients, resolve honesty scenarios, and draft an attribution note.",
+    "keyRule": "Correct. Transparent brainstorming + independent verification + your own writing keeps learning real."
   },
   "workedExample": {
+    "title": "Worked Example: Prompt Engineering and Honesty",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Transform vague prompts into structured instructions with verification rules, distinguish acceptable brainstorming from plagiarism, and write honest attribution disclosures.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Transparent brainstorming + independent verification + your own writing keeps learning real.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think how much clearer it is to ask for '3 Grade 6 rainwater conservation study questions based on our science chapter'.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Ask for a study plan",
     "summary": "Write useful instructions and check the result.",
     "steps": [

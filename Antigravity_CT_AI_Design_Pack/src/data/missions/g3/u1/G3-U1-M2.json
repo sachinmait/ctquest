@@ -23,7 +23,9 @@
         "text": "A butterfly turns straight back into a caterpillar."
       }
     ],
-    "predictionNote": "Correct. Because a life cycle repeats, any valid starting stage that keeps the exact forward order (Egg → Larva → Pupa → Adult → Egg) shows the same cycle."
+    "predictionNote": "Correct. Because a life cycle repeats, any valid starting stage that keeps the exact forward order (Egg → Larva → Pupa → Adult → Egg) shows the same cycle.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Think about what an adult butterfly can do to begin a new generation."
   },
   "offline": {
     "summary": "Draw and label four butterfly life-cycle cards on paper, arrange them in a loop on your desk, and discuss how decomposition helps scientists observe each stage.",

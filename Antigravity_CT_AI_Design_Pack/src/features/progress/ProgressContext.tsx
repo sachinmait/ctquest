@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { getMissionLessonConfig } from '@/data/missions/registry';
 import type { CompanionId } from '@/features/companions/companions';
 import type { MissionLessonConfig } from '@/features/worksheets/types';
 import {
@@ -15,6 +16,7 @@ import {
   createDefaultEnvelope,
   createEmptyDraft,
   loadLocalEnvelope,
+  reconcileChoiceChecks,
   sanitizeAlias,
   saveLocalEnvelope,
   type ContrastMode,
@@ -36,7 +38,7 @@ interface ProgressContextValue {
   setAudioEnabled: (enabled: boolean) => void;
   setLastVisitedRoute: (route: string) => void;
   getMissionDraft: (config: MissionLessonConfig) => MissionDraft;
-  saveMissionDraft: (config: MissionLessonConfig, draft: MissionDraft) => void;
+  saveMissionDraft: (config: MissionLessonConfig, update: (draft: MissionDraft) => MissionDraft) => void;
   resetMissionDraft: (config: MissionLessonConfig) => void;
   setTeacherReviewed: (config: MissionLessonConfig, reviewed: boolean) => void;
   importEnvelope: (nextEnvelope: ProgressEnvelope) => void;
@@ -46,7 +48,10 @@ interface ProgressContextValue {
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const initial = useMemo(() => loadLocalEnvelope(), []);
+  const initial = useMemo(() => {
+    const loaded = loadLocalEnvelope();
+    return { ...loaded, envelope: reconcileChoiceChecks(loaded.envelope, getMissionLessonConfig) };
+  }, []);
   const [envelope, setEnvelope] = useState<ProgressEnvelope>(initial.envelope);
   const [storageStatus, setStorageStatus] = useState<StorageStatus>(initial.status);
 
@@ -146,24 +151,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   );
 
   const saveMissionDraft = useCallback(
-    (config: MissionLessonConfig, draft: MissionDraft) => {
-      const stamped: MissionDraft = {
-        ...draft,
-        updatedAt: new Date().toISOString(),
-      };
-      const progress = computeMissionProgress(stamped, config);
-      persist((prev) => ({
-        ...prev,
-        lastVisitedRoute: `/mission/${config.missionId}`,
-        drafts: {
-          ...prev.drafts,
-          [config.missionId]: stamped,
-        },
-        progress: {
-          ...prev.progress,
-          [config.missionId]: progress,
-        },
-      }));
+    (config: MissionLessonConfig, update: (draft: MissionDraft) => MissionDraft) => {
+      persist((prev) => {
+        const draft = prev.drafts[config.missionId] ?? createEmptyDraft(config);
+        const stamped = { ...update(draft), updatedAt: new Date().toISOString() };
+        return {
+          ...prev,
+          lastVisitedRoute: `/mission/${config.missionId}`,
+          drafts: { ...prev.drafts, [config.missionId]: stamped },
+          progress: { ...prev.progress, [config.missionId]: computeMissionProgress(stamped, config) },
+        };
+      });
     },
     [persist],
   );
@@ -214,8 +212,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   );
 
   const importEnvelope = useCallback((nextEnvelope: ProgressEnvelope) => {
-    const result = saveLocalEnvelope(nextEnvelope);
-    setEnvelope(nextEnvelope);
+    const reconciled = reconcileChoiceChecks(nextEnvelope, getMissionLessonConfig);
+    const result = saveLocalEnvelope(reconciled);
+    setEnvelope(reconciled);
     setStorageStatus(result);
   }, []);
 

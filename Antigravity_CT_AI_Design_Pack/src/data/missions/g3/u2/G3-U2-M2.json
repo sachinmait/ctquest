@@ -2,8 +2,8 @@
   "missionId": "G3-U2-M2",
   "lessonVersion": 1,
   "title": "Pattern Rules",
-  "scenario": "Tara has found repeating patterns in rangoli and woven cloth. Can you work out what comes next?",
-  "objective": "A repeating pattern has a core that stays the same.",
+  "scenario": "Tara is admiring festive rangoli borders and woven handloom cloth. Help spot the repeating core in textile, rangoli, and number patterns.",
+  "objective": "Identify the repeating core of visual and numeric patterns and predict the next elements using the rule.",
   "companion": "Tara",
   "connect": {
     "story": "Patterns appear everywhere; in handloom sarees, rangoli courtyards, leaf veins, and skip-counting in math. Finding the repeating core lets us predict what comes next.",
@@ -23,7 +23,9 @@
         "text": "We can never tell."
       }
     ],
-    "predictionNote": "Correct. Spotting the 3-item core (Star, Dot, Dot) lets you extend the border as far as you want."
+    "predictionNote": "Correct. Spotting the 3-item core (Star, Dot, Dot) lets you extend the border as far as you want.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Find the shortest repeating group of shapes, then begin the group again."
   },
   "offline": {
     "summary": "Create a repeating rangoli or textile strip on paper using coloured shapes, leaves, or stamp blocks, then cover the last two tiles and ask a partner to predict them.",
@@ -298,12 +300,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Pattern Rules",
-    "explanation": "A repeating pattern has a core that stays the same.",
-    "everydayExample": "Find a repeating pattern to make a bracelet. Red, blue, blue repeats in red, blue, blue, red, blue, blue.",
-    "keyRule": "A repeating pattern has a core that stays the same."
+    "conceptTitle": "Core Concept: Pattern Rules",
+    "explanation": "Patterns appear everywhere; in handloom sarees, rangoli courtyards, leaf veins, and skip-counting in math. Finding the repeating core lets us predict what comes next.",
+    "everydayExample": "Tara is admiring festive rangoli borders and woven handloom cloth. Help spot the repeating core in textile, rangoli, and number patterns.",
+    "keyRule": "Correct. Spotting the 3-item core (Star, Dot, Dot) lets you extend the border as far as you want."
   },
   "workedExample": {
+    "title": "Worked Example: Pattern Rules",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Identify the repeating core of visual and numeric patterns and predict the next elements using the rule.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Spotting the 3-item core (Star, Dot, Dot) lets you extend the border as far as you want.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Find the shortest group of tiles that repeats over and over.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Bead bracelet",
     "summary": "Find a repeating pattern to make a bracelet.",
     "steps": [

@@ -52,6 +52,23 @@ if (fs.existsSync(missionsDir)) {
           console.error(`Mission config invalid (${path.relative(ROOT, full)}):`, validateMission.errors);
           process.exit(1);
         }
+        const connect = cfg.connect;
+        const options = connect?.predictionOptions ?? [];
+        const optionIds = options.map(option => option.id);
+        if (options.length < 2 || new Set(optionIds).size !== optionIds.length ||
+            options.some(option => typeof option.text !== 'string' || !option.text.trim()) ||
+            typeof connect?.predictionHint !== 'string' || !connect.predictionHint.trim() ||
+            typeof connect?.predictionAnswerId !== 'string' || !optionIds.includes(connect.predictionAnswerId)) {
+          throw new Error(`${cfg.missionId}: missing or invalid explicit prediction answer key/hint/options`);
+        }
+        for (const task of cfg.worksheet ?? []) {
+          if (task.type === 'choice') {
+            const ids = task.options?.map(option => option.id) ?? [];
+            if (ids.length < 2 || new Set(ids).size !== ids.length || !ids.includes(task.answerId)) {
+              throw new Error(`${cfg.missionId} ${task.id}: invalid choice answer key/options`);
+            }
+          }
+        }
         for (const task of cfg.worksheet ?? []) {
           if (task.type !== 'reorder') continue;
           const validateCards = (variant, label) => {

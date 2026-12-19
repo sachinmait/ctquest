@@ -2,12 +2,12 @@
   "missionId": "G5-U4-M4",
   "lessonVersion": 1,
   "title": "Model Audit Fair",
-  "scenario": "Create a model audit poster. Show what the model learned, where it failed and how you checked it.",
-  "objective": "Good evaluation is transparent about failures as well as successes.",
+  "scenario": "This is the Grade 5 AI Model Audit Fair. Assemble your complete scientific audit board combining baseline vs. improved results, stress-test evidence, ethical limitations, and human safeguards to share with your class.",
+  "objective": "Synthesise dataset splits, baseline vs. improved subgroup accuracy, stress-test limitations, and responsible AI recommendations into an AI Model Audit Fair poster.",
   "companion": "Tara",
   "connect": {
     "story": "Great scientists don't just brag about their highest score; they present a complete Model Audit Card showing how the model was trained, where it improved, where it can still fail, and when humans must step in.",
-    "priorLink": "Units 5.1–5.4 synthesis: simulations, honest data cleaning, local kNN classifiers, and fairness audits.",
+    "priorLink": "Units 5.1–5.4 synthesis: simulations, honest data cleaning, browser-local kNN classifiers, and fairness audits.",
     "predictionQuestion": "What makes a Grade 5 AI Model Audit Fair poster truly trustworthy to teachers, parents, and classmates?",
     "predictionOptions": [
       {
@@ -23,7 +23,9 @@
         "text": "Testing on the training set so the score always reads 100%."
       }
     ],
-    "predictionNote": "True Grade 5 Data & AI Investigator standard. Transparent evidence plus clear limitations earns trust."
+    "predictionNote": "True Grade 5 Data & AI Investigator standard. Transparent evidence plus clear limitations earns trust.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "A trustworthy report includes evidence of mistakes and limitations, not just successes."
   },
   "offline": {
     "summary": "Set up a classroom AI Model Audit Fair gallery walk: present your 4-part Model Audit Board (Baseline, Improved Model, Limitations, Safeguards) to peers and answer one 'What could still go wrong?' question.",
@@ -94,7 +96,7 @@
       "hint": "Connect each audit stage to its matching scientific evidence.",
       "feedback": {
         "correct": "Complete Model Audit Card structure verified.",
-        "incorrect": "Check each section: Baseline shows the before-state, Intervention shows the data fix, Verification shows separate holdout tests, and Limitations lists risks & human safeguards."
+        "incorrect": "Check each section: Baseline shows the before-state, Intervention shows the data fix, Verification shows disjoint holdout tests, and Limitations lists risks & human safeguards."
       }
     },
     {
@@ -119,7 +121,7 @@
       "answerId": "a",
       "hint": "Reject claims of AI consciousness or testing on training data; pick the transparent, evidence-backed summary.",
       "feedback": {
-        "correct": "Model Audit Fair ready. Honest numbers, separate testing, and clear human safeguards define responsible AI.",
+        "correct": "Model Audit Fair ready. Honest numbers, disjoint testing, and clear human safeguards define responsible AI.",
         "incorrect": "Watch out for exaggerated 'AI understands' claims or data-leakage cheating (testing on training data)."
       }
     },
@@ -201,12 +203,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Model Audit Fair",
-    "explanation": "Good evaluation is transparent about failures as well as successes.",
-    "everydayExample": "Report both a system's strengths and weaknesses. Record which examples were used to train and test.",
-    "keyRule": "Good evaluation is transparent about failures as well as successes."
+    "conceptTitle": "Core Concept: Model Audit Fair",
+    "explanation": "Great scientists don't just brag about their highest score; they present a complete Model Audit Card showing how the model was trained, where it improved, where it can still fail, and when humans must step in.",
+    "everydayExample": "This is the Grade 5 AI Model Audit Fair. Assemble your complete scientific audit board combining baseline vs. improved results, stress-test evidence, ethical limitations, and human safeguards to share with your class.",
+    "keyRule": "True Grade 5 Data & AI Investigator standard. Transparent evidence plus clear limitations earns trust."
   },
   "workedExample": {
+    "title": "Worked Example: Model Audit Fair",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Synthesise dataset splits, baseline vs. improved subgroup accuracy, stress-test limitations, and responsible AI recommendations into an AI Model Audit Fair poster.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "True Grade 5 Data & AI Investigator standard. Transparent evidence plus clear limitations earns trust.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Connect each audit stage to its matching scientific evidence.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Build a model audit poster",
     "summary": "Report both a system's strengths and weaknesses.",
     "steps": [

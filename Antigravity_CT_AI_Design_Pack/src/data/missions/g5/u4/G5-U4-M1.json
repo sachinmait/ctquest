@@ -2,8 +2,8 @@
   "missionId": "G5-U4-M1",
   "lessonVersion": 1,
   "title": "Biased Classifier",
-  "scenario": "A fruit classifier has seen more examples of some varieties than others. Compare its mistakes across groups.",
-  "objective": "Check each subgroup, not just the overall score.",
+  "scenario": "A fruit-sorting classifier was trained ONLY on bright yellow mangoes and bright red apples; leaving out green raw mangoes and shaded apples completely. Run our live local kNN model to expose how skewed training data causes subgroup errors.",
+  "objective": "Train a real browser-local kNN classifier on a deliberately skewed fruit dataset and measure per-subgroup error rates on an independent locked benchmark.",
   "companion": "Tara",
   "connect": {
     "story": "In machine learning, 'bias' does NOT mean a computer has personal feelings or prejudice; it means systematic errors caused when training data leaves out or underrepresents certain groups or varieties.",
@@ -23,7 +23,9 @@
         "text": "Green raw mangoes do not exist in fruit markets."
       }
     ],
-    "predictionNote": "Exactly right. Models can only generalise reliably to varieties represented in their training data."
+    "predictionNote": "Exactly right. Models can only generalise reliably to varieties represented in their training data.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "The model has never seen green raw mangoes. What could happen with a missing subgroup?"
   },
   "offline": {
     "summary": "Sort a deliberately skewed deck of fruit picture cards (8 yellow mangoes, 8 red apples, 0 green mangoes) in pairs, then test your rule on hidden green-mango test cards and tally errors by subgroup.",
@@ -197,12 +199,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Biased Classifier",
-    "explanation": "Check each subgroup, not just the overall score.",
-    "everydayExample": "Explore how missing varieties can affect results. A pretend apple dataset has many red apples and few green ones.",
-    "keyRule": "Check each subgroup, not just the overall score."
+    "conceptTitle": "Core Concept: Biased Classifier",
+    "explanation": "In machine learning, 'bias' does NOT mean a computer has personal feelings or prejudice; it means systematic errors caused when training data leaves out or underrepresents certain groups or varieties.",
+    "everydayExample": "A fruit-sorting classifier was trained ONLY on bright yellow mangoes and bright red apples; leaving out green raw mangoes and shaded apples completely. Run our live local kNN model to expose how skewed training data causes subgroup errors.",
+    "keyRule": "Exactly right. Models can only generalise reliably to varieties represented in their training data."
   },
   "workedExample": {
+    "title": "Worked Example: Biased Classifier",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Train a real browser-local kNN classifier on a deliberately skewed fruit dataset and measure per-subgroup error rates on an independent locked benchmark.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exactly right. Models can only generalise reliably to varieties represented in their training data.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: if Yellow Mangoes score 100% and Green Raw Mangoes score 0%, what does the overall average hide?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A lopsided fruit dataset",
     "summary": "Explore how missing varieties can affect results.",
     "steps": [

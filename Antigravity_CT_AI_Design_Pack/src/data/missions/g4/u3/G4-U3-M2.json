@@ -2,8 +2,8 @@
   "missionId": "G4-U3-M2",
   "lessonVersion": 1,
   "title": "Learning from Examples",
-  "scenario": "Teach a computer with labelled animal examples. See what happens when some examples are missing.",
-  "objective": "More varied, correctly labelled examples can help a learner generalise.",
+  "scenario": "Instead of writing one rigid rule, let's teach a deterministic Example Learner using labelled animal cards; and watch what happens when training examples leave out exceptions.",
+  "objective": "Contrast hand-written rules with learning from labelled examples and demonstrate how missing varieties in training cards cause test mistakes.",
   "companion": "Tara",
   "connect": {
     "story": "Machine Learning works differently from regular coding: instead of typing every rule by hand, people provide labelled EXAMPLES so the computer finds patterns across their features.",
@@ -23,7 +23,9 @@
         "text": "Training examples never affect predictions."
       }
     ],
-    "predictionNote": "Exact. An example learner is only as good as the variety and accuracy of its training examples."
+    "predictionNote": "Exact. An example learner is only as good as the variety and accuracy of its training examples.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "What important kind of bird was missing from the training examples?"
   },
   "offline": {
     "summary": "Play the 'Guess the Animal Classifier' card game: give a teammate only 3 narrow training cards first, test them on an exception card, then add diverse training cards and re-test.",
@@ -318,12 +320,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Learning from Examples",
-    "explanation": "More varied, correctly labelled examples can help a learner generalise.",
-    "everydayExample": "Show a computer labelled examples instead of one rigid rule. Use several types of orange and apple, labelled correctly.",
-    "keyRule": "More varied, correctly labelled examples can help a learner generalise."
+    "conceptTitle": "Core Concept: Learning from Examples",
+    "explanation": "Machine Learning works differently from regular coding: instead of typing every rule by hand, people provide labelled EXAMPLES so the computer finds patterns across their features.",
+    "everydayExample": "Instead of writing one rigid rule, let's teach a deterministic Example Learner using labelled animal cards; and watch what happens when training examples leave out exceptions.",
+    "keyRule": "Exact. An example learner is only as good as the variety and accuracy of its training examples."
   },
   "workedExample": {
+    "title": "Worked Example: Learning from Examples",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Contrast hand-written rules with learning from labelled examples and demonstrate how missing varieties in training cards cause test mistakes.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. An example learner is only as good as the variety and accuracy of its training examples.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Compare 'Rule-Based Robot' (M1) with 'Learning from Examples' (M2).",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Teach a fruit sorter",
     "summary": "Show a computer labelled examples instead of one rigid rule.",
     "steps": [

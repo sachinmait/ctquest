@@ -68,7 +68,8 @@ export function WatchAndLearnCard({
   reducedMotion,
   onCompletedWatch,
 }: WatchAndLearnCardProps) {
-  const worked = resolveWorkedExample(config, grade);
+  const [showPractice, setShowPractice] = useState(false);
+  const worked = showPractice && config.practiceExample ? config.practiceExample : resolveWorkedExample(config, grade);
   const [stepIdx, setStepIdx] = useState(0);
   const [autoPlaying, setAutoPlaying] = useState(false);
 
@@ -125,6 +126,11 @@ export function WatchAndLearnCard({
 
         <ReadAloudButton text={spokenText} label="Listen to step" />
       </div>
+
+      {config.practiceExample && <div className="meta-row" role="group" aria-label="Worked examples">
+        <button type="button" className={`btn ${!showPractice ? 'btn-primary' : 'btn-secondary'}`} aria-pressed={!showPractice} onClick={() => {setShowPractice(false); handleReplay();}}>Lesson example</button>
+        <button type="button" className={`btn ${showPractice ? 'btn-primary' : 'btn-secondary'}`} aria-pressed={showPractice} onClick={() => {setShowPractice(true); handleReplay();}}>Another example</button>
+      </div>}
 
       {/* Step progress dots */}
       <div className="meta-row" role="group" aria-label="Worked example steps">

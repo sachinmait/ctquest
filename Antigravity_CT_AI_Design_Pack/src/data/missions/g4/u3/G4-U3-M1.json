@@ -2,8 +2,8 @@
   "missionId": "G4-U3-M1",
   "lessonVersion": 1,
   "title": "Rule-Based Robot",
-  "scenario": "A robot thinks everything that flies is a bird. What happens when it meets a bat or a penguin?",
-  "objective": "Counterexamples show when a rule needs improvement.",
+  "scenario": "Binni programmed a rigid rule robot: 'IF it can fly → Bird.' Watch what happens when a Penguin and a Bat walk into the lab; then find a better rule.",
+  "objective": "Test rigid classification rules against real counterexamples (penguin, bat) and discover why single-feature rules break down on exceptions.",
   "companion": "Binni",
   "connect": {
     "story": "Traditional programming uses strict IF rules written by humans. That works great for math or traffic lights; but living animals have surprising exceptions.",
@@ -23,7 +23,9 @@
         "text": "Penguins can fly high in the sky."
       }
     ],
-    "predictionNote": "Correct. Counterexamples like Penguins (flightless birds) and Bats (flying mammals) expose weak rigid rules immediately."
+    "predictionNote": "Correct. Counterexamples like Penguins (flightless birds) and Bats (flying mammals) expose weak rigid rules immediately.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Check the rule separately on a flying mammal and on a bird that cannot fly."
   },
   "offline": {
     "summary": "Sort 8 printed animal cards (Sparrow, Crow, Penguin, Ostrich, Bat, Butterfly, Cow, Fish) using rigid rule strips written on paper and note every counterexample.",
@@ -346,12 +348,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Rule-Based Robot",
-    "explanation": "Counterexamples show when a rule needs improvement.",
-    "everydayExample": "Can one feature always identify an animal? If it swims, call it a fish.",
-    "keyRule": "Counterexamples show when a rule needs improvement."
+    "conceptTitle": "Core Concept: Rule-Based Robot",
+    "explanation": "Traditional programming uses strict IF rules written by humans. That works great for math or traffic lights; but living animals have surprising exceptions.",
+    "everydayExample": "Binni programmed a rigid rule robot: 'IF it can fly → Bird.' Watch what happens when a Penguin and a Bat walk into the lab; then find a better rule.",
+    "keyRule": "Correct. Counterexamples like Penguins (flightless birds) and Bats (flying mammals) expose weak rigid rules immediately."
   },
   "workedExample": {
+    "title": "Worked Example: Rule-Based Robot",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Test rigid classification rules against real counterexamples (penguin, bat) and discover why single-feature rules break down on exceptions.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Counterexamples like Penguins (flightless birds) and Bats (flying mammals) expose weak rigid rules immediately.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about Penguins and Bats.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A sea creature rule",
     "summary": "Can one feature always identify an animal?",
     "steps": [

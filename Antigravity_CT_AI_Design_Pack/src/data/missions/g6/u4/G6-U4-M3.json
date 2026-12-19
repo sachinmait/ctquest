@@ -2,8 +2,8 @@
   "missionId": "G6-U4-M3",
   "lessonVersion": 1,
   "title": "Prototype Build",
-  "scenario": "Choose a small working prototype for your community problem. Predict outcomes, run tests and compare.",
-  "objective": "A working prototype must actually run and be tested on new cases.",
+  "scenario": "Turn your Capstone data into a working local prototype. Choose the right computational approach (Decision Tree, Threshold Simulation, or Local kNN Classifier), configure its parameters inline, and compare expected vs. actual test outcomes.",
+  "objective": "Select and configure an appropriate local algorithmic/ML prototype template, test it on held-out cases, and compare expected vs. actual behaviour.",
   "companion": "Kiko",
   "connect": {
     "story": "Smart innovators choose the SIMPLEST transparent tool that solves the problem. Sometimes a 3-rule Decision Tree or Moisture Threshold works better and is easier to explain than a complex ML model.",
@@ -23,7 +23,9 @@
         "text": "Only when you have zero observations."
       }
     ],
-    "predictionNote": "Correct. Pick the clearest, most reliable tool for the job; don't overcomplicate with AI where a clean rule shines."
+    "predictionNote": "Correct. Pick the clearest, most reliable tool for the job; don't overcomplicate with AI where a clean rule shines.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Consider when a predictable, explainable rule can solve the problem without a learned model."
   },
   "offline": {
     "summary": "Build a physical or paper companion model of your prototype (e.g., laminated sorting tree chart, classroom reminder sign, or test-card flow) and run 5 test cases with a peer team.",
@@ -92,10 +94,10 @@
       "id": "q2",
       "step": "challenge",
       "type": "capstone",
-      "prompt": "Choose a prototype, predict what will happen, run your tests and compare the results.",
+      "prompt": "Capstone Phase 3 (Prototype Build): Choose your inline local prototype template, configure your parameter/threshold, and log Expected vs. Actual test results. Choose a prototype, predict what will happen, run your tests and compare the results.",
       "config": {
         "phase": "prototype",
-        "disclaimer": "Start with practice measurements or use your own anonymous data. A teacher can review how well your prototype fits the real problem.",
+        "disclaimer": "100% Local Browser Prototype: No cloud servers or external accounts required. Teacher review evaluates prototype fit and honest expected-vs-actual testing. Start with practice measurements or use your own anonymous data. A teacher can review how well your prototype fits the real problem.",
         "prototypeTemplates": [
           {
             "id": "decision-tree",
@@ -110,7 +112,7 @@
           {
             "id": "local-knn",
             "title": "Browser-Local kNN Classifier",
-            "summary": "Compare a new measurement with nearby labelled training measurements."
+            "summary": "Compare a new measurement with nearby labelled training measurements. This is the simplified one-feature form of the classifier."
           }
         ]
       },
@@ -152,7 +154,7 @@
         },
         {
           "id": "c3-2",
-          "label": "Configured parameter/threshold on on-device workbench",
+          "label": "Configured parameter/threshold on browser-local workbench",
           "icon": "sun"
         },
         {
@@ -189,12 +191,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Prototype Build",
-    "explanation": "A working prototype must actually run and be tested on new cases.",
-    "everydayExample": "Select an algorithm that fits your problem. A threshold can trigger a reminder when a measured value crosses a limit.",
-    "keyRule": "A working prototype must actually run and be tested on new cases."
+    "conceptTitle": "Core Concept: Prototype Build",
+    "explanation": "Smart innovators choose the SIMPLEST transparent tool that solves the problem. Sometimes a 3-rule Decision Tree or Moisture Threshold works better and is easier to explain than a complex ML model.",
+    "everydayExample": "Turn your Capstone data into a working local prototype. Choose the right computational approach (Decision Tree, Threshold Simulation, or Local kNN Classifier), configure its parameters inline, and compare expected vs. actual test outcomes.",
+    "keyRule": "Correct. Pick the clearest, most reliable tool for the job; don't overcomplicate with AI where a clean rule shines."
   },
   "workedExample": {
+    "title": "Worked Example: Prototype Build",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Select and configure an appropriate local algorithmic/ML prototype template, test it on held-out cases, and compare expected vs. actual behaviour.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Pick the clearest, most reliable tool for the job; don't overcomplicate with AI where a clean rule shines.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Scientists never change their data to fit their guess; they compare expected vs. actual to improve the prototype.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Choose a working prototype",
     "summary": "Select an algorithm that fits your problem.",
     "steps": [

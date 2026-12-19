@@ -528,6 +528,8 @@ export interface ConnectConfig {
   predictionQuestion: string;
   predictionOptions: ChoiceOption[];
   predictionNote: string;
+  predictionAnswerId: string;
+  predictionHint: string;
 }
 
 export interface OfflineRecordConfig {
@@ -567,6 +569,7 @@ export interface MissionLessonConfig {
   connect: ConnectConfig;
   understand?: UnderstandSection;
   workedExample?: WorkedExampleSection;
+  practiceExample?: WorkedExampleSection;
   advancedExtension?: string;
   offline: OfflineRecordConfig;
   teacher: TeacherCardConfig;

@@ -2,8 +2,8 @@
   "missionId": "G4-U3-M4",
   "lessonVersion": 1,
   "title": "Training Dataset Builder",
-  "scenario": "Build a collection of labelled fruit and leaf examples. Include different angles and lighting.",
-  "objective": "Useful training data covers realistic variety, not just many copies.",
+  "scenario": "Unit 4.3 Project. Curate 15 diverse examples of local fruits & leaves across different angles and lighting so a peer; or future classifier; learns the real category.",
+  "objective": "Curate a 15-example training dataset covering multiple angles and lighting conditions and justify why variety improves generalisation.",
   "companion": "Binni",
   "connect": {
     "story": "If you copy the exact same drawing 15 times, you do not have a rich dataset; you just have 15 copies of one view. Real training sets need genuine variety.",
@@ -23,7 +23,9 @@
         "text": "Only 2 drawings and 13 blank cards."
       }
     ],
-    "predictionNote": "Correct. Variety in angle, size, and lighting helps a learner recognise new examples in the real world."
+    "predictionNote": "Correct. Variety in angle, size, and lighting helps a learner recognise new examples in the real world.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Which collection offers a learner more than one view of what a leaf can look like?"
   },
   "offline": {
     "summary": "Draw 15 varied hand-drawn example cards of ONE safe classroom category (e.g., 'Cup', 'Leaf', or 'Triangle') from different sizes, angles, and styles so a classmate can guess the category rule.",
@@ -387,12 +389,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Training Dataset Builder",
-    "explanation": "Useful training data covers realistic variety, not just many copies.",
-    "everydayExample": "Plan useful examples for identifying leaf types. Use labelled examples from two kinds of leaf.",
-    "keyRule": "Useful training data covers realistic variety, not just many copies."
+    "conceptTitle": "Core Concept: Training Dataset Builder",
+    "explanation": "If you copy the exact same drawing 15 times, you do not have a rich dataset; you just have 15 copies of one view. Real training sets need genuine variety.",
+    "everydayExample": "Unit 4.3 Project. Curate 15 diverse examples of local fruits & leaves across different angles and lighting so a peer; or future classifier; learns the real category.",
+    "keyRule": "Correct. Variety in angle, size, and lighting helps a learner recognise new examples in the real world."
   },
   "workedExample": {
+    "title": "Worked Example: Training Dataset Builder",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Curate a 15-example training dataset covering multiple angles and lighting conditions and justify why variety improves generalisation.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Variety in angle, size, and lighting helps a learner recognise new examples in the real world.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about what happens when a brand-new fruit arrives tilted sideways or in shade.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Build a leaf collection",
     "summary": "Plan useful examples for identifying leaf types.",
     "steps": [

@@ -2,8 +2,8 @@
   "missionId": "G6-U4-M2",
   "lessonVersion": 1,
   "title": "Data Gathering",
-  "scenario": "Collect real, anonymous observations with appropriate permission. Check your measurements before using them.",
-  "objective": "Do not invent observations; record where data came from.",
+  "scenario": "Build your real, de-identified Capstone dataset. Log or safely import at least 50 genuine non-identifying community observations (or explore the clearly separated Synthetic Practice Mode while learning; knowing practice rows NEVER replace real field data!).",
+  "objective": "Collect, import, and validate at least 50 de-identified real observations with documented source provenance and consent safeguards.",
   "companion": "Kiko",
   "connect": {
     "story": "Why require ≥50 real observations instead of 5? Tiny datasets swing wildly by chance. Equally important: NEVER fake missing rows; if you only have 49 observations, honest tools show `49/50` so your team collects the 50th genuinely.",
@@ -23,7 +23,9 @@
         "text": "Rename Synthetic Practice rows to look like real observations."
       }
     ],
-    "predictionNote": "True scientific honesty. Real evidence requires real observations; and CT Quest checks the exact 50-row threshold transparently."
+    "predictionNote": "True scientific honesty. Real evidence requires real observations; and CT Quest checks the exact 50-row threshold transparently.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "The milestone is for genuine observations. Practice rows and fabricated records do not count."
   },
   "offline": {
     "summary": "Gather ≥50 real, de-identified classroom or school observations over 1–2 weeks (e.g., aggregate counts at 4 bins, hourly room temperatures, or anonymous paper tallies) with teacher supervision.",
@@ -33,7 +35,7 @@
       "Collect at least 50 genuine observations across multiple days/times.",
       "Ask your teacher to inspect your raw field sheet for provenance verification."
     ],
-    "recordingPrompt": "Describe where and how your team gathered its real anonymous observations:",
+    "recordingPrompt": "Describe where and how your team gathered its real non-identifying observations:",
     "observationChips": [
       "Collected ≥50 aggregate observations across Morning, Recess, and Afternoon blocks.",
       "Verified zero student names, faces, or personal identifiers appear in any row.",
@@ -132,7 +134,7 @@
       "suggestedSteps": [
         {
           "id": "c2-1",
-          "label": "Logged ≥50 real anonymous observations (no fake rows)",
+          "label": "Logged ≥50 real non-identifying observations (no fake rows)",
           "icon": "check"
         },
         {
@@ -174,12 +176,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Data Gathering",
-    "explanation": "Do not invent observations; record where data came from.",
-    "everydayExample": "Plan safe, useful data collection. Date, soil reading and whether watering was needed are useful measurements.",
-    "keyRule": "Do not invent observations; record where data came from."
+    "conceptTitle": "Core Concept: Data Gathering",
+    "explanation": "Why require ≥50 real observations instead of 5? Tiny datasets swing wildly by chance. Equally important: NEVER fake missing rows; if you only have 49 observations, honest tools show `49/50` so your team collects the 50th genuinely.",
+    "everydayExample": "Build your real, de-identified Capstone dataset. Log or safely import at least 50 genuine non-identifying community observations (or explore the clearly separated Synthetic Practice Mode while learning; knowing practice rows NEVER replace real field data!).",
+    "keyRule": "True scientific honesty. Real evidence requires real observations; and CT Quest checks the exact 50-row threshold transparently."
   },
   "workedExample": {
+    "title": "Worked Example: Data Gathering",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Collect, import, and validate at least 50 de-identified real observations with documented source provenance and consent safeguards.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "True scientific honesty. Real evidence requires real observations; and CT Quest checks the exact 50-row threshold transparently.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: Would fake numbers tell your school's real cafeteria or garden what actually happens there?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Observe a garden",
     "summary": "Plan safe, useful data collection.",
     "steps": [

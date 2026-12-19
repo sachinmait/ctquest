@@ -2,8 +2,8 @@
   "missionId": "G3-U4-M1",
   "lessonVersion": 1,
   "title": "Private vs. Public",
-  "scenario": "Riya wants to share a story. Help her decide what is safe to share and what should stay private.",
-  "objective": "Keep private details private, and ask when unsure.",
+  "scenario": "Nila is helping fictional explorer 'Riya' decide which details are safe to share in a classroom story and which private details must stay protected.",
+  "objective": "Sort fictional private vs. safe-to-share details and identify a trusted adult to ask when unsure.",
   "companion": "Nila",
   "connect": {
     "story": "Just like locking our front door keeps our home safe, keeping private information; such as home address, phone numbers, and passwords; private keeps us safe online and offline.",
@@ -23,7 +23,9 @@
         "text": "A favourite colour like green"
       }
     ],
-    "predictionNote": "Correct. Home addresses, phone numbers, passwords, and school bus schedules stay private."
+    "predictionNote": "Correct. Home addresses, phone numbers, passwords, and school bus schedules stay private.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Think about information that could let strangers find you or access your family's accounts."
   },
   "offline": {
     "summary": "Roleplay safe-sharing scenarios with a partner using ONLY imaginary characters (never real student names, phone numbers, or addresses).",
@@ -252,12 +254,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Private vs. Public",
-    "explanation": "Keep private details private, and ask when unsure.",
-    "everydayExample": "Choose what a story character can share safely. Her house number tells people where she lives.",
-    "keyRule": "Keep private details private, and ask when unsure."
+    "conceptTitle": "Core Concept: Private vs. Public",
+    "explanation": "Just like locking our front door keeps our home safe, keeping private information; such as home address, phone numbers, and passwords; private keeps us safe online and offline.",
+    "everydayExample": "Nila is helping fictional explorer 'Riya' decide which details are safe to share in a classroom story and which private details must stay protected.",
+    "keyRule": "Correct. Home addresses, phone numbers, passwords, and school bus schedules stay private."
   },
   "workedExample": {
+    "title": "Worked Example: Private vs. Public",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Sort fictional private vs. safe-to-share details and identify a trusted adult to ask when unsure.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Home addresses, phone numbers, passwords, and school bus schedules stay private.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Personal contact details belong only with trusted adults.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A fictional postcard",
     "summary": "Choose what a story character can share safely.",
     "steps": [

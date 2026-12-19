@@ -88,10 +88,20 @@ export function WorksheetCanvas({
   const tasks = config.worksheet.filter((t) => t.step === stepFilter);
 
   const setAnswer = (taskId: string, value: unknown) => {
-    onUpdateDraft((prev) => ({
-      ...prev,
-      answers: { ...prev.answers, [taskId]: value },
-    }));
+    onUpdateDraft((prev) => {
+      if (JSON.stringify(prev.answers[taskId]) === JSON.stringify(value)) return prev;
+      const checks = { ...prev.checks };
+      delete checks[taskId];
+      const replaySolvedIndependent = { ...prev.replaySolvedIndependent };
+      delete replaySolvedIndependent[taskId];
+      return {
+        ...prev,
+        answers: { ...prev.answers, [taskId]: value },
+        checks,
+        replaySolvedIndependent,
+        teacherReviewed: false,
+      };
+    });
   };
 
   const setCheck = (taskId: string, record: TaskCheckRecord, isReplay = false) => {
@@ -122,11 +132,15 @@ export function WorksheetCanvas({
   };
 
   const toggleReplay = (taskId: string, active: boolean) => {
-    onUpdateDraft((prev) => ({
-      ...prev,
-      replayActive: { ...prev.replayActive, [taskId]: active },
-      answers: { ...prev.answers, [taskId]: undefined },
-    }));
+    onUpdateDraft((prev) => {
+      const checks = { ...prev.checks };
+      delete checks[taskId];
+      const replaySolvedIndependent = { ...prev.replaySolvedIndependent };
+      delete replaySolvedIndependent[taskId];
+      return { ...prev, checks, replaySolvedIndependent, teacherReviewed:false,
+        replayActive: { ...prev.replayActive, [taskId]: active },
+        answers: { ...prev.answers, [taskId]: undefined } };
+    });
   };
 
   const renderTask = (task: WorksheetTaskConfig) => {

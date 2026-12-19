@@ -2,8 +2,8 @@
   "missionId": "G5-U4-M2",
   "lessonVersion": 1,
   "title": "Real-World Bias Cases",
-  "scenario": "Explore why a fictional speech tool might work better for some accents or languages than others.",
-  "objective": "Inclusive data and alternative ways to use a tool can reduce barriers.",
+  "scenario": "Just like missing green mangoes broke a fruit sorter, missing regional accents or children's speech patterns can make voice assistants fail for whole communities. Inspect fictional inclusion cases and choose responsible safeguards; without recording any voices.",
+  "objective": "Analyse fictional accent and language-inclusion data gaps in everyday AI tools and propose inclusive dataset coverage and human safeguards without collecting personal voice data.",
   "companion": "Tara",
   "connect": {
     "story": "India and the world are rich with hundreds of languages, dialects, and regional accents. When a voice tool is trained mostly on one accent or adult voices, children and regional speakers experience frustrating errors; an inclusion gap that designers must fix responsibly.",
@@ -23,7 +23,9 @@
         "text": "Secretly record students' voices in the hallway without permission."
       }
     ],
-    "predictionNote": "Responsible design. Inclusion means improving consented dataset diversity AND always offering accessible non-voice alternatives and human help."
+    "predictionNote": "Responsible design. Inclusion means improving consented dataset diversity AND always offering accessible non-voice alternatives and human help.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Consider both better representation and a way to use the kiosk without voice recognition."
   },
   "offline": {
     "summary": "Hold a respectful classroom discussion about regional language and accent diversity in apps/kiosks (using fictional scenarios only; NEVER recording student voices) and draft 3 fairness safeguards.",
@@ -239,12 +241,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Real-World Bias Cases",
-    "explanation": "Inclusive data and alternative ways to use a tool can reduce barriers.",
-    "everydayExample": "Think about why a fictional system might miss certain voices. The examples mostly contain one accent.",
-    "keyRule": "Inclusive data and alternative ways to use a tool can reduce barriers."
+    "conceptTitle": "Core Concept: Real-World Bias Cases",
+    "explanation": "India and the world are rich with hundreds of languages, dialects, and regional accents. When a voice tool is trained mostly on one accent or adult voices, children and regional speakers experience frustrating errors; an inclusion gap that designers must fix responsibly.",
+    "everydayExample": "Just like missing green mangoes broke a fruit sorter, missing regional accents or children's speech patterns can make voice assistants fail for whole communities. Inspect fictional inclusion cases and choose responsible safeguards; without recording any voices.",
+    "keyRule": "Responsible design. Inclusion means improving consented dataset diversity AND always offering accessible non-voice alternatives and human help."
   },
   "workedExample": {
+    "title": "Worked Example: Real-World Bias Cases",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Analyse fictional accent and language-inclusion data gaps in everyday AI tools and propose inclusive dataset coverage and human safeguards without collecting personal voice data.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Responsible design. Inclusion means improving consented dataset diversity AND always offering accessible non-voice alternatives and human help.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Fair AI protects BOTH inclusion and privacy; never trade away consent to collect data.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A classroom speech tool",
     "summary": "Think about why a fictional system might miss certain voices.",
     "steps": [

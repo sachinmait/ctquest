@@ -2,8 +2,8 @@
   "missionId": "G6-U4-M4",
   "lessonVersion": 1,
   "title": "Bias and Failure Testing",
-  "scenario": "Try to find weaknesses in your prototype, including unusual inputs and barriers for different users.",
-  "objective": "Testing failures and planning safeguards are part of responsible design.",
+  "scenario": "Red-team your own Capstone prototype. Try to break it on lighting shifts, missing data, accessibility barriers, and underrepresented cases; documenting AT LEAST 3 distinct failure or fairness risks paired with concrete human safeguards.",
+  "objective": "Identify and test at least 3 distinct failure, accessibility, or fairness risks in a Capstone prototype and design concrete human-in-the-loop mitigations.",
   "companion": "Kiko",
   "connect": {
     "story": "Even thoughtful prototypes have blind spots. By systematically testing at least 3 distinct failure or fairness risks; and asking peers to test accessibility; you catch harms BEFORE Demo Day.",
@@ -23,7 +23,9 @@
         "text": "Claim your prototype has zero risks."
       }
     ],
-    "predictionNote": "Correct. Peer testing almost always reveals a valuable 3rd edge case or accessibility risk."
+    "predictionNote": "Correct. Peer testing almost always reveals a valuable 3rd edge case or accessibility risk.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "The rubric asks for distinct, genuinely tested risks. Repeated rows do not provide new evidence."
   },
   "offline": {
     "summary": "Swap prototypes with a peer team for a 10-minute 'Friendly Red-Team Peer Test': ask peers to test accessibility (keyboard/large text/non-colour cues), unusual weather/lighting, and missing inputs.",
@@ -173,12 +175,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Bias and Failure Testing",
-    "explanation": "Testing failures and planning safeguards are part of responsible design.",
-    "everydayExample": "Search for ways a solution could fail. Check whether the system handles an empty measurement safely.",
-    "keyRule": "Testing failures and planning safeguards are part of responsible design."
+    "conceptTitle": "Core Concept: Bias and Failure Testing",
+    "explanation": "Even thoughtful prototypes have blind spots. By systematically testing at least 3 distinct failure or fairness risks; and asking peers to test accessibility; you catch harms BEFORE Demo Day.",
+    "everydayExample": "Red-team your own Capstone prototype. Try to break it on lighting shifts, missing data, accessibility barriers, and underrepresented cases; documenting AT LEAST 3 distinct failure or fairness risks paired with concrete human safeguards.",
+    "keyRule": "Correct. Peer testing almost always reveals a valuable 3rd edge case or accessibility risk."
   },
   "workedExample": {
+    "title": "Worked Example: Bias and Failure Testing",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Identify and test at least 3 distinct failure, accessibility, or fairness risks in a Capstone prototype and design concrete human-in-the-loop mitigations.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Peer testing almost always reveals a valuable 3rd edge case or accessibility risk.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: Can every classmate and teacher read, reach, and understand your prototype comfortably?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Challenge a prototype",
     "summary": "Search for ways a solution could fail.",
     "steps": [
