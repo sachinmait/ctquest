@@ -434,3 +434,6 @@ Plus production preview inspection: `npm run preview -- --host 127.0.0.1` verify
 | **Shared school-lab privacy & storage loss** | Medium | Default to anonymous alias + one-click Guest Mode; graceful in-memory fallback on storage denial; strict JSON/CSV import validation (size, schema, formula escaping); zero PII fields |
 | **Bundle bloat from assets, fonts, or optional 3D** | Medium | Lazy-load per-grade mission configs, ML datasets, and optional 3D chunks; optimize local SVG/WebP; track budgets (`≤300 KiB` gzip initial JS, `≤1 MB` first route, `≤1.5 MB` lazy 3D, `≤40 MB` offline cache) |
 | **Unresolved stakeholder/content choices** | Medium | Track all provisional defaults and pending signoffs explicitly in `docs/DECISIONS.md` so prototyping proceeds without silent assumptions |
+
+### Theme enhancement
+Scope: visual presentation, optional Three.js models and corresponding browser coverage. Complete web preview before handing over the patch. Preserve all curriculum and answer data. The full corrected source and incremental patch are separate; no remote publication performed. See THEME-UPDATE.md and the latest TEST-REPORT.md entry for verification and remaining pilot work.

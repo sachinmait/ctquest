@@ -85,7 +85,7 @@ test.describe('Phase 2 Grade 3 Unit 3.1 Vertical Slice E2E', () => {
 
     // Reload browser and confirm local draft & check state resumed!
     await page.reload();
-    await expect(page.getByText(/Saved on this browser/i)).toBeVisible();
+    await expect(page.getByText(/Work saved on this device/i)).toBeVisible();
     await expect(
       page.locator('.banner', { hasText: /Every prerequisite rule is satisfied/i }),
     ).toBeVisible();
@@ -191,7 +191,9 @@ test.describe('Phase 2 Grade 3 Unit 3.1 Vertical Slice E2E', () => {
 
     // Check Portfolio shows saved artifacts & Home shows "Continue learning"
     await page.goto('/#/portfolio');
-    await expect(page.getByRole('heading', { name: /Saved Mission Artifacts/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Things I made (2)', exact:true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Everyday Algorithms Artifact', exact:true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Debugging Lab Artifact', exact:true })).toBeVisible();
     await page.screenshot({
       path: `test-results/phase2-${slug}-portfolio.png`,
       fullPage: true,

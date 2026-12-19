@@ -84,3 +84,9 @@
 ## Phase 0 — Plan & Design Review
 - Audited all design pack guides, canonical curriculum map, schema, sample mission, synthetic datasets, and validator.
 - Authored `docs/PLAN.md` (with 59-mission/16-unit traceability) and `docs/DECISIONS.md`.
+
+## Playful theme / Three.js upgrade
+- Redesigned the home, world trail, unit path and mission interface, reusing original local art and mentors.
+- Added lazy-loaded Three.js 0.180.0 with live pixel, irrigation and neural visualisations, optional camera controls and 2D fallback.
+- Corrected visible pixel shade convention to match the supplied values. No assessment or curriculum data changes.
+- Added desktop/mobile browser coverage for the world trail, correct/incorrect prediction feedback, lazy 3D, blocked WebGL and simulation views.

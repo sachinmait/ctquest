@@ -1,8 +1,15 @@
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Leaf, ListChecks, Radio, HeartHandshake, Route, Grid3x3, Braces, SearchCheck, Droplets, ChartColumn, FlaskConical, Scale, Eye, BookOpenCheck, ShieldCheck, Rocket } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { getGrade, GRADE_WORLD_META, parseGradeParam } from '@/features/curriculum/curriculum';
 import { useProgress } from '@/features/progress/ProgressContext';
 import { NotFoundPage } from './NotFoundPage';
+
+const LANDMARK_ICONS = {
+  3: [Leaf, ListChecks, Radio, HeartHandshake],
+  4: [Route, Grid3x3, Braces, SearchCheck],
+  5: [Droplets, ChartColumn, FlaskConical, Scale],
+  6: [Eye, BookOpenCheck, ShieldCheck, Rocket],
+};
 
 export function GradeHubPage() {
   const { grade: gradeParam } = useParams();
@@ -12,19 +19,35 @@ export function GradeHubPage() {
   const grade = getGrade(gradeNum);
   const meta = GRADE_WORLD_META[gradeNum];
   const completed = (id: string) => ['digital-complete','artifact-pending','reviewed'].includes(envelope.progress[id]?.status ?? '');
-  const next = grade.units.flatMap(u => u.missions).find(m => !completed(m.id));
-  return <div className="stack-lg">
-    <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">All worlds</Link><span>/</span><span>Grade {gradeNum}</span></nav>
+  const missions = grade.units.flatMap(u => u.missions);
+  const next = missions.find(m => !completed(m.id));
+  const doneTotal = missions.filter(m => completed(m.id)).length;
+  return <div className="stack-lg grade-adventure" data-grade={gradeNum}>
+    <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">All worlds</Link><span aria-hidden="true">/</span><span>Grade {gradeNum}</span></nav>
     <section className="world-banner">
-      <div className="stack-sm"><span className="grade-label">Grade {gradeNum}</span><h1>{grade.world}</h1><p>{meta.tagline.replace('browser-local ', '').replace('toy neural layers','neural networks')}</p>{next && <div><Link className="btn btn-primary" to={`/mission/${next.id}`}>{envelope.progress[next.id]?.status === 'in-progress' ? 'Continue mission' : 'Start next mission'} <ArrowRight size={18} /></Link></div>}</div>
-      <img src={meta.coverSrc} alt="" width={720} height={480}/>
+      <div className="world-banner-copy stack-md"><span className="grade-label">Grade {gradeNum}</span><h1>{grade.world}</h1><p>{meta.tagline.replace('browser-local ', '').replace('toy neural layers','neural networks')}</p>
+        <div className="world-banner-progress"><progress value={doneTotal} max={missions.length} aria-label="World progress"/><span>{doneTotal} of {missions.length} missions finished</span></div>
+        {next && <div><Link className="btn btn-primary" to={`/mission/${next.id}`}>{envelope.progress[next.id]?.status === 'in-progress' ? 'Continue mission' : 'Start next mission'} <ArrowRight size={18} /></Link></div>}
+      </div>
+      <div className="world-banner-art"><img src={meta.coverSrc} alt="" width={720} height={480}/></div>
     </section>
-    <h2>Explore your learning trail</h2>
-    <div className="units-grid product-units">{grade.units.map((u,i) => {
-      const done = u.missions.filter(m => completed(m.id)).length;
-      return <Link className="unit-tile" key={u.id} to={`/grade/${gradeNum}/unit/${u.id}`}>
-        <span className="unit-number">{String(i+1).padStart(2,'0')}</span><div className="stack-sm"><h3>{meta.landmarks[i]}</h3><p>{u.title}</p><progress value={done} max={u.missions.length} aria-label={`${u.title} progress`} /><small>{done === u.missions.length ? <><CheckCircle2 size={16}/> Finished</> : `${done} of ${u.missions.length} missions finished`}</small></div><ArrowRight size={22}/>
-      </Link>;
-    })}</div>
+    <section className="trail-section" aria-labelledby="trail-heading">
+      <h2 id="trail-heading">Explore your learning trail</h2>
+      <ol className="quest-trail">
+        {grade.units.map((u,i) => {
+          const done = u.missions.filter(m => completed(m.id)).length;
+          const Icon = LANDMARK_ICONS[gradeNum][i] ?? Leaf;
+          return <li key={u.id} className="trail-stop">
+            <Link className="unit-tile trail-card" to={`/grade/${gradeNum}/unit/${u.id}`}>
+              <div className="landmark-icon"><Icon size={34} strokeWidth={2} aria-hidden="true"/><span className="trail-marker" aria-hidden="true">{done === u.missions.length ? <CheckCircle2 size={20}/> : i+1}</span></div>
+              <div className="trail-card-copy"><h3>{meta.landmarks[i]}</h3><p>{u.title}</p>
+                <div className="world-progress"><progress value={done} max={u.missions.length} aria-label={`${u.title} progress`} /><small>{done === u.missions.length ? <><CheckCircle2 size={16}/> Finished</> : `${done} of ${u.missions.length} missions finished`}</small></div>
+                <span className="world-action">{done === u.missions.length ? 'Revisit' : 'Explore'} <ArrowRight size={19} aria-hidden="true"/></span>
+              </div>
+            </Link>
+          </li>;
+        })}
+      </ol>
+    </section>
   </div>;
 }

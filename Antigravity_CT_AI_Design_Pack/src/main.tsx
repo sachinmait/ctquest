@@ -8,6 +8,7 @@ import '@fontsource/nunito-sans/800.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/worksheet.css';
+import './styles/quest-theme.css';
 import './styles/print.css';
 
 import { StrictMode } from 'react';

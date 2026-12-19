@@ -135,7 +135,7 @@ test.describe('Phase 7 Onboarding, Export/Import Safeguards, Teacher Mode, Offli
     try {
       await page.reload();
       await expect(
-        page.getByRole('heading', { name: /Settings, Backup & Offline/i }),
+        page.getByRole('heading', { name: 'Settings', exact:true }),
       ).toBeVisible();
 
       await page.goto('/#/mission/G3-U1-M1');

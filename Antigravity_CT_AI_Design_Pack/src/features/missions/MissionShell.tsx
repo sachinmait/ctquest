@@ -133,14 +133,13 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
     'Create one original test case of your own and verify whether the rule still holds.';
 
   return (
-    <div className={`stack-lg ${grade.grade >= 5 ? 'band-senior' : 'band-junior'}`}>
+    <div className={`stack-lg quest-mission ${grade.grade >= 5 ? 'band-senior' : 'band-junior'}`}>
       <nav className="breadcrumbs no-print" aria-label="Breadcrumb">
         <Link to="/">All worlds</Link>
         <span aria-hidden="true">/</span>
         <Link to={`/grade/${grade.grade}`}>Grade {grade.grade}</Link>
         <span aria-hidden="true">/</span>
         <Link to={`/grade/${grade.grade}/unit/${unit.id}`}>{unit.title}</Link>
-        <span aria-hidden="true">/</span>
         
       </nav>
 

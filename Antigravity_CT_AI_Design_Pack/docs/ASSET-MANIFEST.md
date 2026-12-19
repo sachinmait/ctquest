@@ -29,3 +29,8 @@ All four new files are original AI-generated illustrations commissioned for this
 | src/assets/worlds/world-1.webp | Grade 4 coding courtyard |
 | src/assets/worlds/world-2.webp | Grade 5 science workspace |
 | src/assets/worlds/world-3.webp | Grade 6 AI laboratory |
+
+### Playful theme update
+- Existing four local WebP world images and original companion SVGs retained. Theme uses CSS and installed local icon/font assets.
+- Three.js v0.180.0 is bundled locally as an optional lazy chunk (MIT). License distributed as `public/licenses/three-MIT.txt` and copied into `dist/licenses/` at build time.
+- Browser screenshots in `docs/theme-preview/` document actual local production preview; not requested from the learner-facing app and not runtime assets.

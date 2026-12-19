@@ -1,251 +1,170 @@
 import { RotateCcw, RotateCw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
 
 export interface Selective3DProps {
-  kind: 'irrigation' | 'neural';
-  /** For irrigation: moisture 0..100, threshold 0..100, pumpOn */
+  kind: 'irrigation' | 'neural' | 'pixels';
   moisture?: number;
   threshold?: number;
   pumpOn?: boolean;
-  /** For neural: weighted products and activation */
   weightedTerms?: { label: string; x: number; w: number; product: number }[];
   scoreWithBias?: number;
   activated?: boolean;
-  reducedMotion?: boolean;
+  pixelGrid?: number[][];
 }
 
-/**
- * Pure zero-dependency WebGL + isometric projection helper.
- * Tests WebGL availability safely and degrades cleanly to an accessible 2D SVG cutaway
- * whenever WebGL is disabled or blocked.
- */
-function canCreateWebGLContext(): boolean {
-  if (typeof document === 'undefined') return false;
-  try {
-    const probe = document.createElement('canvas');
-    const gl = probe.getContext('webgl2') ?? probe.getContext('webgl');
-    return gl !== null;
-  } catch {
-    return false;
-  }
+export function pixelHeight(brightness: number): number {
+  return Math.min(9, Math.max(0, brightness)) / 9 * 2.4;
 }
 
-export default function Selective3DView({
-  kind,
-  moisture = 30,
-  threshold = 30,
-  pumpOn = false,
-  weightedTerms = [],
-  scoreWithBias = 0,
-  activated = false,
-  reducedMotion = false,
-}: Selective3DProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [webglReady] = useState<boolean>(() => canCreateWebGLContext());
-  const [angleDeg, setAngleDeg] = useState<number>(28);
+function block(scene: THREE.Scene, x: number, y: number, z: number, w: number, h: number, d: number, colour: number) {
+  if (h <= 0) return;
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({color:colour, roughness:.78}));
+  mesh.position.set(x,y+h/2,z);
+  scene.add(mesh);
+}
 
-  useEffect(() => {
-    if (!webglReady) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+function line(scene: THREE.Scene, from: THREE.Vector3, to: THREE.Vector3, color: number) {
+  const geometry = new THREE.BufferGeometry().setFromPoints([from,to]);
+  scene.add(new THREE.Line(geometry,new THREE.LineBasicMaterial({color})));
+}
 
-    const w = canvas.width;
-    const h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
+function makeScene(props: Selective3DProps) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#f5f4ff');
+  scene.add(new THREE.HemisphereLight(0xffffff,0x777294,2.4));
+  const light = new THREE.DirectionalLight(0xffffff,2.3);
+  light.position.set(-5,9,6);
+  scene.add(light);
 
-    // Subtle isometric 3D projection matrix based on angleDeg
-    const rad = (angleDeg * Math.PI) / 180;
-    const cosA = Math.cos(rad);
-    const sinA = Math.sin(rad);
-
-    const project = (x: number, y: number, z: number): [number, number] => {
-      const rx = x * cosA - z * sinA;
-      const rz = x * sinA + z * cosA;
-      const sx = w / 2 + rx * 1.15;
-      const sy = h * 0.62 - y * 1.05 + rz * 0.42;
-      return [sx, sy];
-    };
-
-    const drawBox = (
-      cx: number,
-      cy: number,
-      cz: number,
-      bw: number,
-      bh: number,
-      bd: number,
-      topColor: string,
-      leftColor: string,
-      rightColor: string,
-    ) => {
-      const x0 = cx - bw / 2;
-      const x1 = cx + bw / 2;
-      const y0 = cy;
-      const y1 = cy + bh;
-      const z0 = cz - bd / 2;
-      const z1 = cz + bd / 2;
-
-      const p = [
-        project(x0, y0, z0),
-        project(x1, y0, z0),
-        project(x1, y0, z1),
-        project(x0, y0, z1),
-        project(x0, y1, z0),
-        project(x1, y1, z0),
-        project(x1, y1, z1),
-        project(x0, y1, z1),
-      ];
-
-      // Left face
-      ctx.beginPath();
-      ctx.moveTo(p[0]![0], p[0]![1]);
-      ctx.lineTo(p[3]![0], p[3]![1]);
-      ctx.lineTo(p[7]![0], p[7]![1]);
-      ctx.lineTo(p[4]![0], p[4]![1]);
-      ctx.closePath();
-      ctx.fillStyle = leftColor;
-      ctx.fill();
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      // Right/front face
-      ctx.beginPath();
-      ctx.moveTo(p[3]![0], p[3]![1]);
-      ctx.lineTo(p[2]![0], p[2]![1]);
-      ctx.lineTo(p[6]![0], p[6]![1]);
-      ctx.lineTo(p[7]![0], p[7]![1]);
-      ctx.closePath();
-      ctx.fillStyle = rightColor;
-      ctx.fill();
-      ctx.stroke();
-
-      // Top face
-      ctx.beginPath();
-      ctx.moveTo(p[4]![0], p[4]![1]);
-      ctx.lineTo(p[5]![0], p[5]![1]);
-      ctx.lineTo(p[6]![0], p[6]![1]);
-      ctx.lineTo(p[7]![0], p[7]![1]);
-      ctx.closePath();
-      ctx.fillStyle = topColor;
-      ctx.fill();
-      ctx.stroke();
-    };
-
-    if (kind === 'irrigation') {
-      // Soil bed cutaway block
-      drawBox(0, -40, 0, 150, 48, 90, '#a16207', '#713f12', '#854d0e');
-      // Moisture saturation layer inside cutaway
-      const waterH = Math.max(4, Math.round((moisture / 100) * 44));
-      drawBox(0, -38, 12, 136, waterH, 68, '#38bdf8', '#0284c7', '#0369a1');
-      // Plant stem & leaf block on top
-      const plantColor = moisture < 25 ? '#d97706' : moisture > 75 ? '#2563eb' : '#16a34a';
-      drawBox(0, 8, 0, 26, 42, 26, '#4ade80', plantColor, '#15803d');
-      // Drip pipe indicator
-      drawBox(-58, 22, 0, 20, 14, 20, pumpOn ? '#0ea5e9' : '#94a3b8', '#475569', '#334155');
-    } else {
-      // 3D Neural Layer Stack: Input nodes -> Weighted Sum block -> Output node
-      const count = Math.max(1, weightedTerms.length);
-      weightedTerms.forEach((term, idx) => {
-        const zOff = (idx - (count - 1) / 2) * 42;
-        const activeIn = term.x === 1;
-        drawBox(
-          -110,
-          -10,
-          zOff,
-          30,
-          activeIn ? 34 : 14,
-          26,
-          activeIn ? '#2dd4bf' : '#cbd5e1',
-          activeIn ? '#0d9488' : '#94a3b8',
-          activeIn ? '#0f766e' : '#64748b',
-        );
-      });
-      // Weighted sum hidden layer column
-      const sumHeight = Math.max(14, Math.min(72, Math.abs(scoreWithBias) * 14 + 16));
-      drawBox(0, -10, 0, 42, sumHeight, 64, '#a78bfa', '#7c3aed', '#6d28d9');
-      // Output activation block
-      drawBox(
-        110,
-        -10,
-        0,
-        36,
-        activated ? 52 : 18,
-        36,
-        activated ? '#4ade80' : '#fca5a5',
-        activated ? '#16a34a' : '#dc2626',
-        activated ? '#15803d' : '#b91c1c',
-      );
+  const { kind, moisture=0, threshold=0, pumpOn=false, pixelGrid=[], weightedTerms=[], scoreWithBias=0, activated=false } = props;
+  if (kind === 'pixels') {
+    const rows = pixelGrid.length;
+    const cols = Math.max(1,...pixelGrid.map(row=>row.length));
+    block(scene,0,-.18,0,cols+.25,.18,rows+.25,0x7765a8);
+    pixelGrid.forEach((row,r)=>row.forEach((value,c)=>{
+      const h = pixelHeight(value);
+      const x = c-(cols-1)/2;
+      const z = r-(rows-1)/2;
+      // Dark pixels are genuinely zero height above the platform; thin base tiles preserve position.
+      block(scene,x,0,z,.88,.035,.88,0x38456a);
+      block(scene,x,.035,z,.88,h,.88,0xffc75e);
+    }));
+  } else if (kind === 'irrigation') {
+    // Conceptual level model (not a claim that soil water forms a separate physical layer).
+    block(scene,0,-.24,0,5.6,.24,2.7,0x8e623e);
+    block(scene,-1.7,0,0,1.5,2.6*moisture/100,1.65,0x2589ed);
+    block(scene,.3,0,0,1.5,2.6*threshold/100,1.65,0xf4b945);
+    block(scene,2.05,0,0,1.0,.55,1.1,pumpOn?0x219653:0x8791a6);
+    // Both quantitative columns share the same scale and visible top limit.
+    for (const x of [-1.7,.3]) {
+      line(scene,new THREE.Vector3(x-.9,0,.84),new THREE.Vector3(x-.9,2.6,.84),0x46516b);
+      for (const fraction of [0,.25,.5,.75,1]) line(scene,new THREE.Vector3(x-.98,2.6*fraction,.84),new THREE.Vector3(x-.78,2.6*fraction,.84),0x46516b);
     }
-  }, [webglReady, angleDeg, kind, moisture, pumpOn, weightedTerms, scoreWithBias, activated]);
+  } else {
+    // Heights encode magnitude, sign is separate: positive bars rise; negative bars extend down.
+    // A single shared factor ensures products and the score are visually comparable.
+    const scale=2.2/Math.max(1,Math.abs(scoreWithBias),...weightedTerms.map(t=>Math.abs(t.product)));
+    // A wire baseline keeps negative values visible from above rather than hiding them inside a solid platform.
+    const extent=Math.max(1.5,weightedTerms.length*.45+.35);
+    for (const z of [-extent,extent]) line(scene,new THREE.Vector3(-3.3,0,z),new THREE.Vector3(3.3,0,z),0x8b9bbb);
+    for (const x of [-3.3,3.3]) line(scene,new THREE.Vector3(x,0,-extent),new THREE.Vector3(x,0,extent),0x8b9bbb);
+    weightedTerms.forEach((t,i)=>{
+      const z=(i-(weightedTerms.length-1)/2)*.9;
+      const h=Math.abs(t.product)*scale;
+      if(h===0) block(scene,-2,-.025,z,.8,.05,.72,0x596982);
+      else block(scene,-2,t.product<0?-h:0,z,.8,h,.72,t.product<0?0xd75468:0x3178d5);
+      line(scene,new THREE.Vector3(-1.55,.1,z),new THREE.Vector3(0,.1,0),0x6d7898);
+    });
+    const scoreHeight=Math.abs(scoreWithBias)*scale;
+    if(scoreHeight===0) block(scene,0,-.025,0,.95,.05,.95,0x596982);
+    else block(scene,0,scoreWithBias<0?-scoreHeight:0,0,.95,scoreHeight,.95,scoreWithBias<0?0xd75468:0x7952c5);
+    line(scene,new THREE.Vector3(.48,.1,0),new THREE.Vector3(2,.1,0),0x6d7898);
+    block(scene,2,0,0,1.25,.65,1.25,activated?0x219653:0x8791a6);
+  }
+  return scene;
+}
 
-  const description =
-    kind === 'irrigation'
-      ? `3D soil moisture cutaway: soil moisture at ${moisture}%, threshold ${threshold}%, pump ${pumpOn ? 'ON' : 'OFF'}.`
-      : `3D neural layer cutaway: ${weightedTerms.length} inputs, weighted score ${scoreWithBias}, output ${activated ? 'ACTIVATED' : 'NOT ACTIVATED'}.`;
+function disposeScene(scene: THREE.Scene) {
+  scene.traverse(obj=>{
+    if (obj instanceof THREE.Mesh || obj instanceof THREE.Line) {
+      obj.geometry.dispose();
+      const materials=Array.isArray(obj.material)?obj.material:[obj.material];
+      materials.forEach(m=>m.dispose());
+    }
+  });
+}
 
-  return (
-    <div className="viz3d-shell stack-sm" role="region" aria-label={description}>
-      <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-        <strong>
-          {kind === 'irrigation'
-            ? 'Optional 3D Soil Moisture Cutaway'
-            : 'Optional 3D Neural Layer Cutaway'}
-        </strong>
-        <span className="pill">
-          {webglReady
-            ? reducedMotion
-              ? '3D Static View (Reduced Motion)'
-              : 'Interactive 3D View'
-            : '2D Fallback Active (WebGL unavailable)'}
-        </span>
-      </div>
+/** Optional WebGL scene. Only renders on changes; no animation loop or pointer-only controls. */
+export default function Selective3DView(props: Selective3DProps) {
+  const {kind, moisture=0, threshold=0, pumpOn=false, weightedTerms=[], scoreWithBias=0, activated=false, pixelGrid=[]}=props;
+  const canvasRef=useRef<HTMLCanvasElement>(null);
+  const rendererRef=useRef<THREE.WebGLRenderer|null>(null);
+  const [available,setAvailable]=useState(true);
+  const [angle,setAngle]=useState(30);
 
-      {webglReady ? (
-        <>
-          <canvas
-            ref={canvasRef}
-            width={460}
-            height={210}
-            className="viz3d-canvas"
-            role="img"
-            aria-label={description}
-          />
-          <div className="meta-row no-print">
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => setAngleDeg((a) => (a - 15 + 360) % 360)}
-            >
-              <RotateCcw size={16} aria-hidden="true" />
-              <span>Rotate left</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => setAngleDeg((a) => (a + 15) % 360)}
-            >
-              <RotateCw size={16} aria-hidden="true" />
-              <span>Rotate right</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => setAngleDeg(28)}
-            >
-              Reset angle ({angleDeg}°)
-            </button>
-          </div>
-        </>
-      ) : (
-        <div className="banner banner-info" role="status">
-          <span>
-            WebGL 3D is unavailable or disabled in this browser. All measurements, charts and
-            answers remain completely accessible in the 2D view above: {description}
-          </span>
+  useEffect(()=>{
+    const canvas=canvasRef.current;
+    if(!canvas) return;
+    let renderer: THREE.WebGLRenderer|undefined;
+    const lost=(event:Event)=>{event.preventDefault();setAvailable(false);};
+    try {
+      // Three.js uses WebGL2. Never create a context when the option is closed.
+      const context=canvas.getContext('webgl2',{alpha:false,antialias:true});
+      if(!context) {setAvailable(false);return;}
+      renderer=new THREE.WebGLRenderer({canvas,context,antialias:true,alpha:false});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+      renderer.setSize(800,480,false);
+      rendererRef.current=renderer;
+      canvas.addEventListener('webglcontextlost',lost);
+    } catch {
+      renderer?.dispose();
+      setAvailable(false);
+    }
+    return ()=>{
+      canvas.removeEventListener('webglcontextlost',lost);
+      renderer?.dispose();
+      rendererRef.current=null;
+    };
+  },[]);
+
+  useEffect(()=>{
+    const renderer=rendererRef.current;
+    if(!renderer || !available) return;
+    const scene=makeScene({kind,moisture,threshold,pumpOn,weightedTerms,scoreWithBias,activated,pixelGrid});
+    try {
+      const camera=new THREE.OrthographicCamera(-6,6,3.6,-3.6,.1,60);
+      const radians=angle*Math.PI/180;
+      camera.position.set(10*Math.sin(radians),7.4,10*Math.cos(radians));
+      camera.lookAt(0,kind==='pixels'?.55:kind==='irrigation'?.8:0,0);
+      renderer.render(scene,camera);
+    } catch {
+      setAvailable(false);
+    } finally {
+      disposeScene(scene);
+    }
+  },[available,angle,kind,moisture,threshold,pumpOn,weightedTerms,scoreWithBias,activated,pixelGrid]);
+
+  const title=kind==='irrigation'?'Soil moisture in 3D':kind==='neural'?'Neural layer in 3D':'Pixel brightness in 3D';
+  const description=kind==='irrigation'? `Moisture ${moisture}%, threshold ${threshold}%, pump ${pumpOn?'on':'off'}.`
+    :kind==='neural'?`Products: ${weightedTerms.map(t=>`${t.label}: ${t.product}`).join(', ')}. Score including bias: ${scoreWithBias}. Output ${activated?'activated':'not activated'}.`
+    : 'The 5 by 5 input matrix is represented as columns. Every column height is proportional to its pixel brightness; zero is flat and 9 is tallest.';
+  return <section className="viz3d-shell stack-sm" aria-label={title}>
+    <h4>{title}</h4>
+    <p>{description}</p>
+    {available ? <>
+      <div className="viz3d-stage">
+        <canvas ref={canvasRef} width={800} height={480} className="viz3d-canvas" role="img" aria-label={description}/>
+        <div className="viz3d-stage-legend">
+          {kind==='irrigation' ? <><span><strong>Blue:</strong> moisture {moisture}%</span><span><strong>Yellow:</strong> threshold {threshold}%</span><span><strong>Pump:</strong> {pumpOn?'on (green)':'off (grey)'}</span></> : kind==='neural' ? <><span><strong>Blue / red:</strong> positive / negative products</span><span><strong>Score:</strong> {scoreWithBias}</span><span><strong>Output:</strong> {activated?'activated':'not activated'}</span></> : <><span><strong>0:</strong> flat tile</span><span><strong>9:</strong> tallest column</span><span>Edit a pixel above to see its height change.</span></>}
         </div>
-      )}
-    </div>
-  );
+      </div>
+      <div className="meta-row">
+        <button type="button" className="btn btn-secondary" onClick={()=>setAngle(a=>(a+345)%360)}><RotateCcw size={18} aria-hidden="true"/>Rotate left</button>
+        <button type="button" className="btn btn-secondary" onClick={()=>setAngle(a=>(a+15)%360)}><RotateCw size={18} aria-hidden="true"/>Rotate right</button>
+        <button type="button" className="btn btn-secondary" onClick={()=>setAngle(30)}>Reset angle ({angle}°)</button>
+      </div>
+      <p className="sr-only" aria-live="polite">Viewing angle {angle} degrees.</p>
+    </> : <div className="banner banner-info" role="status"><strong>2D Fallback Active (WebGL unavailable)</strong><p>WebGL 3D is unavailable or disabled in this browser. Continue using the original 2D activity and exact values above. Nothing is lost.</p></div>}
+  </section>;
 }

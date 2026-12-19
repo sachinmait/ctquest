@@ -50,3 +50,9 @@ The following items from `README.md` are **not blockers for Phases 1–5 prototy
 - Original AI-generated world illustration atlas, existing companions, grade-specific colour tokens. No third-party runtime assets.
 - Capstone executable workbench deliberately small (one numerical feature for kNN, two-split decision tree, adjustable cutoff); custom or sample measurements, not fabricated community data.
 - Do not release until actual browser verification and educator signoff.
+
+## Playful presentation upgrade
+- Chose a purple/gold home palette and distinct Grade 3 green, Grade 4 blue, Grade 5 violet and Grade 6 teal accents. Existing four illustrated worlds and four established mentor identities are retained.
+- Replaced the earlier Canvas projection pretending to require WebGL with an actual on-demand Three.js renderer. Scenes use the real worksheet values and have no continuous render loop. Pixel colour and height represent the same brightness value; original evaluator unchanged.
+- Preserved all 59 mission configurations and all evaluator files byte for byte. No curriculum or assessment refactoring is authorised by the theme work.
+- Updated directly impacted 3D e2e control names to match the child-facing wording. Full test status is recorded separately; automated accessibility scans are not a substitute for real-device and assistive-technology evaluation.

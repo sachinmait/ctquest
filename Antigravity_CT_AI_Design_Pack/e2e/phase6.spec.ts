@@ -26,7 +26,7 @@ test.describe('Phase 6 Self-Paced Character-Led Learning, Adaptive Remediation &
     // 1. Grade 3 Unit 3.1 Self-Learning Pilot (G3-U1-M1)
     await page.goto('/#/mission/G3-U1-M1');
     // Stage A Discover (Tara · Concept Mentor)
-    await expect(page.getByText(/Tara/i)).toBeVisible();
+    await expect(page.getByText('Tara', {exact:true})).toBeVisible();
     await page.getByRole('radio', { name: /stirring an empty glass/i }).click();
     // Stage B Understand card reveals automatically after prediction
     await expect(page.getByRole('heading', { name: /What makes a clear algorithm/i })).toBeVisible();
@@ -76,8 +76,8 @@ test.describe('Phase 6 Self-Paced Character-Led Learning, Adaptive Remediation &
     // 2. Grade 5 Optional Lazy-Loaded 3D Soil Cutaway (G5-U1-M2)
     await page.goto('/#/mission/G5-U1-M2');
     await page.getByRole('button', { name: '3. Play', exact: true }).click();
-    await page.getByRole('button', { name: /Explore optional 3D cutaway/i }).click();
-    await expect(page.getByText(/Optional 3D Soil Moisture Cutaway/i)).toBeVisible();
+    await page.getByRole('button', { name: /Explore in 3D/i }).click();
+    await expect(page.getByText(/Soil moisture in 3D/i)).toBeVisible();
 
     await page.screenshot({
       path: `test-results/phase6-${slug}-g5-3d.png`,
@@ -87,8 +87,10 @@ test.describe('Phase 6 Self-Paced Character-Led Learning, Adaptive Remediation &
     // 3. Learning Passport (Independent Mastery vs Assisted & Nila Recommendation)
     await page.goto('/#/portfolio');
     await expect(page.getByRole('heading', { name: /Learning Passport/i })).toBeVisible();
-    await expect(page.getByText(/Nila · Recommended Next Step/i)).toBeVisible();
-    await expect(page.locator('.pill', { hasText: /independent mastery/i })).toBeVisible();
+    await expect(page.getByText(/Nila · Try this next/i)).toBeVisible();
+    // One successful task is not full independent mission mastery.
+    await expect(page.locator('.metric-tile').filter({hasText:'Solved on your own'}).locator('.metric-value')).toHaveText('0');
+    await expect(page.locator('.metric-tile').filter({hasText:'Missions finished'}).locator('.metric-value')).toHaveText('0/59');
 
     const passAxe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
@@ -126,7 +128,7 @@ test.describe('Phase 6 Self-Paced Character-Led Learning, Adaptive Remediation &
 
     await page.goto('/#/mission/G6-U1-M2');
     await page.getByRole('button', { name: '3. Play', exact: true }).click();
-    await page.getByRole('button', { name: /Explore optional 3D cutaway/i }).click();
+    await page.getByRole('button', { name: /Explore in 3D/i }).click();
     await expect(page.getByText(/2D Fallback Active \(WebGL unavailable\)/i)).toBeVisible();
     await expect(page.getByText(/WebGL 3D is unavailable or disabled/i)).toBeVisible();
   });

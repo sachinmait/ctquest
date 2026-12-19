@@ -78,7 +78,7 @@ test.describe('Phase 8 Independent Release QA Suite', () => {
     // Grade 3 first-time learner: Discover -> Understand -> Watch & Learn -> repeated mistakes -> hints -> recovery -> reload
     await page.goto('/#/mission/G3-U1-M1');
     await expect(page.getByRole('heading', { name: 'Everyday Algorithms', level: 1 })).toBeVisible();
-    await page.getByRole('radio').first().click();
+    await page.getByRole('radio', {name: /stirring an empty glass/i}).click();
     await expect(page.getByRole('heading', { name: /What makes a clear algorithm/i })).toBeVisible();
 
     await page.getByRole('button', { name: '3. Play', exact: true }).click();
@@ -117,21 +117,21 @@ test.describe('Phase 8 Independent Release QA Suite', () => {
     // Grade 4 first-time learner: Binary Basics (Discover -> Understand -> Play)
     await page.goto('/#/mission/G4-U2-M1');
     await expect(page.getByRole('heading', { name: 'Binary Basics', level: 1 })).toBeVisible();
-    await page.getByRole('radio').first().click();
+    await page.getByRole('radio', {name: /Binary 10101/i}).click();
     await page.getByRole('button', { name: '3. Play', exact: true }).click();
     await expect(page.getByText(/Watch and Learn/i)).toBeVisible();
 
     // Grade 5 first-time learner: Hands-On Training local ML lab (Discover -> Understand -> Play)
     await page.goto('/#/mission/G5-U3-M2');
     await expect(page.getByRole('heading', { name: 'Hands-On Training', level: 1 })).toBeVisible();
-    await page.getByRole('radio').first().click();
+    await page.getByRole('radio', {name: /realistic lighting variations/i}).click();
     await page.getByRole('button', { name: '3. Play', exact: true }).click();
     await expect(page.getByText(/Watch and Learn/i)).toBeVisible();
 
     // Grade 6 first-time learner: Sentiment & Text Classification (Discover -> Understand -> Play)
     await page.goto('/#/mission/G6-U1-M3');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await page.getByRole('radio').first().click();
+    await page.getByRole('radio', {name: /ignores how/i}).click();
     await page.getByRole('button', { name: '3. Play', exact: true }).click();
     await expect(page.getByText(/Watch and Learn/i)).toBeVisible();
 

@@ -9,6 +9,7 @@ import {
 } from '@/features/engines/pixelsEdges/pixelsEdgesEngine';
 import type { TaskCheckRecord, WorksheetMode } from '@/features/progress/storage';
 import type { PixelsEdgesTaskConfig } from '@/features/worksheets/types';
+import { Selective3DToggle } from '@/features/viz3d/Selective3DToggle';
 import { HintLadderBox } from './HintLadderBox';
 
 interface PixelsEdgesTaskProps {
@@ -148,8 +149,8 @@ export function PixelsEdgesTask({
                   r < inspectCell.r + 3 &&
                   c >= inspectCell.c &&
                   c < inspectCell.c + 3;
-                const shade = Math.round(255 - (val / 9) * 200);
-                const textColor = val >= 5 ? '#ffffff' : '#0f172a';
+                const shade = Math.round(45 + (val / 9) * 210);
+                const textColor = shade >= 128 ? '#0f172a' : '#ffffff';
                 return (
                   <button
                     key={`${r}-${c}`}
@@ -213,6 +214,8 @@ export function PixelsEdgesTask({
           </div>
         </div>
       </div>
+
+      <Selective3DToggle kind="pixels" pixelGrid={value.grid} />
 
       {/* Live Multiply-and-Add Formula Bar */}
       <div className="code-rule-box" aria-live="polite">
