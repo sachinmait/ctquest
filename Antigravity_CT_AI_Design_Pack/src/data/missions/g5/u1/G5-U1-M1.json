@@ -2,8 +2,8 @@
   "missionId": "G5-U1-M1",
   "lessonVersion": 1,
   "title": "Coordinates and Events",
-  "scenario": "Build a pond and meadow ecosystem on a coordinate grid. Show where organisms live and how energy moves.",
-  "objective": "Coordinates locate objects; labelled arrows describe relationships.",
+  "scenario": "Kiko is modelling a local pond-and-meadow ecosystem on a Cartesian (X, Y) coordinate plane. Place each organism accurately and trace the scientific direction of energy flow.",
+  "objective": "Position ecosystem actors using labelled (X, Y) coordinates and verify food-chain energy-flow arrows from Producer to Top Consumer.",
   "companion": "Kiko",
   "connect": {
     "story": "In Grade 5 science simulations, every moving object has an X (horizontal) and Y (vertical) coordinate, and events trigger when one organism interacts with another.",
@@ -23,7 +23,9 @@
         "text": "In random directions because arrows do not have a fixed meaning."
       }
     ],
-    "predictionNote": "Correct. Food-chain arrows always show the flow of energy from the organism eaten to the organism that receives energy."
+    "predictionNote": "Correct. Food-chain arrows always show the flow of energy from the organism eaten to the organism that receives energy.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Follow the energy that moves from an organism being eaten to the organism eating it."
   },
   "offline": {
     "summary": "Draw a 5×5 (X=0.4, Y=0.4) coordinate grid on squared paper, sketch a 4-stage local food chain at specific coordinates, and verify arrow direction with a partner.",
@@ -280,12 +282,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Coordinates and Events",
-    "explanation": "Coordinates locate objects; labelled arrows describe relationships.",
-    "everydayExample": "Locate places and describe how they connect. A pond at (2, 3) is two units across and three units up.",
-    "keyRule": "Coordinates locate objects; labelled arrows describe relationships."
+    "conceptTitle": "Core Concept: Coordinates and Events",
+    "explanation": "In Grade 5 science simulations, every moving object has an X (horizontal) and Y (vertical) coordinate, and events trigger when one organism interacts with another.",
+    "everydayExample": "Kiko is modelling a local pond-and-meadow ecosystem on a Cartesian (X, Y) coordinate plane. Place each organism accurately and trace the scientific direction of energy flow.",
+    "keyRule": "Correct. Food-chain arrows always show the flow of energy from the organism eaten to the organism that receives energy."
   },
   "workedExample": {
+    "title": "Worked Example: Coordinates and Events",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Position ecosystem actors using labelled (X, Y) coordinates and verify food-chain energy-flow arrows from Producer to Top Consumer.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Food-chain arrows always show the flow of energy from the organism eaten to the organism that receives energy.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "The first number in (X, Y) is always horizontal (X); the second is vertical (Y).",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Map a park",
     "summary": "Locate places and describe how they connect.",
     "steps": [

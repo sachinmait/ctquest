@@ -2,8 +2,8 @@
   "missionId": "G3-U2-M3",
   "lessonVersion": 1,
   "title": "Yes/No Decision Trees",
-  "scenario": "Kiko needs a guide to sort garden animals and classroom items using yes-or-no questions.",
-  "objective": "Each question must have two clear answers.",
+  "scenario": "Kiko is building a Yes/No field guide to classify local garden animals and classroom waste items. Help choose crisp Yes/No questions and test unseen cards.",
+  "objective": "Build an acyclic Yes/No decision tree and verify its branches on unseen labelled test cards.",
   "companion": "Kiko",
   "connect": {
     "story": "A decision tree asks one simple Yes/No question at a time. Each answer sends an item down a clear branch until it reaches a final group (a leaf).",
@@ -23,7 +23,9 @@
         "text": "Asking the exact same question twice in a row."
       }
     ],
-    "predictionNote": "Correct. Observable Yes/No questions keep everyone; and every computer rule; consistent."
+    "predictionNote": "Correct. Observable Yes/No questions keep everyone; and every computer rule; consistent.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Can different people look at the same object and agree on the answer to the question?"
   },
   "offline": {
     "summary": "Draw a large Yes/No branching tree on chart paper and test 6 animal or waste picture cards by walking each card physically down the YES or NO arrows.",
@@ -382,12 +384,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Yes/No Decision Trees",
-    "explanation": "Each question must have two clear answers.",
-    "everydayExample": "Make a yes or no guide for sorting snacks. Does the snack have a peel?",
-    "keyRule": "Each question must have two clear answers."
+    "conceptTitle": "Core Concept: Yes/No Decision Trees",
+    "explanation": "A decision tree asks one simple Yes/No question at a time. Each answer sends an item down a clear branch until it reaches a final group (a leaf).",
+    "everydayExample": "Kiko is building a Yes/No field guide to classify local garden animals and classroom waste items. Help choose crisp Yes/No questions and test unseen cards.",
+    "keyRule": "Correct. Observable Yes/No questions keep everyone; and every computer rule; consistent."
   },
   "workedExample": {
+    "title": "Worked Example: Yes/No Decision Trees",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Build an acyclic Yes/No decision tree and verify its branches on unseen labelled test cards.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Observable Yes/No questions keep everyone; and every computer rule; consistent.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "A decision tree needs a clear Yes or No question based on facts anyone can check.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Lunchbox decision guide",
     "summary": "Make a yes or no guide for sorting snacks.",
     "steps": [

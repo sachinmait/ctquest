@@ -2,8 +2,8 @@
   "missionId": "G4-U1-M4",
   "lessonVersion": 1,
   "title": "Traffic and Pedestrian Simulator",
-  "scenario": "Design a pretend traffic crossing with safe signal changes for cars and people.",
-  "objective": "A safe signal must prevent conflicting actions.",
+  "scenario": "Unit 4.1 Project. Design a safe conceptual Traffic & Pedestrian Crossing state machine so vehicles slow down (Green → Amber → Red) BEFORE pedestrians ever see WALK.",
+  "objective": "Configure safe conditional traffic-crossing phases that prohibit conflicting Green + Walk states and pass pedestrian-request safety checks.",
   "companion": "Nila",
   "connect": {
     "story": "Safety-critical systems use strict state rules so dangerous combinations; like Vehicles GREEN and Pedestrians WALK at the same time; are impossible.",
@@ -23,7 +23,9 @@
         "text": "Skip AMBER and flash all lights randomly."
       }
     ],
-    "predictionNote": "Exact. Green → Amber → Red (Wait → Walk) → Wait keeps every state safe."
+    "predictionNote": "Exact. Green → Amber → Red (Wait → Walk) → Wait keeps every state safe.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Pedestrians and vehicles must not have permission to cross the same space at the same time."
   },
   "offline": {
     "summary": "Model a classroom pedestrian crossing using red, amber, green, wait, and walk coloured paper cards. Check every card pair to prove zero Green+Walk conflicts exist.",
@@ -237,12 +239,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Traffic and Pedestrian Simulator",
-    "explanation": "A safe signal must prevent conflicting actions.",
-    "everydayExample": "Plan a safe pretend one-lane bridge signal. Let cars from the left cross while the right signal is red.",
-    "keyRule": "A safe signal must prevent conflicting actions."
+    "conceptTitle": "Core Concept: Traffic and Pedestrian Simulator",
+    "explanation": "Safety-critical systems use strict state rules so dangerous combinations; like Vehicles GREEN and Pedestrians WALK at the same time; are impossible.",
+    "everydayExample": "Unit 4.1 Project. Design a safe conceptual Traffic & Pedestrian Crossing state machine so vehicles slow down (Green → Amber → Red) BEFORE pedestrians ever see WALK.",
+    "keyRule": "Exact. Green → Amber → Red (Wait → Walk) → Wait keeps every state safe."
   },
   "workedExample": {
+    "title": "Worked Example: Traffic and Pedestrian Simulator",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Configure safe conditional traffic-crossing phases that prohibit conflicting Green + Walk states and pass pedestrian-request safety checks.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. Green → Amber → Red (Wait → Walk) → Wait keeps every state safe.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Pedestrians must only cross when vehicles have a full RED stop light.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A bridge crossing",
     "summary": "Plan a safe pretend one-lane bridge signal.",
     "steps": [

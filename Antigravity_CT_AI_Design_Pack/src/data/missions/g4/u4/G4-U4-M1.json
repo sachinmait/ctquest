@@ -2,8 +2,8 @@
   "missionId": "G4-U4-M1",
   "lessonVersion": 1,
   "title": "Can Computers Make Things Up?",
-  "scenario": "Nila found unusual pretend pictures. Spot clues that a picture might be edited, but remember to check.",
-  "objective": "An unusual detail is a clue, not proof.",
+  "scenario": "Nila found two silly fictional classroom images; a flying elephant and a six-fingered poster hand. Help flag visual clues AND learn why clues are NOT final proof.",
+  "objective": "Inspect fictional edited/AI-style images, distinguish visual clues from definitive proof, and recognise that 'looks normal' does not prove an image is real.",
   "companion": "Nila",
   "connect": {
     "story": "Modern software can generate convincing pictures of things that never happened; like elephants with butterfly wings. Even weirder, sometimes synthetic images have odd clues, while other times they look completely normal.",
@@ -23,7 +23,9 @@
         "text": "Computers can never make realistic pictures."
       }
     ],
-    "predictionNote": "Correct. Odd fingers are a helpful CLUE to investigate, never a magical proof test."
+    "predictionNote": "Correct. Odd fingers are a helpful CLUE to investigate, never a magical proof test.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "A realistic-looking image can still be edited. What other evidence would help you check it?"
   },
   "offline": {
     "summary": "Examine 2 silly fictional classroom drawings (a flying elephant and a six-fingered cartoon poster) in pairs and list what is a visual clue vs. what you would check to verify the truth.",
@@ -312,12 +314,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Can Computers Make Things Up?",
-    "explanation": "An unusual detail is a clue, not proof.",
-    "everydayExample": "Look closely at a pretend edited picture. A bicycle appears taller than a building.",
-    "keyRule": "An unusual detail is a clue, not proof."
+    "conceptTitle": "Core Concept: Can Computers Make Things Up?",
+    "explanation": "Modern software can generate convincing pictures of things that never happened; like elephants with butterfly wings. Even weirder, sometimes synthetic images have odd clues, while other times they look completely normal.",
+    "everydayExample": "Nila found two silly fictional classroom images; a flying elephant and a six-fingered poster hand. Help flag visual clues AND learn why clues are NOT final proof.",
+    "keyRule": "Correct. Odd fingers are a helpful CLUE to investigate, never a magical proof test."
   },
   "workedExample": {
+    "title": "Worked Example: Can Computers Make Things Up?",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Inspect fictional edited/AI-style images, distinguish visual clues from definitive proof, and recognise that 'looks normal' does not prove an image is real.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Odd fingers are a helpful CLUE to investigate, never a magical proof test.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Remember: visual oddities are clues, never a 100% test.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "The giant bicycle",
     "summary": "Look closely at a pretend edited picture.",
     "steps": [

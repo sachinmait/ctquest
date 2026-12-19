@@ -2,8 +2,8 @@
   "missionId": "G3-U2-M4",
   "lessonVersion": 1,
   "title": "Smart Classroom Waste Sorter",
-  "scenario": "Help the class design a wet and dry waste sorter. What should it do with a tricky item?",
-  "objective": "Good sorting guides also explain what to do when the answer is unclear.",
+  "scenario": "Unit 3.2 Project. Design and test a classroom Wet/Dry Waste Sorter model with a Yes/No tree; and figure out tricky edge cases like a food-stained paper plate.",
+  "objective": "Design a tested wet/dry classroom waste sorting system, handle an ambiguous edge case, and present it for peer and teacher review.",
   "companion": "Nila",
   "connect": {
     "story": "Real sorting systems face tricky 'edge cases'; like a paper napkin soaked with oil or fruit juice. Good designers decide how to handle edge cases clearly.",
@@ -23,7 +23,9 @@
         "text": "Edge cases never happen in real schools."
       }
     ],
-    "predictionNote": "Great reasoning. Checking 'Is it clean and dry?' catches messy edge cases before they ruin a bin."
+    "predictionNote": "Great reasoning. Checking 'Is it clean and dry?' catches messy edge cases before they ruin a bin.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Think about whether leftover food affects clean recyclable paper."
   },
   "offline": {
     "summary": "Build a paper tabletop 'Smart Waste Sorting Station' with labelled boxes (Wet/Compost, Clean Dry Recycle, Ask/Edge-Case) and have classmates test clean picture cards.",
@@ -323,12 +325,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Smart Classroom Waste Sorter",
-    "explanation": "Good sorting guides also explain what to do when the answer is unclear.",
-    "everydayExample": "Design a sorting guide and try unusual objects. Put toys and books into separate boxes.",
-    "keyRule": "Good sorting guides also explain what to do when the answer is unclear."
+    "conceptTitle": "Core Concept: Smart Classroom Waste Sorter",
+    "explanation": "Real sorting systems face tricky 'edge cases'; like a paper napkin soaked with oil or fruit juice. Good designers decide how to handle edge cases clearly.",
+    "everydayExample": "Unit 3.2 Project. Design and test a classroom Wet/Dry Waste Sorter model with a Yes/No tree; and figure out tricky edge cases like a food-stained paper plate.",
+    "keyRule": "Great reasoning. Checking 'Is it clean and dry?' catches messy edge cases before they ruin a bin."
   },
   "workedExample": {
+    "title": "Worked Example: Smart Classroom Waste Sorter",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Design a tested wet/dry classroom waste sorting system, handle an ambiguous edge case, and present it for peer and teacher review.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Great reasoning. Checking 'Is it clean and dry?' catches messy edge cases before they ruin a bin.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about what happens to clean scrap paper if wet food gets mixed in.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Sort a playroom",
     "summary": "Design a sorting guide and try unusual objects.",
     "steps": [

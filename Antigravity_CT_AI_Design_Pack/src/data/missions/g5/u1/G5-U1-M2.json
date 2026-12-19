@@ -2,8 +2,8 @@
   "missionId": "G5-U1-M2",
   "lessonVersion": 1,
   "title": "Variables and Thresholds",
-  "scenario": "The school garden needs watering. Set a soil-moisture rule and test when the pump turns on.",
-  "objective": "Test the boundary and values on both sides of a threshold.",
+  "scenario": "A school garden's automated drip-irrigation model tracks a variable called soil_moisture (0–100%). Test the exact threshold boundary (< 30) to see how conditional rules behave at 29 vs 30.",
+  "objective": "Configure soil moisture and threshold variables, run controlled simulation steps, and verify the exact boundary condition (29 triggers ON; 30 stays OFF).",
   "companion": "Kiko",
   "connect": {
     "story": "In computer simulations, variables store changing numbers (like soil moisture) and thresholds decide when a conditional action switches ON or OFF. Even a 1-unit difference at the boundary changes the result.",
@@ -23,7 +23,9 @@
         "text": "The computer guesses randomly."
       }
     ],
-    "predictionNote": "Correct. Computers test strict inequality (<) literally: 29 < 30 is TRUE (ON), while 30 < 30 is FALSE (OFF)."
+    "predictionNote": "Correct. Computers test strict inequality (<) literally: 29 < 30 is TRUE (ON), while 30 < 30 is FALSE (OFF).",
+    "predictionAnswerId": "p1",
+    "predictionHint": "The symbol < means strictly less than, not less than or equal to. Test the boundary value."
   },
   "offline": {
     "summary": "Use counters/tokens to simulate 6 hours of garden moisture: start with 30 tokens, subtract 4 for evaporation each hour, and add 12 tokens whenever your pile drops strictly below 30.",
@@ -231,12 +233,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Variables and Thresholds",
-    "explanation": "Test the boundary and values on both sides of a threshold.",
-    "everydayExample": "Explore what happens at a threshold. Temperature can change from 24 to 26 degrees.",
-    "keyRule": "Test the boundary and values on both sides of a threshold."
+    "conceptTitle": "Core Concept: Variables and Thresholds",
+    "explanation": "In computer simulations, variables store changing numbers (like soil moisture) and thresholds decide when a conditional action switches ON or OFF. Even a 1-unit difference at the boundary changes the result.",
+    "everydayExample": "A school garden's automated drip-irrigation model tracks a variable called soil_moisture (0–100%). Test the exact threshold boundary (< 30) to see how conditional rules behave at 29 vs 30.",
+    "keyRule": "Correct. Computers test strict inequality (<) literally: 29 < 30 is TRUE (ON), while 30 < 30 is FALSE (OFF)."
   },
   "workedExample": {
+    "title": "Worked Example: Variables and Thresholds",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Configure soil moisture and threshold variables, run controlled simulation steps, and verify the exact boundary condition (29 triggers ON; 30 stays OFF).",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Computers test strict inequality (<) literally: 29 < 30 is TRUE (ON), while 30 < 30 is FALSE (OFF).",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Where do '< 30' and '<= 30' disagree? Only right at 30.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A classroom fan rule",
     "summary": "Explore what happens at a threshold.",
     "steps": [

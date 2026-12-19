@@ -2,8 +2,8 @@
   "missionId": "G4-U2-M3",
   "lessonVersion": 1,
   "title": "School Data Collection",
-  "scenario": "Nila has collected anonymous class counts. Turn them into a chart and find something interesting.",
-  "objective": "Label categories and axes so other people can understand the data.",
+  "scenario": "Nila collected anonymous class tally counts for how students travel to school and their favourite fruits. Build a labelled bar graph and spot the trend.",
+  "objective": "Enter non-identifying aggregate tallies into a structured table, verify computed totals/averages on a bar chart, and state an evidence-based finding.",
   "companion": "Nila",
   "connect": {
     "story": "Charts turn rows of tally marks into visual bars so patterns jump out right away; and we only record aggregate category counts, never individual student names.",
@@ -23,7 +23,9 @@
         "text": "Guess the numbers without counting."
       }
     ],
-    "predictionNote": "Correct. Aggregate tallies give us accurate charts while keeping every classmate's personal details private."
+    "predictionNote": "Correct. Aggregate tallies give us accurate charts while keeping every classmate's personal details private.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "A chart needs a total count for each fruit, not a list of children's identities."
   },
   "offline": {
     "summary": "Conduct a quick show-of-hands classroom tally of transport modes (Walk, Bicycle, Bus, Car/Auto) using tally marks on the board; recording group totals only.",
@@ -270,12 +272,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "School Data Collection",
-    "explanation": "Label categories and axes so other people can understand the data.",
-    "everydayExample": "Turn book choices into a chart. Mysteries: 4; comics: 7; nature books: 3.",
-    "keyRule": "Label categories and axes so other people can understand the data."
+    "conceptTitle": "Core Concept: School Data Collection",
+    "explanation": "Charts turn rows of tally marks into visual bars so patterns jump out right away; and we only record aggregate category counts, never individual student names.",
+    "everydayExample": "Nila collected anonymous class tally counts for how students travel to school and their favourite fruits. Build a labelled bar graph and spot the trend.",
+    "keyRule": "Correct. Aggregate tallies give us accurate charts while keeping every classmate's personal details private."
   },
   "workedExample": {
+    "title": "Worked Example: School Data Collection",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Enter non-identifying aggregate tallies into a structured table, verify computed totals/averages on a bar chart, and state an evidence-based finding.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Aggregate tallies give us accurate charts while keeping every classmate's personal details private.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: if a bar just says '12', could that mean 12 students, 12 buses, or 12 kilometres?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Library tally",
     "summary": "Turn book choices into a chart.",
     "steps": [

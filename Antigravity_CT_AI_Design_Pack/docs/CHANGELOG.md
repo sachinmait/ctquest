@@ -1,5 +1,11 @@
 # CT Quest — Changelog
 
+## Content restoration and assessment repair (20 December 2026)
+- Restored original instructional fields across all 59 missions; kept 55 additional examples as optional material.
+- Correctly evaluate opening predictions, vary displayed answer order and clear stale worksheet checks on edit.
+- Retained original blank-card label text and functioning capstone prototype. Added exhaustive prediction and standard choice option UI tests.
+- 66/66 tests passed; real browser reproduction of old defect confirmed. Repaired deployment not published.
+
 ## Product refinement release candidate (20 December 2026)
 - Learner-first redesign with four locally bundled original illustrated worlds and simplified navigation.
 - Mission screens, portfolio, settings and onboarding refined; curriculum map untouched.

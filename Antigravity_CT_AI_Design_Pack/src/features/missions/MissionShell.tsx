@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
   Star,
+  XCircle,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -84,8 +85,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
   }, [mission.id, setLastVisitedRoute]);
 
   const updateDraft = (updater: (prev: MissionDraft) => MissionDraft) => {
-    const next = updater(draft);
-    saveMissionDraft(config, next);
+    saveMissionDraft(config, updater);
   };
 
   const setActiveStep = (step: MissionStepId) => {
@@ -94,10 +94,16 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
+  const predictionCorrect = draft.connectPredictionId === config.connect.predictionAnswerId;
+  const predictionSelected = config.connect.predictionOptions.some(option => option.id === draft.connectPredictionId);
+  // Stable permutation preserves saved IDs and avoids the first option always being correct.
+  const optionOffset = [...config.missionId].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % config.connect.predictionOptions.length;
+  const predictionOptions = [...config.connect.predictionOptions.slice(optionOffset), ...config.connect.predictionOptions.slice(0,optionOffset)];
+
   const currentStepIndex = STEPS.findIndex((s) => s.id === draft.activeStep);
 
   const isStepDone = (stepId: MissionStepId): boolean => {
-    if (stepId === 'connect') return Boolean(draft.connectPredictionId);
+    if (stepId === 'connect') return predictionCorrect;
     if (stepId === 'offline') {
       return draft.offlineCompleted || draft.offlineObservation.trim().length > 0;
     }
@@ -249,7 +255,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                   <div className="companion-bubble">
                     <CompanionAvatar
                       companionId={tara.id}
-                      expression={draft.connectPredictionId ? 'recognising' : 'explaining'}
+                      expression={predictionCorrect ? 'recognising' : 'explaining'}
                       size={64}
                       animated
                     />
@@ -295,7 +301,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                   <div className="stack-sm">
                     <strong id="predict-prompt">{config.connect.predictionQuestion}</strong>
                     <div className="choice-grid" role="radiogroup" aria-labelledby="predict-prompt">
-                      {config.connect.predictionOptions.map((opt) => {
+                      {predictionOptions.map((opt) => {
                         const picked = draft.connectPredictionId === opt.id;
                         return (
                           <button
@@ -316,7 +322,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                     </div>
                   </div>
 
-                  {!draft.connectPredictionId && !showConceptEarly && (
+                  {!predictionCorrect && !showConceptEarly && (
                     <div className="no-print">
                       <button
                         type="button"
@@ -328,20 +334,16 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                     </div>
                   )}
 
-                  {draft.connectPredictionId && (
-                    <div className="banner banner-ok" role="status">
-                      <CheckCircle2
-                        size={20}
-                        aria-hidden="true"
-                        style={{ flexShrink: 0, marginTop: 2 }}
-                      />
-                      <span>{config.connect.predictionNote}</span>
+                  {predictionSelected && (
+                    <div className={`banner ${predictionCorrect ? 'banner-ok' : 'banner-warn'}`} role="status" aria-live="polite" data-testid="prediction-feedback">
+                      {predictionCorrect ? <CheckCircle2 size={20} aria-hidden="true" /> : <XCircle size={20} aria-hidden="true" />}
+                      <span>{predictionCorrect ? config.connect.predictionNote : `Not quite. ${config.connect.predictionHint} Try another answer.`}</span>
                     </div>
                   )}
                 </section>
 
                 {/* Stage B: Understand (Concise Concept Card revealed after prediction or on request) */}
-                {(draft.connectPredictionId || showConceptEarly) && (
+                {(predictionCorrect || showConceptEarly) && (
                   <section className="card stack-sm" aria-labelledby="understand-heading">
                     <div className="meta-row" style={{ justifyContent: 'space-between' }}>
                       <span className="pill pill-world">
@@ -357,6 +359,9 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                       {understandConcept.conceptTitle}
                     </h2>
                     <p style={{ marginBottom: 0 }}>{understandConcept.explanation}</p>
+                    {config.connect.story !== understandConcept.explanation && <p>{config.connect.story}</p>}
+                    {understandConcept.everydayExample !== config.scenario && <div className="code-rule-box"><strong>Everyday example</strong><span>{understandConcept.everydayExample}</span></div>}
+                    <p className="muted-text"><strong>Connection:</strong> {config.connect.priorLink}</p>
                     {understandConcept.keyRule !== understandConcept.explanation && <div className="code-rule-box">
                       <strong>Key principle to remember:</strong>
                       <span>{understandConcept.keyRule}</span>

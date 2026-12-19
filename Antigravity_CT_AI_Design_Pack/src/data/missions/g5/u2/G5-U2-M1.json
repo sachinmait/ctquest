@@ -2,8 +2,8 @@
   "missionId": "G5-U2-M1",
   "lessonVersion": 1,
   "title": "School Audit",
-  "scenario": "Plan a school resource audit. Record anonymous measurements and explore them with a chart.",
-  "objective": "Clear labels, units and anonymous records make data useful.",
+  "scenario": "Nila's Grade 5 science team is planning a two-week school electricity and waste audit. Design a privacy-safe audit schema and record non-identifying aggregate room measurements.",
+  "objective": "Plan structured numeric fields with units, record non-identifying aggregate classroom resource measurements, and verify chart totals and averages.",
   "companion": "Nila",
   "connect": {
     "story": "Good data analysis starts BEFORE you collect a single number: choosing clear columns, exact measurement units, and privacy-safe room-level aggregates instead of tracking individual people.",
@@ -23,7 +23,9 @@
         "text": "One single column mixing temperatures, minutes, and kilograms together."
       }
     ],
-    "predictionNote": "Correct. Structured columns with explicit units and room-level aggregates protect privacy and make math accurate."
+    "predictionNote": "Correct. Structured columns with explicit units and room-level aggregates protect privacy and make math accurate.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "An audit needs measurements, units and room-level totals. Does it need students' identities?"
   },
   "offline": {
     "summary": "Walk through your classroom or school hallway with your teacher to plan a 2-week resource observation sheet (fan runtime minutes, room temperature, and dry waste kg) using aggregate room labels only.",
@@ -147,7 +149,7 @@
       "id": "q3",
       "step": "challenge",
       "type": "chart",
-      "prompt": "Independent challenge: Record or adjust anonymous weekly paper/dry waste observations (in 100g units so total ≥ 50 units) for 4 school areas and verify our privacy-safe schema.",
+      "prompt": "Independent challenge: Record or adjust non-identifying weekly paper/dry waste observations (in 100g units so total ≥ 50 units) for 4 school areas and verify our privacy-safe schema.",
       "config": {
         "title": "Weekly Classroom Dry Waste Audit (100g units)",
         "xLabel": "School Area",
@@ -271,12 +273,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "School Audit",
-    "explanation": "Clear labels, units and anonymous records make data useful.",
-    "everydayExample": "Design a useful table without collecting personal details. Record day and total visitors, not individual names.",
-    "keyRule": "Clear labels, units and anonymous records make data useful."
+    "conceptTitle": "Core Concept: School Audit",
+    "explanation": "Good data analysis starts BEFORE you collect a single number: choosing clear columns, exact measurement units, and privacy-safe room-level aggregates instead of tracking individual people.",
+    "everydayExample": "Nila's Grade 5 science team is planning a two-week school electricity and waste audit. Design a privacy-safe audit schema and record non-identifying aggregate room measurements.",
+    "keyRule": "Correct. Structured columns with explicit units and room-level aggregates protect privacy and make math accurate."
   },
   "workedExample": {
+    "title": "Worked Example: School Audit",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Plan structured numeric fields with units, record non-identifying aggregate classroom resource measurements, and verify chart totals and averages.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Structured columns with explicit units and room-level aggregates protect privacy and make math accurate.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think what happens if a spreadsheet tries to average '2 hours' + '120'.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Measure library visits",
     "summary": "Design a useful table without collecting personal details.",
     "steps": [

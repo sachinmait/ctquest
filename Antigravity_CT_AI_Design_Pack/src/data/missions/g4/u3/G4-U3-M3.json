@@ -2,8 +2,8 @@
   "missionId": "G4-U3-M3",
   "lessonVersion": 1,
   "title": "Pattern Confidence",
-  "scenario": "Kiko is trying to recognise objects in clear, dim and blurry pictures. When should the system ask for help?",
-  "objective": "Uncertainty is a reason to check, not a guarantee that a result is wrong.",
+  "scenario": "Kiko is testing how a demo classifier reacts to a crystal-clear mango photo vs. a dim, blurry, or half-cropped photo. Inspect the uncertainty scores.",
+  "objective": "Observe how input quality (clear vs. blurry/dim/cropped) changes classifier certainty and explain why uncertainty invites human checking.",
   "companion": "Kiko",
   "connect": {
     "story": "When an image is bright and clear, a classifier finds strong matching patterns. When an image is blurry, dim, or partly hidden, the model becomes uncertain; and can even guess confidently wrong.",
@@ -23,7 +23,9 @@
         "text": "Blurriness makes predictions more accurate."
       }
     ],
-    "predictionNote": "Correct. Unclear inputs create uncertainty; and a high score still never guarantees perfection."
+    "predictionNote": "Correct. Unclear inputs create uncertainty; and a high score still never guarantees perfection.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Think about how blur and dim light change the information a camera captures."
   },
   "offline": {
     "summary": "Compare printed clear object cards vs. partially covered or tracing-paper-blurred cards in pairs, rating how sure you feel (High / Medium / Uncertain) before unveiling the card.",
@@ -292,12 +294,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Pattern Confidence",
-    "explanation": "Uncertainty is a reason to check, not a guarantee that a result is wrong.",
-    "everydayExample": "See why a system can be uncertain. Show a clear triangle with three visible sides.",
-    "keyRule": "Uncertainty is a reason to check, not a guarantee that a result is wrong."
+    "conceptTitle": "Core Concept: Pattern Confidence",
+    "explanation": "When an image is bright and clear, a classifier finds strong matching patterns. When an image is blurry, dim, or partly hidden, the model becomes uncertain; and can even guess confidently wrong.",
+    "everydayExample": "Kiko is testing how a demo classifier reacts to a crystal-clear mango photo vs. a dim, blurry, or half-cropped photo. Inspect the uncertainty scores.",
+    "keyRule": "Correct. Unclear inputs create uncertainty; and a high score still never guarantees perfection."
   },
   "workedExample": {
+    "title": "Worked Example: Pattern Confidence",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Observe how input quality (clear vs. blurry/dim/cropped) changes classifier certainty and explain why uncertainty invites human checking.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Unclear inputs create uncertainty; and a high score still never guarantees perfection.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "52% vs 48% is almost a coin flip.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Recognise a shape",
     "summary": "See why a system can be uncertain.",
     "steps": [

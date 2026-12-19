@@ -2,8 +2,8 @@
   "missionId": "G6-U3-M1",
   "lessonVersion": 1,
   "title": "Data Trails and Privacy",
-  "scenario": "Follow the information a pretend app collects. Decide which permissions it actually needs.",
-  "objective": "Collect only what is needed for the task.",
+  "scenario": "Every permission tap leaves a data trail. Trace what a hypothetical flashlight app, homework-timer app, and transit-tracker app really need vs. what they should NEVER collect; applying the Data Minimisation principle.",
+  "objective": "Trace hypothetical app data flows, distinguish necessary vs. excessive device permissions, and apply data minimisation checklists.",
   "companion": "Tara",
   "connect": {
     "story": "Data minimisation is a core civic privacy rule: an app should request ONLY the exact information required for its stated function; nothing extra, and zero hidden tracking of students.",
@@ -23,7 +23,9 @@
         "text": "Type your home address inside the calculator."
       }
     ],
-    "predictionNote": "Correct. Always ask: 'Does this feature truly need this permission to work?'"
+    "predictionNote": "Correct. Always ask: 'Does this feature truly need this permission to work?'",
+    "predictionAnswerId": "p1",
+    "predictionHint": "What information does an offline calculator actually need to perform arithmetic?"
   },
   "offline": {
     "summary": "Map the data flow of a fictional school bus-status app on paper: draw boxes for Input, Processing, Storage, and Deletion, crossing out any unnecessary personal fields.",
@@ -70,7 +72,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Collect and store only the minimum anonymous information strictly required for learning, and keep it local whenever possible."
+          "text": "Collect and store only the minimum non-identifying information strictly required for learning, and keep it local whenever possible."
         },
         {
           "id": "b",
@@ -164,7 +166,7 @@
           "correct": "All 3 data-trail audits verified. Data minimisation, explicit consent, and clear local controls protect learners."
         }
       },
-      "hint": "In every scenario, pick the option that collects ONLY the minimal anonymous data needed for the tool's real job."
+      "hint": "In every scenario, pick the option that collects ONLY the minimal non-identifying data needed for the tool's real job."
     },
     {
       "id": "q3",
@@ -239,12 +241,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Data Trails and Privacy",
-    "explanation": "Collect only what is needed for the task.",
-    "everydayExample": "Trace the fictional information an app uses. A weather app needs a location or a city you enter.",
-    "keyRule": "Collect only what is needed for the task."
+    "conceptTitle": "Core Concept: Data Trails and Privacy",
+    "explanation": "Data minimisation is a core civic privacy rule: an app should request ONLY the exact information required for its stated function; nothing extra, and zero hidden tracking of students.",
+    "everydayExample": "Every permission tap leaves a data trail. Trace what a hypothetical flashlight app, homework-timer app, and transit-tracker app really need vs. what they should NEVER collect; applying the Data Minimisation principle.",
+    "keyRule": "Correct. Always ask: 'Does this feature truly need this permission to work?'"
   },
   "workedExample": {
+    "title": "Worked Example: Data Trails and Privacy",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Trace hypothetical app data flows, distinguish necessary vs. excessive device permissions, and apply data minimisation checklists.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Always ask: 'Does this feature truly need this permission to work?'",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: less personal data collected means far less risk if anything is ever leaked or misused.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A weather app",
     "summary": "Trace the fictional information an app uses.",
     "steps": [

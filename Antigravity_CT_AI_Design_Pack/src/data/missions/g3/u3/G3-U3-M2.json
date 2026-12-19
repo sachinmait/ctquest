@@ -2,8 +2,8 @@
   "missionId": "G3-U3-M2",
   "lessonVersion": 1,
   "title": "Sensor Safari",
-  "scenario": "Join Tara on a sensor safari. Find out how devices detect light, sound, touch and other signals.",
-  "objective": "A sensor collects signals; it does not feel like a person.",
+  "scenario": "Tara is going on a Sensor Safari. Help match cameras, microphones, and touchscreens to the human senses they resemble; without claiming machines 'see' or 'feel' like us.",
+  "objective": "Map electronic sensors (camera, microphone, touchscreen, temperature/moisture sensor) to their input type and human sense analogy.",
   "companion": "Tara",
   "connect": {
     "story": "Humans use eyes, ears, and skin to sense the world. Electronic devices use sensors; like cameras for light, microphones for sound, and touchscreens for pressure/touch.",
@@ -23,7 +23,9 @@
         "text": "A battery"
       }
     ],
-    "predictionNote": "Correct. A camera captures light as numbers, though it still does not understand pictures the way a human brain does."
+    "predictionNote": "Correct. A camera captures light as numbers, though it still does not understand pictures the way a human brain does.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Which part of a device captures light instead of producing sound or power?"
   },
   "offline": {
     "summary": "Go on a safe 'Sensor Safari' looking at pictured or teacher-held devices (tablet, thermometer, torch) without recording anyone's face or voice.",
@@ -301,12 +303,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Sensor Safari",
-    "explanation": "A sensor collects signals; it does not feel like a person.",
-    "everydayExample": "Which sensor helps a door know someone is near? A sensor detects a person approaching.",
-    "keyRule": "A sensor collects signals; it does not feel like a person."
+    "conceptTitle": "Core Concept: Sensor Safari",
+    "explanation": "Humans use eyes, ears, and skin to sense the world. Electronic devices use sensors; like cameras for light, microphones for sound, and touchscreens for pressure/touch.",
+    "everydayExample": "Tara is going on a Sensor Safari. Help match cameras, microphones, and touchscreens to the human senses they resemble; without claiming machines 'see' or 'feel' like us.",
+    "keyRule": "Correct. A camera captures light as numbers, though it still does not understand pictures the way a human brain does."
   },
   "workedExample": {
+    "title": "Worked Example: Sensor Safari",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Map electronic sensors (camera, microphone, touchscreen, temperature/moisture sensor) to their input type and human sense analogy.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. A camera captures light as numbers, though it still does not understand pictures the way a human brain does.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Remember: sensors take information IN; speakers send sound OUT.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "An automatic door",
     "summary": "Which sensor helps a door know someone is near?",
     "steps": [

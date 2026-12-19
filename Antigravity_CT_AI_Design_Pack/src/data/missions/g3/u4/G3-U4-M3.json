@@ -2,8 +2,8 @@
   "missionId": "G3-U4-M3",
   "lessonVersion": 1,
   "title": "Healthy Screen Habits",
-  "scenario": "Help Tara plan a balanced day with sleep, play, family time and screen breaks.",
-  "objective": "A balanced day leaves room for rest, movement and enjoyment.",
+  "scenario": "Tara is planning a balanced 24-hour fictional day with plenty of sleep, school, outdoor play, reading, family meals, and mindful screen pauses.",
+  "objective": "Design a balanced fictional 24-hour daily routine that protects sleep, physical play, and offline rest without shame or punitive rules.",
   "companion": "Tara",
   "connect": {
     "story": "Screens are useful tools for learning and creativity; and our eyes, brains, and bodies also need sleep, outdoor movement, family conversation, and screen-free time.",
@@ -23,7 +23,9 @@
         "text": "Never taking a pause when eyes feel tired."
       }
     ],
-    "predictionNote": "Correct. Pausing cleanly and keeping bedtime restful helps you feel energetic the next day."
+    "predictionNote": "Correct. Pausing cleanly and keeping bedtime restful helps you feel energetic the next day.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Think about which habit gives your eyes, body and mind time to rest."
   },
   "offline": {
     "summary": "Draw a colourful paper 24-hour 'Daily Routine Clock' showing sleep, school, outdoor play, family/meals, hobbies, and planned short screen time, and discuss it with family or teacher.",
@@ -260,12 +262,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Healthy Screen Habits",
-    "explanation": "A balanced day leaves room for rest, movement and enjoyment.",
-    "everydayExample": "Arrange a fictional day with different activities. Give the character time to sleep.",
-    "keyRule": "A balanced day leaves room for rest, movement and enjoyment."
+    "conceptTitle": "Core Concept: Healthy Screen Habits",
+    "explanation": "Screens are useful tools for learning and creativity; and our eyes, brains, and bodies also need sleep, outdoor movement, family conversation, and screen-free time.",
+    "everydayExample": "Tara is planning a balanced 24-hour fictional day with plenty of sleep, school, outdoor play, reading, family meals, and mindful screen pauses.",
+    "keyRule": "Correct. Pausing cleanly and keeping bedtime restful helps you feel energetic the next day."
   },
   "workedExample": {
+    "title": "Worked Example: Healthy Screen Habits",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Design a balanced fictional 24-hour daily routine that protects sleep, physical play, and offline rest without shame or punitive rules.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Pausing cleanly and keeping bedtime restful helps you feel energetic the next day.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about what helps eyes and bodies feel refreshed.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Plan a Sunday",
     "summary": "Arrange a fictional day with different activities.",
     "steps": [

@@ -2,8 +2,8 @@
   "missionId": "G4-U1-M3",
   "lessonVersion": 1,
   "title": "Block Coding Logic",
-  "scenario": "Build a garden quest game. Make Kiko react differently to a star and an obstacle.",
-  "objective": "Events start instructions; conditions choose which instructions run.",
+  "scenario": "Kiko is building a mini garden-quest game using conditional event blocks. Program how Kiko reacts when stepping onto a star tile vs. an obstacle tile.",
+  "objective": "Combine event triggers with If-Then-Else conditional blocks and test alternative game outcomes cleanly.",
   "companion": "Kiko",
   "connect": {
     "story": "Games constantly check conditions inside events: when a player moves, IF a coin or star is on the tile THEN add a point, ELSE keep walking.",
@@ -23,7 +23,9 @@
         "text": "The game freezes."
       }
     ],
-    "predictionNote": "Correct. Conditional event blocks let one small rule handle changing game boards."
+    "predictionNote": "Correct. Conditional event blocks let one small rule handle changing game boards.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "There is no obstacle on the path. Is the IF condition true or false?"
   },
   "offline": {
     "summary": "Arrange paper logic cards ('On Move', 'IF Star', 'THEN Score +1', 'ELSE Step Forward') and play a 2-minute tabletop board test with a partner flipping Star/Empty cards.",
@@ -349,12 +351,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Block Coding Logic",
-    "explanation": "Events start instructions; conditions choose which instructions run.",
-    "everydayExample": "Make a game character react when a key is pressed. When the move key is pressed, check the next tile.",
-    "keyRule": "Events start instructions; conditions choose which instructions run."
+    "conceptTitle": "Core Concept: Block Coding Logic",
+    "explanation": "Games constantly check conditions inside events: when a player moves, IF a coin or star is on the tile THEN add a point, ELSE keep walking.",
+    "everydayExample": "Kiko is building a mini garden-quest game using conditional event blocks. Program how Kiko reacts when stepping onto a star tile vs. an obstacle tile.",
+    "keyRule": "Correct. Conditional event blocks let one small rule handle changing game boards."
   },
   "workedExample": {
+    "title": "Worked Example: Block Coding Logic",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Combine event triggers with If-Then-Else conditional blocks and test alternative game outcomes cleanly.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Conditional event blocks let one small rule handle changing game boards.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about how a game responds differently to a star versus an empty square.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A treasure game",
     "summary": "Make a game character react when a key is pressed.",
     "steps": [

@@ -2,8 +2,8 @@
   "missionId": "G4-U4-M4",
   "lessonVersion": 1,
   "title": "Digital Detective Exhibition",
-  "scenario": "Create a digital detective poster with your coding, binary and online safety discoveries.",
-  "objective": "Show the work and how you know it is correct.",
+  "scenario": "Grade 4 Showcase. Assemble your Digital Detective Poster bringing together loops, binary postcards, example learning, Stop–Look–Ask verification, and online kindness.",
+  "objective": "Synthesise Grade 4 CT & AI concepts into a clear, privacy-safe Digital Detective Poster for peer exhibition and teacher review.",
   "companion": "Nila",
   "connect": {
     "story": "You have finished all four Grade 4 worlds; from Repeat loops and safe traffic crossings to 5-bit binary, example learning, and Stop–Look–Ask. Let's assemble your exhibition poster.",
@@ -23,7 +23,9 @@
         "text": "Claiming 6-finger checks catch 100% of fake images."
       }
     ],
-    "predictionNote": "Correct. Honest, memorable steps empower the whole school community."
+    "predictionNote": "Correct. Honest, memorable steps empower the whole school community.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Think about rules a younger pupil can actually use to check a claim and protect privacy."
   },
   "offline": {
     "summary": "Display your Digital Detective Poster alongside your Grade 4 Pixel Postcard and 15-card Dataset Deck at a classroom exhibition, and walk peers through Stop–Look–Ask.",
@@ -243,12 +245,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Digital Detective Exhibition",
-    "explanation": "Show the work and how you know it is correct.",
-    "everydayExample": "Make a display of your own computing skills. Include a little code or a binary drawing you made.",
-    "keyRule": "Show the work and how you know it is correct."
+    "conceptTitle": "Core Concept: Digital Detective Exhibition",
+    "explanation": "You have finished all four Grade 4 worlds; from Repeat loops and safe traffic crossings to 5-bit binary, example learning, and Stop–Look–Ask. Let's assemble your exhibition poster.",
+    "everydayExample": "Grade 4 Showcase. Assemble your Digital Detective Poster bringing together loops, binary postcards, example learning, Stop–Look–Ask verification, and online kindness.",
+    "keyRule": "Correct. Honest, memorable steps empower the whole school community."
   },
   "workedExample": {
+    "title": "Worked Example: Digital Detective Exhibition",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Synthesise Grade 4 CT & AI concepts into a clear, privacy-safe Digital Detective Poster for peer exhibition and teacher review.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Honest, memorable steps empower the whole school community.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Connect each unit on the left to its matching Grade 4 project on the right.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Digital detective board",
     "summary": "Make a display of your own computing skills.",
     "steps": [

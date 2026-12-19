@@ -2,8 +2,8 @@
   "missionId": "G6-U3-M2",
   "lessonVersion": 1,
   "title": "Automation Debate",
-  "scenario": "Explore where automation helps and where an important decision should still involve a person.",
-  "objective": "Automation should include checks and a safe way to override mistakes.",
+  "scenario": "Where can automation safely help humans, and where MUST a trained human stay in charge? Weigh real trade-offs in automated essay grading, clinic triage support, and school scheduling; placing mandatory human-review checkpoints.",
+  "objective": "Evaluate automation benefits vs. risks across high-stakes scenarios and define explicit human-in-the-loop review checkpoints.",
   "companion": "Tara",
   "connect": {
     "story": "Automation can speed up repetitive sorting or flag spelling patterns; yet in high-stakes decisions affecting grades, health, or fairness, leaving an algorithm unchecked causes real harm. That is why responsible engineers design Human-in-the-Loop checkpoints.",
@@ -23,7 +23,9 @@
         "text": "Whichever app finishes fastest."
       }
     ],
-    "predictionNote": "Critical civic & safety boundary. High-stakes health and grading decisions require accountable trained humans."
+    "predictionNote": "Critical civic & safety boundary. High-stakes health and grading decisions require accountable trained humans.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "The tool assists with paperwork. Who has the professional responsibility for a diagnosis?"
   },
   "offline": {
     "summary": "Hold a structured 2-sided classroom debate (Benefits vs. Risks) on automated essay feedback tools, then collaboratively agree on 3 mandatory Human-Review Checkpoints. (Educational civics exercise only; no clinical advice.)",
@@ -239,12 +241,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Automation Debate",
-    "explanation": "Automation should include checks and a safe way to override mistakes.",
-    "everydayExample": "Decide which tasks can be automated safely. A sensor can remind someone to water a plant.",
-    "keyRule": "Automation should include checks and a safe way to override mistakes."
+    "conceptTitle": "Core Concept: Automation Debate",
+    "explanation": "Automation can speed up repetitive sorting or flag spelling patterns; yet in high-stakes decisions affecting grades, health, or fairness, leaving an algorithm unchecked causes real harm. That is why responsible engineers design Human-in-the-Loop checkpoints.",
+    "everydayExample": "Where can automation safely help humans, and where MUST a trained human stay in charge? Weigh real trade-offs in automated essay grading, clinic triage support, and school scheduling; placing mandatory human-review checkpoints.",
+    "keyRule": "Critical civic & safety boundary. High-stakes health and grading decisions require accountable trained humans."
   },
   "workedExample": {
+    "title": "Worked Example: Automation Debate",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Evaluate automation benefits vs. risks across high-stakes scenarios and define explicit human-in-the-loop review checkpoints.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Critical civic & safety boundary. High-stakes health and grading decisions require accountable trained humans.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "A checkpoint only works if the human has real authority, time, and information to catch and fix mistakes.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "An automatic plant monitor",
     "summary": "Decide which tasks can be automated safely.",
     "steps": [

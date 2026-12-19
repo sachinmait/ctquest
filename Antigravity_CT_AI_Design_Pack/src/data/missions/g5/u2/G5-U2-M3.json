@@ -2,8 +2,8 @@
   "missionId": "G5-U2-M3",
   "lessonVersion": 1,
   "title": "Data Storytelling",
-  "scenario": "Use cleaned school measurements to tell a clear story and suggest a practical improvement.",
-  "objective": "A chart supports a claim only as far as the measured data allows.",
+  "scenario": "With `sample-data.csv` honestly cleaned, visualise the cleaned classroom audit trend and craft three evidence-backed recommendations for your school.",
+  "objective": "Plot cleaned audit measurements, quantify trends accurately, and translate cleaned evidence into practical, honest school recommendations.",
   "companion": "Nila",
   "connect": {
     "story": "Numbers alone rarely change habits; data storytelling pairs a clear, honest chart with specific actions supported directly by the measurements.",
@@ -23,7 +23,9 @@
         "text": "Claim the classroom reached 73.7°C on average."
       }
     ],
-    "predictionNote": "Strong evidence-based recommendation. It uses the cleaned data directly and targets peak afternoon usage."
+    "predictionNote": "Strong evidence-based recommendation. It uses the cleaned data directly and targets peak afternoon usage.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Use both the high-temperature peak and the fan-use evidence, rather than making a claim unsupported by the audit."
   },
   "offline": {
     "summary": "Present your cleaned audit chart and three practical school conservation recommendations to classmates or school staff, stating both what the data shows and what it does NOT prove.",
@@ -294,12 +296,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Data Storytelling",
-    "explanation": "A chart supports a claim only as far as the measured data allows.",
-    "everydayExample": "Use evidence to suggest a school improvement. Paper use: Monday 20 sheets, Tuesday 30, Wednesday 40.",
-    "keyRule": "A chart supports a claim only as far as the measured data allows."
+    "conceptTitle": "Core Concept: Data Storytelling",
+    "explanation": "Numbers alone rarely change habits; data storytelling pairs a clear, honest chart with specific actions supported directly by the measurements.",
+    "everydayExample": "With `sample-data.csv` honestly cleaned, visualise the cleaned classroom audit trend and craft three evidence-backed recommendations for your school.",
+    "keyRule": "Strong evidence-based recommendation. It uses the cleaned data directly and targets peak afternoon usage."
   },
   "workedExample": {
+    "title": "Worked Example: Data Storytelling",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Plot cleaned audit measurements, quantify trends accurately, and translate cleaned evidence into practical, honest school recommendations.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Strong evidence-based recommendation. It uses the cleaned data directly and targets peak afternoon usage.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: Would 10 hot summer days tell you how much fan runtime happens in winter?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Tell a story with numbers",
     "summary": "Use evidence to suggest a school improvement.",
     "steps": [

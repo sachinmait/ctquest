@@ -2,8 +2,8 @@
   "missionId": "G3-U4-M4",
   "lessonVersion": 1,
   "title": "Tech and Nature Fair",
-  "scenario": "Put your nature and technology creations together for a mini fair. Explain them to a visitor.",
-  "objective": "A good project shows both how something works and how to use it safely.",
+  "scenario": "Grade 3 Showcase. Bring together your algorithms, decision tree, smart device design, and digital kindness checklist into one proud Tech & Nature Fair Board.",
+  "objective": "Synthesise Grade 3 artifacts (nature flowchart, decision tree, smart device IPO, and safe-sharing rule) into a clear showcase presentation.",
   "companion": "Binni",
   "connect": {
     "story": "You have reached the final project of Grade 3. At our Tech & Nature Fair, explorers share what they built, explain how they tested it, and keep personal information off public posters.",
@@ -23,7 +23,9 @@
         "text": "Skip explaining how our project works."
       }
     ],
-    "predictionNote": "Correct. Great showcase boards celebrate ideas and testing while keeping private details safe."
+    "predictionNote": "Correct. Great showcase boards celebrate ideas and testing while keeping private details safe.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "A visitor needs to understand the project, not know where you live."
   },
   "offline": {
     "summary": "Set up a tabletop classroom Tech & Nature Fair displaying your paper nature flowchart, waste sorter tree, and smart device drawing, and present for 2 minutes to classmates.",
@@ -246,12 +248,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Tech and Nature Fair",
-    "explanation": "A good project shows both how something works and how to use it safely.",
-    "everydayExample": "Put several ideas together in a mini exhibition. A wind-powered simple can have instructions and a simple drawing.",
-    "keyRule": "A good project shows both how something works and how to use it safely."
+    "conceptTitle": "Core Concept: Tech and Nature Fair",
+    "explanation": "You have reached the final project of Grade 3. At our Tech & Nature Fair, explorers share what they built, explain how they tested it, and keep personal information off public posters.",
+    "everydayExample": "Grade 3 Showcase. Bring together your algorithms, decision tree, smart device design, and digital kindness checklist into one proud Tech & Nature Fair Board.",
+    "keyRule": "Correct. Great showcase boards celebrate ideas and testing while keeping private details safe."
   },
   "workedExample": {
+    "title": "Worked Example: Tech and Nature Fair",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Synthesise Grade 3 artifacts (nature flowchart, decision tree, smart device IPO, and safe-sharing rule) into a clear showcase presentation.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Great showcase boards celebrate ideas and testing while keeping private details safe.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Match each unit topic on the left to the matching Grade 3 project on the right.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Design a fair display",
     "summary": "Put several ideas together in a mini exhibition.",
     "steps": [

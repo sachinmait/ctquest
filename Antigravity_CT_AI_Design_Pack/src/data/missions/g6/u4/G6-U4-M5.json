@@ -2,8 +2,8 @@
   "missionId": "G6-U4-M5",
   "lessonVersion": 1,
   "title": "Capstone Demo Day",
-  "scenario": "Present your community project with evidence, a demonstration and an honest explanation of its limits.",
-  "objective": "A good demonstration proves what works and is honest about what does not.",
+  "scenario": "You are ready for Demo Day. Assemble your complete 5-minute Capstone Pitch Board, live local demo plan, and Ethics Card; bringing together all four years of CT Quest (Grades 3–6) for your classroom exhibition and teacher rubric review.",
+  "objective": "Assemble and present a 5-minute Community Capstone pitch board, live local prototype demonstration, and transparent Ethics Card for teacher rubric assessment.",
   "companion": "Kiko",
   "connect": {
     "story": "Over four years of CT Quest, you grew from everyday algorithms and pattern trees to simulations, cleaned datasets, real local classifiers, neural math, and ethical governance. Today you present your team's real community prototype with scientific honesty and civic care.",
@@ -23,7 +23,9 @@
         "text": "Skipping the live test and hiding how data was collected."
       }
     ],
-    "predictionNote": "Responsible AI Innovator standard achieved. Evidence, transparency, humility, and human care define real innovation."
+    "predictionNote": "Responsible AI Innovator standard achieved. Evidence, transparency, humility, and human care define real innovation.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Look for a demonstration backed by real observations, clear limitations and human oversight."
   },
   "offline": {
     "summary": "Deliver your team's 5-minute live Capstone Pitch & Demo to classmates and teachers: 1 min Problem & Stakeholders, 1 min Real ≥50-Observation Evidence, 1.5 min Live Prototype Demo, 1.5 min Risks, Ethics Card & Q&A.",
@@ -186,12 +188,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Capstone Demo Day",
-    "explanation": "A good demonstration proves what works and is honest about what does not.",
-    "everydayExample": "Make a short, honest demonstration of what you built. Use one sentence and your anonymised evidence.",
-    "keyRule": "A good demonstration proves what works and is honest about what does not."
+    "conceptTitle": "Core Concept: Capstone Demo Day",
+    "explanation": "Over four years of CT Quest, you grew from everyday algorithms and pattern trees to simulations, cleaned datasets, real local classifiers, neural math, and ethical governance. Today you present your team's real community prototype with scientific honesty and civic care.",
+    "everydayExample": "You are ready for Demo Day. Assemble your complete 5-minute Capstone Pitch Board, live local demo plan, and Ethics Card; bringing together all four years of CT Quest (Grades 3–6) for your classroom exhibition and teacher rubric review.",
+    "keyRule": "Responsible AI Innovator standard achieved. Evidence, transparency, humility, and human care define real innovation."
   },
   "workedExample": {
+    "title": "Worked Example: Capstone Demo Day",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Assemble and present a 5-minute Community Capstone pitch board, live local prototype demonstration, and transparent Ethics Card for teacher rubric assessment.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Responsible AI Innovator standard achieved. Evidence, transparency, humility, and human care define real innovation.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Connect each time block of your 5-minute pitch to the exact capstone phase evidence it showcases.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Present a community project",
     "summary": "Make a short, honest demonstration of what you built.",
     "steps": [

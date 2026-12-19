@@ -23,7 +23,9 @@
         "text": "You should throw away all three cards."
       }
     ],
-    "predictionNote": "Nice catch. Debugging keeps the good steps and moves only what broke the sequence."
+    "predictionNote": "Nice catch. Debugging keeps the good steps and moves only what broke the sequence.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Think about the aim of each brushing step. When does the toothpaste need to be on the brush?"
   },
   "offline": {
     "summary": "Write a 4–6 step routine on paper cards, swap two cards on purpose to plant a bug, and exchange decks with a classmate to debug each other's algorithms.",

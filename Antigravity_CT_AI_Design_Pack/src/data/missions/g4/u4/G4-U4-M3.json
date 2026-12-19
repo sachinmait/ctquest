@@ -2,8 +2,8 @@
   "missionId": "G4-U4-M3",
   "lessonVersion": 1,
   "title": "Kindness & Digital Footprints",
-  "scenario": "Trace what can happen to a message after someone shares it. Choose a kind response.",
-  "objective": "Share with care because copies can remain.",
+  "scenario": "Tara is tracing how a single shared message can be copied or screenshotted. Practice choosing kind responses and understanding how digital copies persist.",
+  "objective": "Choose empathetic responses to fictional online messages and explain accurately how shared copies can persist beyond deleting one original post.",
   "companion": "Tara",
   "connect": {
     "story": "Every message, comment, or picture shared online can be copied, saved, or forwarded by others; so even if you delete your own copy, other copies may still exist.",
@@ -23,7 +23,9 @@
         "text": "Unkind messages online do not affect real people's feelings."
       }
     ],
-    "predictionNote": "Accurate. While some online data can expire or be deleted, copies made by others can persist; so pausing to be kind BEFORE sending is best."
+    "predictionNote": "Accurate. While some online data can expire or be deleted, copies made by others can persist; so pausing to be kind BEFORE sending is best.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Think about what another person might do with the message before it is deleted."
   },
   "offline": {
     "summary": "Pass a paper 'message' across 4 classmates where each student copies one word onto a sticky note; showing physically why tearing up the original note still leaves copies behind.",
@@ -237,12 +239,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Kindness & Digital Footprints",
-    "explanation": "Share with care because copies can remain.",
-    "everydayExample": "Think about what can happen after you share a message. A classmate makes a mistake in a pretend chat.",
-    "keyRule": "Share with care because copies can remain."
+    "conceptTitle": "Core Concept: Kindness & Digital Footprints",
+    "explanation": "Every message, comment, or picture shared online can be copied, saved, or forwarded by others; so even if you delete your own copy, other copies may still exist.",
+    "everydayExample": "Tara is tracing how a single shared message can be copied or screenshotted. Practice choosing kind responses and understanding how digital copies persist.",
+    "keyRule": "Accurate. While some online data can expire or be deleted, copies made by others can persist; so pausing to be kind BEFORE sending is best."
   },
   "workedExample": {
+    "title": "Worked Example: Kindness & Digital Footprints",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Choose empathetic responses to fictional online messages and explain accurately how shared copies can persist beyond deleting one original post.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Accurate. While some online data can expire or be deleted, copies made by others can persist; so pausing to be kind BEFORE sending is best.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about what happens once another person saves a copy or screenshot.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "A group message",
     "summary": "Think about what can happen after you share a message.",
     "steps": [

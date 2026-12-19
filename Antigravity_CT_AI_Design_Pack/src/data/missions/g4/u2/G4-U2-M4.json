@@ -2,8 +2,8 @@
   "missionId": "G4-U2-M4",
   "lessonVersion": 1,
   "title": "Pixel Postcard Exchange",
-  "scenario": "Decode a hidden pixel postcard, then create a secret picture code of your own.",
-  "objective": "The size and order of rows matter when decoding a picture.",
+  "scenario": "Unit 4.2 Project. Decode a partner's hidden 8×8 binary postcard to reveal the picture, then encode your own 8×8 binary postcard to exchange in class.",
+  "objective": "Decode an exact 8×8 binary string into a hidden picture and encode an original 8×8 binary postcard cleanly.",
   "companion": "Kiko",
   "connect": {
     "story": "When you send a picture over the internet, devices transmit binary numbers; not tiny pieces of paint. Today you will act as both the Encoder and the Decoder.",
@@ -23,7 +23,9 @@
         "text": "Row 4 turns into a song."
       }
     ],
-    "predictionNote": "Exact. Strict format validation catches missing bits immediately."
+    "predictionNote": "Exact. Strict format validation catches missing bits immediately.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Each row must represent eight pixel positions. What happens when one position is missing?"
   },
   "offline": {
     "summary": "Write your secret 8×8 binary postcard (8 lines of 0s and 1s, anonymous; no personal details!) on a paper slip, swap with a classmate, and colour in each other's hidden picture.",
@@ -214,12 +216,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Pixel Postcard Exchange",
-    "explanation": "The size and order of rows matter when decoding a picture.",
-    "everydayExample": "Send a picture as a code. Make a 3 by 3 cross shape.",
-    "keyRule": "The size and order of rows matter when decoding a picture."
+    "conceptTitle": "Core Concept: Pixel Postcard Exchange",
+    "explanation": "When you send a picture over the internet, devices transmit binary numbers; not tiny pieces of paint. Today you will act as both the Encoder and the Decoder.",
+    "everydayExample": "Unit 4.2 Project. Decode a partner's hidden 8×8 binary postcard to reveal the picture, then encode your own 8×8 binary postcard to exchange in class.",
+    "keyRule": "Exact. Strict format validation catches missing bits immediately."
   },
   "workedExample": {
+    "title": "Worked Example: Pixel Postcard Exchange",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Decode an exact 8×8 binary string into a hidden picture and encode an original 8×8 binary postcard cleanly.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. Strict format validation catches missing bits immediately.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about shared rules (protocols) between sender and receiver.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Secret pixel badge",
     "summary": "Send a picture as a code.",
     "steps": [

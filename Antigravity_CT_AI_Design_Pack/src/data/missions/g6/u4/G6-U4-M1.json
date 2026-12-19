@@ -2,8 +2,8 @@
   "missionId": "G6-U4-M1",
   "lessonVersion": 1,
   "title": "Empathize and Define",
-  "scenario": "Choose a local community problem and define how you would know that a solution helps.",
-  "objective": "A clear problem and success measure guide the design.",
+  "scenario": "Launch your Grade 6 Interdisciplinary Community Capstone. Choose a real school or neighbourhood challenge, listen to anonymised stakeholder needs, and craft a sharp Problem Statement with a measurable Success Criterion.",
+  "objective": "Select a local community challenge, articulate anonymised stakeholder needs, and define a clear, measurable success criterion.",
   "companion": "Kiko",
   "connect": {
     "story": "Great engineering never starts with 'let's use AI for everything.' It starts by listening respectfully to real people in your school community and defining a specific, measurable problem that data and algorithms can genuinely help.",
@@ -23,7 +23,9 @@
         "text": "Collect every student's full name and home phone number."
       }
     ],
-    "predictionNote": "Sharp engineering definition. A concrete metric + clear timeframe tells your team whether your solution actually helped."
+    "predictionNote": "Sharp engineering definition. A concrete metric + clear timeframe tells your team whether your solution actually helped.",
+    "predictionAnswerId": "p1",
+    "predictionHint": "Look for a specific number, a timeframe and an anonymous way to measure a change."
   },
   "offline": {
     "summary": "Conduct 2 short, teacher-guided empathy interviews with school staff or peers (librarian, gardener, eco-club, or classmates) using anonymous role labels only; never writing personal names.",
@@ -194,12 +196,33 @@
     "noTimeScore": true
   },
   "understand": {
-    "conceptTitle": "Empathize and Define",
-    "explanation": "A clear problem and success measure guide the design.",
-    "everydayExample": "Define a community problem before designing a solution. Ask what makes the queue difficult, using permission and no names.",
-    "keyRule": "A clear problem and success measure guide the design."
+    "conceptTitle": "Core Concept: Empathize and Define",
+    "explanation": "Great engineering never starts with 'let's use AI for everything.' It starts by listening respectfully to real people in your school community and defining a specific, measurable problem that data and algorithms can genuinely help.",
+    "everydayExample": "Launch your Grade 6 Interdisciplinary Community Capstone. Choose a real school or neighbourhood challenge, listen to anonymised stakeholder needs, and craft a sharp Problem Statement with a measurable Success Criterion.",
+    "keyRule": "Sharp engineering definition. A concrete metric + clear timeframe tells your team whether your solution actually helped."
   },
   "workedExample": {
+    "title": "Worked Example: Empathize and Define",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Select a local community challenge, articulate anonymised stakeholder needs, and define a clear, measurable success criterion.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Sharp engineering definition. A concrete metric + clear timeframe tells your team whether your solution actually helped.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Good community design listens carefully while protecting every person's privacy.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  },
+  "practiceExample": {
     "title": "Improve a library queue",
     "summary": "Define a community problem before designing a solution.",
     "steps": [
