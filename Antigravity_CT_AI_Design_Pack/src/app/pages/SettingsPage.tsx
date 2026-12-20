@@ -312,7 +312,7 @@ export function SettingsPage() {
           Back up your work
         </h2>
         <p style={{ marginBottom: 0, color: 'var(--ink-secondary)' }}>
-          Progress is saved only on this browser and is never synced automatically. Export a
+          Progress and Make Lab designs are saved only on this browser and are never synced automatically. Export a
           versioned JSON backup to move progress to another device, or export a safe CSV progress
           summary for teacher review.
         </p>

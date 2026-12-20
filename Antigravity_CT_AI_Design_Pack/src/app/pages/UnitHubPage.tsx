@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, PlayCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, PlayCircle, Palette } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { getUnit, parseGradeParam, GRADE_WORLD_META, getGrade } from '@/features/curriculum/curriculum';
 import { getExpansionGame } from '@/features/arcade/expansion/catalog';
@@ -28,5 +28,6 @@ export function UnitHubPage() {
         <div className="arcade-game-copy"><h3>{game.title}</h3><p>{game.subtitle}</p><progress value={levels} max={3} aria-label={`${game.title} progress`}/><small>{levels}/3 levels cleared</small><span className="world-action">{levels===3?'Play again':levels>0?'Continue':'Play'} <ArrowRight size={19}/></span></div>
       </Link>;
     })}</div>
+    <Link to={`/studio/${unit.id}`} className="studio-home-banner"><div className="studio-home-icon"><Palette size={38}/></div><div><h2>Make your own design</h2><p>Try the creative project for this unit.</p></div><span className="btn btn-primary">Open Make Lab <ArrowRight size={18}/></span></Link>
   </div>;
 }

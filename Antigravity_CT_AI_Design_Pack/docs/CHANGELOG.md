@@ -101,3 +101,9 @@
 - Added 32 games with 96 new evaluated levels, one second game per active mission; 64 games and 192 levels total. 32 unique new puzzle-rule families; preserved original games and notebooks.
 - Added interactive visual scenes, direct tap controls, coordinate stage, clock, image matrices, feature plot and simulation previews. Updated world and level totals, hash routes and game progress sanitisation. Existing Three.js retained.
 - Added exhaustive fixture and browser interaction tests. See ARCADE-EXPANSION.md and TEST-REPORT.md.
+
+## 20 December 2026: Make Lab and gameplay polish
+- All 64 existing games retain their algorithms and authored 192 levels; shared interactive companion, opt-in local six-cue sound, success/retry feedback and finite motion.
+- Eight new open-ended Make Lab editors (one per active unit): route, repeating textile, smart gadget, comic, loop theatre, binary postcard, toy example model and detective poster.
+- Make Lab accessible from home, primary navigation, unit gallery and game screens. Actual miniature project thumbnails, local designs and portfolio summaries, optional print, explicit reset, offline and guest fallbacks. No account or backend.
+- Added bounded studio data validation and backup compatibility, unit and browser regression tests.

@@ -11,6 +11,7 @@ import './styles/worksheet.css';
 import './styles/quest-theme.css';
 import './styles/arcade.css';
 import './styles/expansion.css';
+import './styles/delight.css';
 import './styles/print.css';
 
 import { StrictMode } from 'react';

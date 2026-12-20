@@ -1,9 +1,10 @@
 # CT Quest | Grades 3–4 Game-first release
 
-**Current learner release:** Grades 3 and 4, 64 mini-games and 192 authored levels. Original learning notebooks and all 59 canonical mission configurations (including temporarily archived Grades 5–6) remain in the source.
+**Current learner release:** Grades 3 and 4, 64 mini-games, 192 authored levels and 8 creative Make Lab projects. Original learning notebooks and all 59 canonical mission configurations (including temporarily archived Grades 5–6) remain in the source.
 
 - Run `npm ci` then `npm run dev` from this application directory to preview.
 - Run `npm run typecheck`, `npm run lint`, `npm run test`, `npm run validate:curriculum`, `npm run build`, and `npm run test:e2e` to verify.
+- See [MAKE-LAB-POLISH.md](docs/MAKE-LAB-POLISH.md) for the creative studio, audio and gameplay polish.
 - See [ARCADE-EXPANSION.md](docs/ARCADE-EXPANSION.md) for the 32 new games and [ARCADE-UPDATE.md](docs/ARCADE-UPDATE.md) for the first-wave catalog and [TEST-REPORT.md](docs/TEST-REPORT.md) for test evidence. The release still requires educator acceptance.
 
 ---

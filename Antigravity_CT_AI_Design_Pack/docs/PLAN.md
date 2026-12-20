@@ -437,3 +437,9 @@ Plus production preview inspection: `npm run preview -- --host 127.0.0.1` verify
 
 ### Theme enhancement
 Scope: visual presentation, optional Three.js models and corresponding browser coverage. Complete web preview before handing over the patch. Preserve all curriculum and answer data. The full corrected source and incremental patch are separate; no remote publication performed. See THEME-UPDATE.md and the latest TEST-REPORT.md entry for verification and remaining pilot work.
+
+## Owner-approved product polish continuation (20 December 2026)
+1. Shared game coach, audio and finite result feedback (vertical slice on original and expansion game pages).
+2. Add Make Lab with one project per active unit, real previews and creative save/restore.
+3. Add navigation, portfolio and print, responsive styling and original functional thumbnail previews.
+4. Verify unchanged curriculum and original evaluators, unit and production browser checks, guest / offline / accessibility and real screenshots; deliver source patch and complete source for owner review, no deploy.

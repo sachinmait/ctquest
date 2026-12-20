@@ -12,6 +12,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { TeacherPage } from './pages/TeacherPage';
 import { UnitHubPage } from './pages/UnitHubPage';
 
+const StudioPage=lazy(()=>import('./pages/StudioPage').then(m=>({default:m.StudioPage})));
 const ArcadePage=lazy(()=>import('./pages/GamePage').then(m=>({default:m.GamePage})));
 
 export function AppRoutes() {
@@ -22,6 +23,8 @@ export function AppRoutes() {
         <Route path="/grade/:grade" element={<GradeHubPage />} />
         <Route path="/grade/:grade/unit/:unitId" element={<UnitHubPage />} />
         <Route path="/play/:missionId" element={<Suspense fallback={<div role="status">Opening game…</div>}><ArcadePage/></Suspense>} />
+        <Route path="/studio" element={<Suspense fallback={<div role="status">Opening Make Lab…</div>}><StudioPage/></Suspense>} />
+        <Route path="/studio/:unitId" element={<Suspense fallback={<div role="status">Opening project…</div>}><StudioPage/></Suspense>} />
         <Route path="/mission/:missionId" element={<MissionPage />} />
         <Route path="/teacher" element={<TeacherPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />

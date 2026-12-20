@@ -24,3 +24,5 @@ Read root AGENTS.md and nested AGENTS.md, then docs/PRODUCT-REFINEMENT.md. The s
 
 ## Arcade second wave (64 games / 192 levels)
 Read docs/ARCADE-EXPANSION.md. Preserve original 32 games and the 32 new separate -B game IDs. Each game must have real, distinctive puzzle rules and three functioning variants, not reskins or placeholder success. Preserve qualified notebook/worksheet completion separately. Use shared accessible controls, locally bundled assets and static-only deployment. Update game counts, tests and backup sanitisation whenever adding games. Run both arcade.spec.ts and expansion.spec.ts on desktop/mobile. Do not deploy without approval.
+
+Make Lab (optional Grade 3–4 projects) is separate from learning notebook and arcade scoring. Preserve studioDrafts backup/import validation, one bounded numeric design per unit, default-off local WebAudio sound, reduced-motion and no network fallback. Preserve original 64 games / 192 levels and all original mission content. Run e2e/studio.spec.ts plus existing suites before release.

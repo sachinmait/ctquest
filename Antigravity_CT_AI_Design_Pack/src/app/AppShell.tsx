@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { Compass, FolderHeart, Settings } from 'lucide-react';
+import { Compass, FolderHeart, Palette, Settings } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import emblemSvg from '@/assets/brand/ct-quest-emblem.svg';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
@@ -14,6 +14,8 @@ function resolveActiveGrade(pathname: string): string | null {
     const parsed = parseGradeParam(gradeMatch[1]);
     return parsed ? String(parsed) : null;
   }
+  const studioMatch=pathname.match(/^\/studio\/([34])\.[1-4]$/);
+  if(studioMatch)return studioMatch[1]!;
   const missionMatch = pathname.match(/^\/(?:mission|play)\/([^/]+)$/);
   if (missionMatch) {
     const ctx = getMissionById(gameMissionId(missionMatch[1]!));
@@ -65,6 +67,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <span>Explore</span>
                 </NavLink>
               </li>
+              <li><NavLink to="/studio" className="nav-link"><Palette size={18} aria-hidden="true"/><span>Make Lab</span></NavLink></li>
               <li>
                 <NavLink to="/portfolio" className="nav-link">
                   <FolderHeart size={18} aria-hidden="true" />
@@ -83,7 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link
             to="/settings"
             className="pill pill-world no-print"
-            aria-label={`Active explorer ${envelope.alias} with companion ${companion.name}. Open settings.`}
+            aria-label={`${envelope.guestMode ? 'Guest' : envelope.alias} · ${companion.name}. Open settings.`}
             style={{ textDecoration: 'none', minHeight: 44 }}
           >
             <CompanionAvatar companionId={companion.id} size={28} decorative />

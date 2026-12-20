@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Compass, CheckCircle2, Palette } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
@@ -52,6 +52,7 @@ export function HomePage() {
           })}
         </div>
       </section>
+      <Link to="/studio" className="studio-home-banner"><div className="studio-home-icon"><Palette size={44}/></div><div><h2>Make Lab</h2><p>Draw, invent, build and test your own designs.</p></div><span className="btn btn-primary">Explore 8 projects <ArrowRight size={18}/></span></Link>
       <section className="mentor-strip" aria-labelledby="mentor-heading">
         <div><h2 id="mentor-heading">Meet your guides</h2><p>Choose a friend to explore with you.</p></div>
         <div className="mentor-choices">{COMPANION_LIST.map(c => <button key={c.id} aria-pressed={mentor.id === c.id} onClick={() => setCompanion(c.id)} className="mentor-choice"><CompanionAvatar companionId={c.id} size={54} decorative /><span>{c.name}</span><small>{({tara:'Discover',binni:'Practise',kiko:'Solve',nila:'Reflect'})[c.id]}</small></button>)}</div>

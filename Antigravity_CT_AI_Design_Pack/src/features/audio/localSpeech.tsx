@@ -33,12 +33,9 @@ export function speakLocalText(text: string, onEnd?: () => void): boolean {
       voices.find((v) => v.localService && /^en-IN/i.test(v.lang)) ??
       voices.find((v) => v.localService && /^en-GB/i.test(v.lang)) ??
       voices.find((v) => v.localService && /^en/i.test(v.lang));
-    if (preferred) {
-      utterance.voice = preferred;
-      utterance.lang = preferred.lang;
-    } else {
-      utterance.lang = 'en-IN';
-    }
+    if (!preferred) return false; // Never fall back to a potentially cloud-backed voice.
+    utterance.voice = preferred;
+    utterance.lang = preferred.lang;
     utterance.rate = 0.94;
     utterance.onend = () => onEnd?.();
     utterance.onerror = () => onEnd?.();
@@ -57,6 +54,7 @@ interface ReadAloudButtonProps {
 
 export function ReadAloudButton({ text, label = 'Listen' }: ReadAloudButtonProps) {
   const [speaking, setSpeaking] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
   const supported = isLocalSpeechSupported();
 
   useEffect(() => {
@@ -75,10 +73,11 @@ export function ReadAloudButton({ text, label = 'Listen' }: ReadAloudButtonProps
     }
     const started = speakLocalText(text, () => setSpeaking(false));
     setSpeaking(started);
+    setUnavailable(!started);
   };
 
   return (
-    <button
+    <span className="local-speech-control"><button
       type="button"
       className="btn btn-secondary no-print"
       aria-pressed={speaking}
@@ -96,6 +95,6 @@ export function ReadAloudButton({ text, label = 'Listen' }: ReadAloudButtonProps
           <span>{label}</span>
         </>
       )}
-    </button>
+    </button>{unavailable&&<small role="status">No local English voice is available.</small>}</span>
   );
 }

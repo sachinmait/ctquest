@@ -5,7 +5,8 @@ import { getMissionById, GRADE_WORLD_META } from '@/features/curriculum/curricul
 import { getMissionLessonConfig } from '@/data/missions/registry';
 import { useProgress } from '@/features/progress/ProgressContext';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
-import { ReadAloudButton } from '@/features/audio/localSpeech';
+import { GameCoach, GameCelebration, SoundToggle } from '@/features/arcade/delight/GameDelight';
+import { gameSound } from '@/features/audio/gameSounds';
 import { GameBoard } from '@/features/arcade/GameBoard';
 import { GameIcon } from '@/features/arcade/GameIcon';
 import { getExpansionGame } from '@/features/arcade/expansion/catalog';
@@ -29,9 +30,10 @@ function GameSession({game,context}:{game:Game;context:MissionContext}){
  const cfg=getMissionLessonConfig(game.id)!;
  const art=GRADE_WORLD_META[context.grade.grade];
  useEffect(()=>setLastVisitedRoute(`/play/${game.id}`),[game.id,setLastVisitedRoute]);
- function chooseLevel(i:number){setIndex(i);setAttempt(freshAttempt());setFeedback(null);setHelp(false);}
- function update(patch:Partial<Attempt>){setAttempt(a=>({...a,...patch}));setFeedback(null);}
- function check(){const r=evaluate(level,attempt);setFeedback(r);if(r.passed)completeGameLevel(game.id,index+1);}
+ function chooseLevel(i:number){gameSound(envelope.preferences.audioEnabled,'start');setIndex(i);setAttempt(freshAttempt());setFeedback(null);setHelp(false);}
+ function update(patch:Partial<Attempt>){gameSound(envelope.preferences.audioEnabled,'move');setAttempt(a=>({...a,...patch}));setFeedback(null);}
+ function check(){const r=evaluate(level,attempt);setFeedback(r);gameSound(envelope.preferences.audioEnabled,r.passed?'success':'retry');if(r.passed)completeGameLevel(game.id,index+1);}
+ function toggleHelp(){if(!help)gameSound(envelope.preferences.audioEnabled,'hint');setHelp(h=>!h);}
  const next=getExpansionGame(game.id+'-B')??(context.nextMissionId&&getGame(context.nextMissionId));
  return <div className="arcade-page stack-md" data-grade={context.grade.grade}>
  <div className="arcade-top"><Link className="btn btn-secondary" to={`/grade/${context.grade.grade}/unit/${context.unit.id}`}><ArrowLeft size={18}/> Games</Link><Link className="btn btn-secondary" to={`/mission/${game.id}`}><BookOpen size={18}/> Learning notebook</Link></div>
@@ -40,13 +42,13 @@ function GameSession({game,context}:{game:Game;context:MissionContext}){
  </section>
  <nav className="arcade-levels" aria-label="Game levels">{game.levels.map((l,i)=><button key={i} className={`arcade-level ${index===i?'current':''}`} aria-current={index===i?'step':undefined} type="button" onClick={()=>chooseLevel(i)}><span className="level-number">{finished.includes(i+1)?<CheckCircle2 size={23}/>:i+1}</span><span><strong>{['Discover','Practise','Challenge'][i]}</strong><small>{l.title}</small></span></button>)}</nav>
  <section className="game-room" aria-label={level.title}>
-  <div className="game-coach"><CompanionAvatar companionId={feedback?.passed?'nila':feedback?'kiko':index===0?'tara':'binni'} size={68} decorative/><div><h2>{level.title}</h2><p>{level.instruction}</p></div><ReadAloudButton label="Listen" text={level.instruction}/></div>
-  <div className="game-board" key={`${game.id}-${index}-${resetKey}`}><GameBoard level={level} a={attempt} update={update} feedback={feedback}/></div>
-  <div className="game-toolbar"><button className="btn btn-secondary" type="button" aria-expanded={help} onClick={()=>setHelp(h=>!h)}><HelpCircle size={20}/> Hint</button><button className="btn btn-secondary" type="button" onClick={()=>{setAttempt(freshAttempt());setFeedback(null);setResetKey(k=>k+1);}}><RotateCcw size={20}/> Reset level</button><button className="btn btn-primary game-check" type="button" onClick={check}><Play size={20} fill="currentColor"/>{['maze','traffic','loop','classifier','tree','branch'].includes(level.kind)?'Run & check':'Check my work'}</button></div>
+  <GameCoach title={level.title} instruction={level.instruction} feedback={feedback?.passed??null} level={index} help={help} onHelp={toggleHelp}/>
+  <div className="game-board" data-result={feedback?(feedback.passed?'win':'try'):undefined} key={`${game.id}-${index}-${resetKey}`}><GameBoard level={level} a={attempt} update={update} feedback={feedback}/></div>
+  <div className="game-toolbar"><SoundToggle/><button className="btn btn-secondary" type="button" aria-expanded={help} onClick={toggleHelp}><HelpCircle size={20}/> Hint</button><button className="btn btn-secondary" type="button" onClick={()=>{setAttempt(freshAttempt());setFeedback(null);setResetKey(k=>k+1);}}><RotateCcw size={20}/> Reset level</button><button className="btn btn-primary game-check" type="button" onClick={check}><Play size={20} fill="currentColor"/>{['maze','traffic','loop','classifier','tree','branch'].includes(level.kind)?'Run & check':'Check my work'}</button></div>
   {help&&<div className="game-hint"><CompanionAvatar companionId="kiko" size={44} decorative/><p><strong>Kiko:</strong> {level.hint}</p></div>}
-  {feedback&&<div className={`game-feedback ${feedback.passed?'win':'try-again'}`} role="status" aria-live="polite"><CompanionAvatar companionId={feedback.passed?'nila':'kiko'} size={62} decorative/><div><strong>{feedback.passed?'Level cleared!':'Try another way'}</strong><p>{feedback.text}</p></div>{feedback.passed&&(index<2?<button type="button" className="btn btn-primary" onClick={()=>chooseLevel(index+1)}>Next level <ArrowRight size={18}/></button>:next?<Link className="btn btn-primary" to={`/play/${next.id}`}>Next game <ArrowRight size={18}/></Link>:<Link className="btn btn-primary" to={`/grade/${context.grade.grade}`}>Back to world <Flag size={18}/></Link>)}</div>}
+  {feedback&&<div className={`game-feedback ${feedback.passed?'win':'try-again'}`} role="status" aria-live="polite"><CompanionAvatar companionId={feedback.passed?'nila':'kiko'} size={62} decorative/><div><GameCelebration on={feedback.passed}/><strong>{feedback.passed?'Level cleared!':'Try another way'}</strong><p>{feedback.text}</p></div>{feedback.passed&&(index<2?<button type="button" className="btn btn-primary" onClick={()=>chooseLevel(index+1)}>Next level <ArrowRight size={18}/></button>:next?<Link className="btn btn-primary" to={`/play/${next.id}`}>Next game <ArrowRight size={18}/></Link>:<Link className="btn btn-primary" to={`/grade/${context.grade.grade}`}>Back to world <Flag size={18}/></Link>)}</div>}
  </section>
- <section className="arcade-notebook"><BookOpen size={26} aria-hidden="true"/><div><h2>Take it further</h2><p>Try the hands-on activity, save your creation and explore the original lesson in your learning notebook.</p></div><Link className="btn btn-secondary" to={`/mission/${game.id}`}>Open notebook <ArrowRight size={18}/></Link></section>
+ <section className="arcade-notebook"><BookOpen size={26} aria-hidden="true"/><div><h2>Take it further</h2><p>Try the hands-on activity, save your creation and explore the original lesson in your learning notebook.</p></div><Link className="btn btn-secondary" to={`/studio/${context.unit.id}`}>Make something <ArrowRight size={18}/></Link><Link className="btn btn-secondary" to={`/mission/${game.id}`}>Open notebook <ArrowRight size={18}/></Link></section>
  <details className="card"><summary>Learn more about this idea</summary><h3>{cfg.understand?.conceptTitle??cfg.title}</h3><p>{cfg.understand?.explanation??cfg.connect.story}</p><p>{cfg.understand?.keyRule??cfg.objective}</p><Link to={`/mission/${game.id}`}>Full lesson, activities and worksheet</Link></details>
  <small className="save-note">{storageStatus==='ready'&&!envelope.guestMode?'Game levels saved on this device.':'Game levels kept for this session; export a backup if needed.'} Game levels do not replace worksheet checks or teacher review.</small>
  </div>;

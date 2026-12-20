@@ -1,3 +1,4 @@
+import { getStudio, validStudioValues, type StudioId } from '@/features/studio/catalog';
 import {
   createContext,
   useCallback,
@@ -37,6 +38,7 @@ interface ProgressContextValue {
   setContrastMode: (mode: ContrastMode) => void;
   setReducedMotion: (reduced: boolean) => void;
   setAudioEnabled: (enabled: boolean) => void;
+  saveStudio: (id: StudioId, values: number[], saved: boolean) => void;
   completeGameLevel: (missionId: string, level: number) => void;
   setLastVisitedRoute: (route: string) => void;
   getMissionDraft: (config: MissionLessonConfig) => MissionDraft;
@@ -155,6 +157,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     });
   },[persist]);
 
+  const saveStudio = useCallback((id:StudioId, values:number[], saved:boolean)=>{
+    const spec=getStudio(id);
+    if(!spec||!validStudioValues(spec,values))return;
+    persist(prev=>({...prev,studioDrafts:{...prev.studioDrafts,[id]:{values:[...values],saved}}}));
+  },[persist]);
+
   const getMissionDraft = useCallback(
     (config: MissionLessonConfig): MissionDraft => {
       return envelope.drafts[config.missionId] ?? createEmptyDraft(config);
@@ -250,6 +258,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setAudioEnabled,
       setLastVisitedRoute,
       completeGameLevel,
+      saveStudio,
       getMissionDraft,
       saveMissionDraft,
       resetMissionDraft,
@@ -269,6 +278,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setAudioEnabled,
       setLastVisitedRoute,
       completeGameLevel,
+      saveStudio,
       getMissionDraft,
       saveMissionDraft,
       resetMissionDraft,

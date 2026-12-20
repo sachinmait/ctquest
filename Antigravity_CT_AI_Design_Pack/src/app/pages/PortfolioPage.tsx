@@ -1,3 +1,6 @@
+import { STUDIO_SPECS } from '@/features/studio/catalog';
+import { studioSummary, pixelRows } from '@/features/studio/engine';
+import { GameIcon } from '@/features/arcade/GameIcon';
 import { ArrowRight, Award, CheckCircle2, Printer, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
@@ -215,6 +218,10 @@ export function PortfolioPage() {
             );
           })}
         </div>
+      </section>
+      <section className="card stack-md" aria-labelledby="creations-heading">
+        <div className="mission-heading-row"><div><h2 id="creations-heading">My creations</h2><p>Designs from Make Lab, separate from game and worksheet results.</p></div><Link className="btn btn-primary no-print" to="/studio">Make something <ArrowRight size={18}/></Link></div>
+        {STUDIO_SPECS.some(s=>envelope.studioDrafts?.[s.id])?<div className="studio-portfolio-grid">{STUDIO_SPECS.flatMap(s=>{const d=envelope.studioDrafts?.[s.id];return d?[<article className="studio-portfolio-card" key={s.id}><span className="studio-portfolio-icon"><GameIcon name={s.icon} size={32}/></span><div><h3>{s.title}</h3><p>{studioSummary(s,d.values)}</p><small>{d.saved?'Saved creation':'Draft'}</small>{s.id==='4.2'&&<div className="studio-portfolio-pixels" role="img" aria-label={`Pixel postcard: ${pixelRows(d.values).join(', ')}`}>{d.values.map((n,i)=><span key={i} data-lit={n===1}/>)}</div>}</div><Link className="btn btn-secondary no-print" to={`/studio/${s.id}`}>Open design</Link></article>]:[];})}</div>:<p>No designs yet. Choose a project in Make Lab.</p>}
       </section>
     </div>
   );

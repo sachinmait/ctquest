@@ -64,3 +64,6 @@ The following items from `README.md` are **not blockers for Phases 1–5 prototy
 
 ## Arcade second wave
 User asked to double the games without duplication. Preserve 32 original game rules/levels and author 32 distinct second-game mechanics with different scenarios and three variants each. Familiar controls and world art are deliberately reused; curriculum overlap is necessary for alignment. Append -B to new game IDs, retain original storage identifiers and notebook links. Do not change source curriculum, core assessment engines or archived grades.
+
+## 20 December 2026: Gameplay polish and Make Lab
+The owner accepted the next phase of gameplay polish, animations, character interactions, sound and creative challenges. Implemented eight optional unit-level reusable project editors, not another fixed-answer game count. Preserve all canonical content and original game mechanics. Numeric design choices extend existing schema-version-1 envelope through an optional whitelisted field, allowing older backups to load without migration. Use finite, non-blocking feedback, opt-in low-volume local synthesis and local-only installed speech voices; no new external assets or dependencies. New designs are saved/drafts and explicitly not auto-graded. One design per unit is a deliberate first-release scope. No deployment.
