@@ -24,10 +24,10 @@ async function solve(page:Page,l:Level){
  // Avoid any test-only interactions: every action above uses visible learner controls.
  void slot;
 }
-test('only Grades 3 and 4 are offered, first game launches from the world and progress stays separate',async({page})=>{
+test('Future Tech remains Grades 3 and 4 and Grade 5 Maths is offered, first game launches from the world and progress stays separate',async({page})=>{
  await page.goto('/#/');
  await expect(page.locator('.product-world')).toHaveCount(2);
- await expect(page.getByRole('link',{name:/Grade 5/})).toHaveCount(0);
+ await expect(page.locator('.maths-world-card[data-grade="5"]')).toHaveCount(1);
  await page.getByRole('link',{name:/Grade 3 Nature & Logic Explorers/}).click();
  await page.getByRole('link',{name:/Garden Trail/}).click();
  await page.getByRole('link',{name:/Lemonade Kitchen/}).click();
@@ -48,7 +48,7 @@ test('only Grades 3 and 4 are offered, first game launches from the world and pr
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('ct-quest-state-v1')??'{}'));
  expect(saved.arcadeProgress['G3-U1-M1']).toEqual([1]);
  expect(saved.progress['G3-U1-M1']).toBeUndefined();
- await page.goto('/#/grade/5');await expect(page.getByRole('heading',{name:'Unknown grade world'})).toBeVisible();
+ await page.goto('/#/grade/5');await expect(page.getByRole('heading',{name:'Grade 5 Maths Quest'})).toBeVisible();
 });
 
 // All 96 playable levels checked through the actual interactive production build.

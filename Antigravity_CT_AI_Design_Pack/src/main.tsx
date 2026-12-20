@@ -14,6 +14,7 @@ import './styles/expansion.css';
 import './styles/delight.css';
 import './styles/adventure.css';
 import './styles/learning.css';
+import './styles/maths.css';
 import './styles/print.css';
 
 import { StrictMode } from 'react';

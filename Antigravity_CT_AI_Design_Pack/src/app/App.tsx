@@ -13,6 +13,8 @@ import { TeacherPage } from './pages/TeacherPage';
 import {SubjectsPage} from './pages/SubjectsPage';
 import { UnitHubPage } from './pages/UnitHubPage';
 
+const MathsPage=lazy(()=>import('./pages/MathsPage').then(m=>({default:m.MathsPage})));
+const MathsTeacherPage=lazy(()=>import('./pages/MathsPage').then(m=>({default:m.MathsTeacherPage})));
 const AdventurePage=lazy(()=>import('./pages/AdventurePage').then(m=>({default:m.AdventurePage})));
 const StudioPage=lazy(()=>import('./pages/StudioPage').then(m=>({default:m.StudioPage})));
 const ArcadePage=lazy(()=>import('./pages/GamePage').then(m=>({default:m.GamePage})));
@@ -22,6 +24,10 @@ export function AppRoutes() {
     <AppShell>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/maths" element={<Suspense fallback={<div role="status">Opening Maths…</div>}><MathsPage/></Suspense>}/>
+        <Route path="/maths/grade/:grade" element={<Suspense fallback={<div role="status">Opening Maths…</div>}><MathsPage/></Suspense>}/>
+        <Route path="/maths/play/:gameId" element={<Suspense fallback={<div role="status">Opening quest…</div>}><MathsPage/></Suspense>}/>
+        <Route path="/maths/teacher" element={<Suspense fallback={<div role="status">Opening guide…</div>}><MathsTeacherPage/></Suspense>}/>
         <Route path="/grade/:grade" element={<GradeHubPage />} />
         <Route path="/grade/:grade/unit/:unitId" element={<UnitHubPage />} />
         <Route path="/play/:missionId" element={<Suspense fallback={<div role="status">Opening game…</div>}><ArcadePage/></Suspense>} />

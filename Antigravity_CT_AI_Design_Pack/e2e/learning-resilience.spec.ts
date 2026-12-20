@@ -29,6 +29,6 @@ test('learning checks survive a session when storage is denied but do not preten
  await page.getByText('One more thought',{exact:true}).click();
  const lesson=getLesson('studio-3.2')!;
  await page.getByRole('button',{name:lesson.choices[lesson.correct],exact:true}).click();
- await page.goto('/#/portfolio');await expect(page.locator('[aria-labelledby="ideas-heading"]')).toContainText('1 of 98 learning checks tried');
- await page.reload();await expect(page.locator('[aria-labelledby="ideas-heading"]')).toContainText('0 of 98 learning checks tried');
+ await page.goto('/#/portfolio');await expect(page.locator('[aria-labelledby="ideas-heading"]')).toContainText('1 of 184 learning checks tried');
+ await page.reload();await expect(page.locator('[aria-labelledby="ideas-heading"]')).toContainText('0 of 184 learning checks tried');
 });

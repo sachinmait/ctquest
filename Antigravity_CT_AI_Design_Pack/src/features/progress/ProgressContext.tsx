@@ -1,3 +1,4 @@
+import {getMathGame} from '@/features/maths/catalog';
 import {sanitizeLearningAnswers} from '@/features/learning/catalog';
 import { sanitizeAdventureDrafts, type FieldRecord } from '@/features/adventures/catalog';
 import { getStudio, validStudioValues, type StudioId } from '@/features/studio/catalog';
@@ -43,6 +44,7 @@ interface ProgressContextValue {
   recordLearningAnswer: (id:string, answer:number) => void;
   saveAdventure: (key: string, draft: FieldRecord) => void;
   saveStudio: (id: StudioId, values: number[], saved: boolean) => void;
+  completeMathLevel: (id:string,level:number)=>void;
   completeGameLevel: (missionId: string, level: number) => void;
   setLastVisitedRoute: (route: string) => void;
   getMissionDraft: (config: MissionLessonConfig) => MissionDraft;
@@ -161,6 +163,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     });
   },[persist]);
 
+  const completeMathLevel=useCallback((id:string,level:number)=>{
+    const g=getMathGame(id);
+    if(!g||!Number.isInteger(level)||level<1||level>g.levels.length)return;
+    persist(prev=>{
+      const existing=prev.mathProgress?.[id]??[];
+      return {...prev,mathProgress:{...prev.mathProgress,[id]:[...new Set([...existing,level])].sort((a,b)=>a-b)},lastVisitedRoute:'/maths/play/'+id+'?level='+level};
+    });
+  },[persist]);
+
   const recordLearningAnswer=useCallback((id:string,answer:number)=>{
     const clean=sanitizeLearningAnswers({[id]:answer});
     if(clean[id]===undefined)return;
@@ -274,6 +285,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setAudioEnabled,
       setLastVisitedRoute,
       completeGameLevel,
+      completeMathLevel,
       saveStudio,
       saveAdventure,
       recordLearningAnswer,
@@ -296,6 +308,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setAudioEnabled,
       setLastVisitedRoute,
       completeGameLevel,
+      completeMathLevel,
       saveStudio,
       saveAdventure,
       recordLearningAnswer,

@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, Leaf, ListChecks, Radio, HeartHandshake, Route, Grid3x3, Braces, SearchCheck, Droplets, ChartColumn, FlaskConical, Scale, Eye, BookOpenCheck, ShieldCheck, Rocket } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { getGrade, GRADE_WORLD_META, parseGradeParam } from '@/features/curriculum/curriculum';
 import { useProgress } from '@/features/progress/ProgressContext';
 import { isActiveGrade,countLevels,gameIdsForMission } from '@/features/arcade/release';
@@ -16,6 +16,7 @@ export function GradeHubPage() {
   const { grade: gradeParam } = useParams();
   const gradeNum = parseGradeParam(gradeParam);
   const { envelope } = useProgress();
+  if(gradeNum===5)return <Navigate replace to="/maths/grade/5"/>;
   if (!gradeNum || !isActiveGrade(gradeNum)) return <NotFoundPage title="Unknown grade world" />;
   const grade = getGrade(gradeNum);
   const meta = GRADE_WORLD_META[gradeNum];
@@ -32,6 +33,7 @@ export function GradeHubPage() {
       </div>
       <div className="world-banner-art"><img src={meta.coverSrc} alt="" width={720} height={480}/></div>
     </section>
+    <Link to={`/maths/grade/${gradeNum}`} className="adventure-home-banner"><div className="adventure-home-icon"><Grid3x3 size={40}/></div><div><h2>Maths Quest</h2><p>Play through your Mathematics chapters.</p></div><span className="btn btn-primary">Open Maths <ArrowRight size={18}/></span></Link>
     <Link to={`/explore/grade/${gradeNum}`} className="adventure-home-banner"><div className="adventure-home-icon"><FlaskConical size={40}/></div><div><h2>Explore TWAU</h2><p>Visit new places and run experiments.</p></div><span className="btn btn-primary">Open adventures <ArrowRight size={18}/></span></Link>
     <section className="trail-section" aria-labelledby="trail-heading">
       <h2 id="trail-heading">Explore your learning trail</h2>

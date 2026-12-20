@@ -7,15 +7,15 @@ import {useProgress} from '@/features/progress/ProgressContext';
 import {getLesson,SUBJECTS} from './catalog';
 import {DEMOS} from './demos';
 import {getExperience} from './experiences';
-export function LearningIntro({id}:{id:string}){
+export function LearningIntro({id,compact=false}:{id:string;compact?:boolean}){
  const lesson=getLesson(id);const [demoAnswer,setDemoAnswer]=useState<number|null>(null);const demoLabel=useId();
  if(!lesson)return null;
  const demo=DEMOS[lesson.skill];const item=getExperience(id);
- return <section className="learning-intro" aria-label="Before you play">
-  <div className="learning-tags">{lesson.subjects.map(s=><Link key={s} to={'/subjects?grade='+lesson.grade+'&subject='+s}>{SUBJECTS[s]}</Link>)}{item?.chapter&&<span>{item.chapter}</span>}</div>
-  <div className="learning-conversation"><CompanionAvatar companionId="tara" size={52} decorative/><p>{lesson.discover}</p></div>
-  <details className="learning-demo"><summary>How to play · try an example</summary><div className="learning-demo-content"><p>{lesson.how}</p><ReadAloudButton label="Hear how to play" text={lesson.discover+' '+lesson.how}/><div className="learning-conversation"><CompanionAvatar companionId="binni" expression="demonstrating" size={52} decorative/><div><strong>Try this little example with me.</strong><p id={demoLabel}>{demo.prompt}</p></div></div><div className="learning-choices" role="group" aria-labelledby={demoLabel}>{demo.choices.map((c,i)=><button type="button" className="btn btn-secondary" key={c} aria-pressed={demoAnswer===i} onClick={()=>setDemoAnswer(i)}>{c}</button>)}</div>{demoAnswer!==null&&<p className="learning-note" role="status">{demoAnswer===demo.correct?'You got it! ':'Nice try. Let’s work it out. '}{demo.why}</p>}</div></details>
- </section>;
+ const tags=<div className="learning-tags">{lesson.subjects.map(s=><Link key={s} to={'/subjects?grade='+lesson.grade+'&subject='+s}>{SUBJECTS[s]}</Link>)}{item?.chapter&&<span>{item.chapter}</span>}</div>;
+ const introduction=<div className="learning-conversation"><CompanionAvatar companionId="tara" size={52} decorative/><p>{lesson.discover}</p></div>;
+ const example=<div className="learning-demo-content"><p>{lesson.how}</p><ReadAloudButton label="Hear how to play" text={lesson.discover+' '+lesson.how}/><div className="learning-conversation"><CompanionAvatar companionId="binni" expression="demonstrating" size={52} decorative/><div><strong>Try this little example with me.</strong><p id={demoLabel}>{demo.prompt}</p></div></div><div className="learning-choices" role="group" aria-labelledby={demoLabel}>{demo.choices.map((c,i)=><button type="button" className="btn btn-secondary" key={c} aria-pressed={demoAnswer===i} onClick={()=>setDemoAnswer(i)}>{c}</button>)}</div>{demoAnswer!==null&&<p className="learning-note" role="status">{demoAnswer===demo.correct?'You got it! ':'Nice try. Let’s work it out. '}{demo.why}</p>}</div>;
+ if(compact)return <details className="learning-demo maths-intro" aria-label="Before you play"><summary>How to play · try an example</summary><div className="maths-intro-content">{tags}{introduction}{example}</div></details>;
+ return <section className="learning-intro" aria-label="Before you play">{tags}{introduction}<details className="learning-demo"><summary>How to play · try an example</summary>{example}</details></section>;
 }
 export function LearningRecap({id}:{id:string}){
  const {envelope,recordLearningAnswer}=useProgress();const lesson=getLesson(id);const questionId=useId();

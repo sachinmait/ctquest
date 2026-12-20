@@ -1,0 +1,132 @@
+/* Maths Quest: local semantic diagrams, grade-coloured playful workbenches. */
+.maths-home,.maths-world-picker{display:grid;gap:14px}
+.maths-world-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));}
+.maths-world-card{display:flex;flex-direction:column;background:var(--bg-surface);border:2px solid var(--world-border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-card);color:var(--ink-primary);text-decoration:none}
+.maths-world-card:hover{border-color:var(--world-primary);transform:translateY(-2px)}
+.maths-world-art{position:relative;min-height:138px;background:var(--world-dark);overflow:hidden;display:grid;place-items:center}
+.maths-world-art img{width:100%;height:158px;object-fit:cover;opacity:.75}
+.maths-world-art .maths-grade-icon{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--bg-surface);color:var(--ink-primary);border-radius:14px;font-weight:700}
+.maths-world-copy{padding:13px 17px;display:grid;gap:7px}
+.maths-world-copy h3,.maths-world-copy p{margin:0}
+.maths-world-copy .world-action{margin-top:6px;display:flex;align-items:center;gap:5px}
+.maths-header{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:clamp(16px,3vw,28px);border-radius:24px;background:var(--world-dark);color:white;box-shadow:0 5px 0 var(--world-border)}
+.maths-header h1,.maths-header p{margin:0}
+.maths-header .btn{flex-shrink:0}
+.maths-chapter{background:var(--bg-surface);border:2px solid var(--world-border);border-radius:20px;padding:clamp(12px,2vw,18px);box-shadow:var(--shadow-card)}
+.maths-chapter-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.maths-chapter-heading .chapter-number{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;font-weight:700;background:var(--world-pale);color:var(--world-dark);border:1px solid var(--world-border);border-radius:14px}
+.maths-chapter h2,.maths-chapter h3,.maths-chapter p{margin:0}
+.maths-chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}
+.maths-game-card{display:grid;grid-template-columns:66px 1fr;gap:12px;padding:13px;border:2px solid var(--world-border);background:var(--world-pale);color:var(--ink-primary);border-radius:16px;text-decoration:none;min-width:0}
+.maths-game-card h3{font-size:1.14rem;line-height:1.25}
+.maths-game-card p{font-size:var(--text-sm);margin:5px 0}
+.maths-game-card:hover{border-color:var(--world-primary)}
+.maths-card-icon{width:60px;height:60px;border-radius:16px;background:var(--bg-surface);border:2px solid var(--world-border);display:grid;place-items:center;color:var(--world-dark);box-shadow:0 3px 0 var(--world-border)}
+.maths-game-card .maths-card-meta{font-size:var(--text-xs);font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.maths-workbench{padding:clamp(12px,2vw,20px);border:2px solid var(--world-border);border-radius:22px;background:var(--bg-surface);box-shadow:0 5px 0 var(--world-border);display:grid;gap:15px;min-width:0}
+.maths-workbench .game-coach{border:0;background:var(--world-pale);padding:12px;border-radius:16px}
+.math-slot-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.math-visual{background:var(--world-pale);border:2px solid var(--world-border);padding:clamp(10px,2vw,18px);border-radius:18px;min-width:0;overflow-wrap:anywhere;min-height:150px;display:grid;align-content:center}
+.math-fields{display:grid;gap:10px;min-width:0}
+.math-field{border:1px solid var(--border-subtle);border-radius:13px;min-width:0;padding:9px 11px 12px;margin:0}
+.math-field legend{font-weight:700;padding:0 6px;max-width:100%;overflow-wrap:anywhere}
+.math-options,.math-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.math-options .btn,.math-actions .btn{min-height:48px;min-width:48px;white-space:normal;overflow-wrap:anywhere;text-align:center;color:var(--ink-primary)}
+.math-options .btn[aria-pressed=true],.math-pairs .btn[aria-pressed=true]{background:var(--world-dark);border-color:var(--world-dark);color:white;box-shadow:0 3px 0 var(--world-border)}
+.math-field select{min-height:48px;width:100%}
+.math-sequence{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px}
+.math-tile,.math-gap{padding:10px 12px;min-width:48px;min-height:50px;display:grid;place-items:center;border:2px solid var(--world-border);background:var(--bg-surface);color:var(--ink-primary);border-radius:12px;box-shadow:0 3px 0 var(--world-border);font-weight:700;text-align:center;overflow-wrap:anywhere}
+.math-gap{border-style:dashed;background:var(--world-pale);box-shadow:none}
+.math-cipher,.math-cubes{display:grid;gap:10px;min-width:0;justify-items:center}
+.math-message{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.math-message strong{letter-spacing:.15em;color:var(--ink-primary);font-size:1.6rem}
+.math-wheel{width:min(100%,300px);aspect-ratio:1;display:grid;place-items:center}
+.math-wheel svg{width:100%;height:auto}
+.math-letter-table{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:4px;width:100%;font-size:var(--text-sm)}
+.math-letter-table div{padding:5px;background:var(--bg-surface);border-radius:5px}
+.math-cube-stage{display:grid;gap:8px;justify-items:center;width:100%}
+.math-cube-stage>svg{width:min(100%,300px)}
+.math-cubes>div:last-child{width:100%;min-width:0}
+.math-net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:380px;margin:auto}
+.math-net-face{aspect-ratio:1;display:grid;place-items:center;text-align:center;font-weight:700;background:#ffd68a;color:#493009;border:2px solid #936020;border-radius:5px;overflow-wrap:anywhere;min-width:0}
+.math-net-face:nth-child(2n){background:#a1d8f5;color:#153755;border-color:#31749a}
+.math-net-face:nth-child(3n){background:#a6e6c8;color:#173e31;border-color:#326e56}
+.math-fractions{display:grid;gap:15px}
+.math-strip{display:grid;min-height:42px;width:100%;border:2px solid #385d76;border-radius:7px;overflow:hidden;margin-top:6px;background:#fff}
+.math-strip span{border-right:1px solid #385d76;min-width:0}
+.math-strip span.filled{background:#3d8eca}
+.math-strip span:last-child{border:0}
+.math-meter-text{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.math-meter{height:22px;border:2px solid var(--world-primary);border-radius:14px;background:var(--bg-surface);overflow:hidden;margin:12px 0 20px}
+.math-meter span{display:block;background:var(--world-primary);height:100%;transition:width .18s}
+.math-chart{display:grid;gap:11px}
+.math-chart-row{display:grid;grid-template-columns:minmax(70px,1fr) minmax(70px,2fr) auto;gap:8px;align-items:center;min-width:0}
+.math-bar-track{background:var(--bg-surface);height:28px;border-radius:6px;overflow:hidden;border:1px solid var(--world-border)}
+.math-bar-track span{height:100%;display:block;background:var(--world-primary);min-width:0}
+.math-pictos{display:flex;flex-wrap:wrap;gap:3px;color:var(--world-dark)}
+.math-clock{width:min(100%,250px);height:auto;display:block;margin:auto}
+.math-visual-centre{text-align:center}
+.math-visual-centre p{margin:8px 0 0}
+.math-table-wrap{max-width:100%;overflow-x:auto}
+.math-table{width:100%;border-collapse:collapse;font-size:var(--text-sm);color:var(--ink-primary);background:var(--bg-surface)}
+.math-table caption{padding:5px;text-align:left;font-size:var(--text-xs)}
+.math-table th,.math-table td{border:1px solid var(--border-strong);padding:8px;text-align:center;overflow-wrap:anywhere}
+.math-table th{background:var(--world-pale);font-weight:700}
+.math-shapes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.math-shapes>div{display:grid;place-items:center;gap:4px;padding:10px;border:1px solid var(--world-border);border-radius:12px;background:var(--bg-surface)}
+.math-grid-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.math-grid-pair>div{min-width:0;background:var(--world-pale);padding:12px;border-radius:16px}
+.math-grid-pair h3{margin:0 0 9px}
+.math-pixel-grid{display:grid;gap:3px;overflow-x:auto;max-width:100%;padding:4px;align-items:center}
+.math-pixel-grid>span,.math-pixel-grid>button{aspect-ratio:1;display:block;border:1px solid #6b8593;background:#fff;border-radius:5px;min-width:0}
+.math-pixel-grid>button{min-width:44px;min-height:44px;cursor:pointer;max-width:100%;padding:0}
+.math-pixel-grid .filled{background:#2a7eaa;border-color:#1e5477}
+.math-pixel-grid button:disabled{opacity:.72;cursor:default;border:2px dashed #203941}
+.math-path-board,.math-pour{display:grid;gap:10px;justify-items:center}
+.math-path-grid{width:min(100%,480px);display:grid;gap:3px;padding:8px;background:#bddbd3;border:2px solid #3d695b;border-radius:12px}
+.math-path-grid>span{aspect-ratio:1;display:grid;place-items:center;min-width:0;background:#fffbee;color:#245e50;border:1px solid #9dbaa9;border-radius:7px;font-weight:700}
+.math-path-grid>span.blocked{background:#607c83;color:white}
+.math-path-grid>span.current{background:#1c7257;color:white}
+.math-path-grid>span.stop{background:#ffdf8f;color:#553100}
+.math-path-grid>span.visited{background:#c7eee1}
+.math-path-board p,.math-pour p{margin:0;text-align:center}
+.math-coordinate{font-size:var(--text-sm)}
+.math-jugs{display:flex;gap:24px;align-items:end;justify-content:center;width:100%}
+.math-jugs>div{width:min(45%,210px);display:grid;gap:6px;text-align:center}
+.math-jug{height:180px;width:min(100%,150px);margin:auto;border:4px solid #2b6787;border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(90deg,#f7fcff,#d8effc);display:flex;align-items:end;overflow:hidden}
+.math-jug span{width:100%;background:#3396c7;border-top:3px solid #175d8a;transition:height .2s}
+.math-pairs-wrap{max-width:100%;overflow-x:auto}
+.math-pairs{display:grid;gap:5px;min-width:0;align-items:stretch;text-align:center}
+.math-pair-row{display:contents}
+.math-pairs strong{display:grid;place-items:center;padding:6px;overflow-wrap:anywhere;background:var(--world-pale);border-radius:8px}
+.math-pairs .btn{min-height:48px;min-width:46px;padding:4px;justify-content:center}
+.math-feedback{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border:2px solid var(--world-border);background:var(--world-pale);border-radius:16px;padding:13px}
+.math-feedback>div{flex:1;min-width:180px}
+.math-feedback p{margin:4px 0}
+.math-feedback[data-passed=false]{background:var(--bg-surface);border-color:var(--border-strong)}
+.maths-teacher-links{padding:14px;border:1px solid var(--border-subtle);background:var(--bg-surface);border-radius:15px}
+@media(max-width:720px){.math-slot-board,.math-grid-pair{grid-template-columns:1fr}.maths-header{align-items:flex-start}.maths-game-card{grid-template-columns:54px 1fr}.maths-card-icon{width:50px;height:50px}.math-visual{min-height:100px}.maths-header .btn{flex-shrink:1}.maths-header h1{font-size:1.6rem}}
+@media(min-width:720px){.math-grid-pair>div{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.maths-world-card,.math-meter span,.math-jug span{transition:none!important;transform:none!important}}
+[data-reduced-motion=true] .maths-world-card,[data-reduced-motion=true] .math-meter span,[data-reduced-motion=true] .math-jug span{transition:none!important;transform:none!important}
+
+/* Keep headings legible on the dark grade banner even when global h1 styles set ink. */
+.maths-header h1,.maths-header p{color:#fff}
+
+.maths-player{gap:12px}
+.maths-player .maths-header{padding:13px 18px}
+.maths-player .maths-header h1{font-size:clamp(1.45rem,3.6vw,2rem)}
+.maths-player .maths-header p{font-size:var(--text-sm)}
+.maths-intro-content{display:grid;gap:10px;padding:0 12px 12px}
+.maths-intro-content .learning-demo-content{padding:0}
+.maths-player .maths-workbench{gap:12px}
+.maths-player .maths-workbench .game-coach{padding:8px}
+.maths-player .coach-bubble{min-width:0}
+.maths-player .meta-row[aria-label="Choose level"] button[aria-pressed=true]{color:white;background:var(--world-dark);border-color:var(--world-dark)}
+@media(max-width:450px){
+ .maths-player .game-coach{display:grid;grid-template-columns:56px minmax(0,1fr)}
+ .maths-player .game-coach .coach-friend{grid-row:span 2}
+ .maths-player .game-coach .coach-bubble{min-width:0}
+ .maths-player .game-coach>button:last-child{justify-self:start}
+ .maths-player .math-cube-stage>svg{max-height:220px}
+}

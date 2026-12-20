@@ -1,6 +1,6 @@
-# CT Quest | Grades 3–4 Game-first release
+# CT Quest | CBSE Mathematics Quest, Grades 3–5
 
-**Current learner release:** Grades 3 and 4, 64 mini-games, 192 authored levels and 8 creative Make Lab projects. Original learning notebooks and all 59 canonical mission configurations (including temporarily archived Grades 5–6) remain in the source.
+**Current learner release:** 86 original Mathematics games and 258 levels covering 43 CBSE primary Mathematics chapters across Grades 3–5, in addition to the previous 86 games, 258 levels and 12 creative experiences. All 184 experiences have learning guides. Grade 3–4 TWAU and Future Tech remain intact; Grade 5 Mathematics is now available, while Grade 5 TWAU remains unmapped. All 59 original mission notebooks and canonical configs remain in the source. Grade 6 stays archived. See [CBSE-MATHS-ALIGNMENT.md](docs/CBSE-MATHS-ALIGNMENT.md) for chapter mapping, sources and limitations.
 
 - Run `npm ci` then `npm run dev` from this application directory to preview.
 - Run `npm run typecheck`, `npm run lint`, `npm run test`, `npm run validate:curriculum`, `npm run build`, and `npm run test:e2e` to verify.

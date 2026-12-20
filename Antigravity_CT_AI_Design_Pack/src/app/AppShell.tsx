@@ -9,6 +9,8 @@ import { gameMissionId } from '@/features/arcade/release';
 import { useProgress } from '@/features/progress/ProgressContext';
 
 function resolveActiveGrade(pathname: string): string | null {
+  const mathMatch=pathname.match(/^\/maths\/(?:grade\/|play\/math-)([345])(?:-|$)/);
+  if(mathMatch)return mathMatch[1]!;
   const gradeMatch = pathname.match(/^\/grade\/([3-6])(?:\/|$)/);
   if (gradeMatch) {
     const parsed = parseGradeParam(gradeMatch[1]);

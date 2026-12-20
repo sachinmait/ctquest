@@ -1,3 +1,4 @@
+import {MathsPassport} from '@/features/maths/MathsWorlds';
 import {LearningPassport} from './SubjectsPage';
 import { ADVENTURES,ALL_EXPLORATIONS,recordKey,levelCount as adventureLevelCount } from '@/features/adventures/catalog';
 import { STUDIO_SPECS } from '@/features/studio/catalog';
@@ -174,6 +175,7 @@ export function PortfolioPage() {
         </section>
       )}
 
+      <MathsPassport/>
       <LearningPassport/>
       <section className="card stack-md" aria-labelledby="field-notes-heading">
         <div className="mission-heading-row"><div><h2 id="field-notes-heading">My field notes</h2><p>Saved TWAU experiments and open-studio designs.</p></div><Link to="/explore" className="btn btn-primary no-print">Explore more <ArrowRight size={18}/></Link></div>

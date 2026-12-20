@@ -119,3 +119,9 @@
 - Added 12 optional skill-family interactive demonstrations and local-only read-aloud controls.
 - Added an optional, bounded learning-answer map and formative learning passport; existing objective checks, original worksheets, game levels, teacher review and artefacts remain separate.
 - No dependency or original curriculum changes; see LEARNING-ENRICHMENT.md, LEARNING-COVERAGE.md and LEARNING-TEST-REPORT.md.
+
+## 21 December 2026 – CBSE Mathematics Quest (Grades 3–5)
+- Added 86 original chapter-linked games (28 + 28 + 30) with 258 checked challenges, 86 distinct transfer questions, local grade-specific progress and teacher chapter mapping.
+- New learner-facing Grade 5 Maths world; original Grades 3–4 Future Tech games, TWAU adventures, Make Lab and original notebook routes remain intact. Grade 6 stays archived; Grade 5 TWAU awaits mapping.
+- 172 games, 516 authored game levels, 12 creative experiences and 184 learning guides in total. Existing assets reused, new authored visual workbenches include rotating isometric stacks, jugs, cipher wheels, pixel reflection, map paths, fractions, clocks and charts.
+- New version-1 optional maths progress field, local backup/import, no backend, account or dependency changes. See CBSE-MATHS-ALIGNMENT.md and CBSE-MATHS-TEST-REPORT.md.

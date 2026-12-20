@@ -1,3 +1,4 @@
+import {sanitizeMathProgress,type MathProgress} from '@/features/maths/catalog';
 import {sanitizeLearningAnswers,type LearningAnswers} from '@/features/learning/catalog';
 import { sanitizeAdventureDrafts, type AdventureDrafts } from '@/features/adventures/catalog';
 import { sanitizeStudioDrafts, type StudioDrafts } from '@/features/studio/catalog';
@@ -78,6 +79,7 @@ export interface ProgressEnvelope {
   studioDrafts?: StudioDrafts;
   adventureDrafts?: AdventureDrafts;
   learningAnswers?: LearningAnswers;
+  mathProgress?: MathProgress;
 }
 
 export type StorageStatus = 'ready' | 'guest-only' | 'unavailable' | 'recovered-corrupt';
@@ -234,6 +236,7 @@ export function createDefaultEnvelope(guestMode = false): ProgressEnvelope {
     studioDrafts: {},
     adventureDrafts: {},
     learningAnswers: {},
+    mathProgress: {},
   };
 }
 
@@ -282,6 +285,7 @@ export function loadLocalEnvelope(): { envelope: ProgressEnvelope; status: Stora
         studioDrafts: sanitizeStudioDrafts(parsed.studioDrafts),
         adventureDrafts: sanitizeAdventureDrafts(parsed.adventureDrafts),
         learningAnswers: sanitizeLearningAnswers(parsed.learningAnswers),
+        mathProgress: sanitizeMathProgress(parsed.mathProgress),
         drafts: parsed.drafts && typeof parsed.drafts === 'object' ? parsed.drafts : {},
       },
       status: parsed.guestMode ? 'guest-only' : 'ready',

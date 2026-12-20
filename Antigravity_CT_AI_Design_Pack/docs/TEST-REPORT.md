@@ -1,3 +1,5 @@
+> Latest CBSE Mathematics release: [CBSE-MATHS-TEST-REPORT.md](CBSE-MATHS-TEST-REPORT.md) for current results. Earlier reports below are historical.
+
 > Latest assessment repair: 66/66 automated tests, 177 prediction options and 174 worksheet choice options explicitly tested. See [ASSESSMENT-REPAIR.md](ASSESSMENT-REPAIR.md). Browser verification of repaired deployment is pending.
 
 # CT Quest — Product refinement test report

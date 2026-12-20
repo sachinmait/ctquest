@@ -1,3 +1,5 @@
+import {MathsWorldPicker} from '@/features/maths/MathsWorlds';
+import {getMathGame} from '@/features/maths/catalog';
 import {getAdventure} from '@/features/adventures/catalog';
 import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe } from 'lucide-react';
 import { useState } from 'react';
@@ -20,7 +22,7 @@ export function HomePage() {
   const [tourOpen, setTourOpen] = useState(false);
   const mentor = COMPANIONS[envelope.preferences.companionId];
   const resumeId=envelope.lastVisitedRoute?.split('?')[0]?.split('/').at(-1)??'';
-  const resume = Boolean(envelope.lastVisitedRoute)&&(isActiveGame(resumeId)||Boolean(envelope.lastVisitedRoute?.startsWith('/explore/')&&getAdventure(resumeId)));
+  const resume = Boolean(envelope.lastVisitedRoute)&&(isActiveGame(resumeId)||Boolean(getMathGame(resumeId))||Boolean(envelope.lastVisitedRoute?.startsWith('/explore/')&&getAdventure(resumeId)));
   return (
     <div className="product-home stack-lg">
       <OnboardingModal open={tourOpen} onClose={() => setTourOpen(false)} />
@@ -38,6 +40,8 @@ export function HomePage() {
       </section>
       <section className="stack-md" aria-labelledby="worlds-heading">
         <h2 id="worlds-heading">Choose your world</h2>
+        <h3>Maths Quest</h3><MathsWorldPicker/>
+        <h3>Future Tech Lab</h3>
         <div className="worlds-grid product-worlds two-worlds">
           {activeGrades.map(grade => {
             const meta = GRADE_WORLD_META[grade.grade];
