@@ -5,6 +5,7 @@ import emblemSvg from '@/assets/brand/ct-quest-emblem.svg';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { COMPANIONS } from '@/features/companions/companions';
 import { getMissionById, parseGradeParam } from '@/features/curriculum/curriculum';
+import { gameMissionId } from '@/features/arcade/release';
 import { useProgress } from '@/features/progress/ProgressContext';
 
 function resolveActiveGrade(pathname: string): string | null {
@@ -15,7 +16,7 @@ function resolveActiveGrade(pathname: string): string | null {
   }
   const missionMatch = pathname.match(/^\/(?:mission|play)\/([^/]+)$/);
   if (missionMatch) {
-    const ctx = getMissionById(missionMatch[1]);
+    const ctx = getMissionById(gameMissionId(missionMatch[1]!));
     return ctx ? String(ctx.grade.grade) : null;
   }
   return null;

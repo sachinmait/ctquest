@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { isActiveMission } from '@/features/arcade/release';
+import { isActiveGame } from '@/features/arcade/release';
 import { getMissionLessonConfig } from '@/data/missions/registry';
 import type { CompanionId } from '@/features/companions/companions';
 import type { MissionLessonConfig } from '@/features/worksheets/types';
@@ -147,7 +147,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   // Game achievements are separate from curriculum checks and human-reviewed evidence.
   const completeGameLevel = useCallback((missionId:string,level:number)=>{
-    if(!isActiveMission(missionId)||!Number.isInteger(level)||level<1||level>3)return;
+    if(!isActiveGame(missionId)||!Number.isInteger(level)||level<1||level>3)return;
     persist(prev=>{
       const existing=prev.arcadeProgress?.[missionId]??[];
       if(existing.includes(level))return prev;

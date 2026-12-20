@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { COMPANIONS, COMPANION_LIST } from '@/features/companions/companions';
 import { GRADE_WORLD_META } from '@/features/curriculum/curriculum';
-import { activeGrades, isActiveMission, countLevels } from '@/features/arcade/release';
+import { activeGrades, isActiveGame, gameIdsForGrade, countLevels } from '@/features/arcade/release';
 import { OnboardingModal } from '@/features/onboarding/OnboardingModal';
 import { useProgress } from '@/features/progress/ProgressContext';
 
@@ -19,7 +19,7 @@ export function HomePage() {
   const [tourOpen, setTourOpen] = useState(false);
   const mentor = COMPANIONS[envelope.preferences.companionId];
   const resumeId=envelope.lastVisitedRoute?.split('/').at(-1)??'';
-  const resume = isActiveMission(resumeId) && Boolean(envelope.lastVisitedRoute);
+  const resume = isActiveGame(resumeId) && Boolean(envelope.lastVisitedRoute);
   return (
     <div className="product-home stack-lg">
       <OnboardingModal open={tourOpen} onClose={() => setTourOpen(false)} />
@@ -39,8 +39,8 @@ export function HomePage() {
         <div className="worlds-grid product-worlds two-worlds">
           {activeGrades.map(grade => {
             const meta = GRADE_WORLD_META[grade.grade];
-            const missions = grade.units.flatMap(u => u.missions);
-            const done = missions.filter(m => countLevels(envelope.arcadeProgress,m.id)===3).length;
+            const missions = gameIdsForGrade(grade.grade);
+            const done = missions.filter(m => countLevels(envelope.arcadeProgress,m)===3).length;
             return <Link key={grade.grade} className="world-card product-world" data-grade={grade.grade} to={`/grade/${grade.grade}`}>
               <div className="world-card-art"><img src={meta.coverSrc} alt="" width={720} height={480} /><span className="grade-label">Grade {grade.grade}</span>{done === missions.length && <span className="world-complete-icon" aria-label="All games cleared"><CheckCircle2 size={24}/></span>}</div>
               <div className="world-card-body">

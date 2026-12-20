@@ -61,3 +61,6 @@ The following items from `README.md` are **not blockers for Phases 1–5 prototy
 - User approved focusing the learner release on Grade 3 and 4. Keep Grade 5 and 6 curriculum, notebooks and stored records archived, not deleted; retain explicit teacher archive access and direct legacy notebook routes.
 - Use 13 reusable interaction mechanics to create 32 games and 96 authored levels. Keep all canonical content and assessment keys untouched. Game completion and notebook mastery are separate.
 - Reuse existing art, local icons and Three.js. Avoid new graphic engines and runtime network dependencies.
+
+## Arcade second wave
+User asked to double the games without duplication. Preserve 32 original game rules/levels and author 32 distinct second-game mechanics with different scenarios and three variants each. Familiar controls and world art are deliberately reused; curriculum overlap is necessary for alignment. Append -B to new game IDs, retain original storage identifiers and notebook links. Do not change source curriculum, core assessment engines or archived grades.

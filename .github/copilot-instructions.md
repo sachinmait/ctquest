@@ -21,3 +21,6 @@ Read root AGENTS.md and nested AGENTS.md, then docs/PRODUCT-REFINEMENT.md. The s
 - Read docs/ARCADE-UPDATE.md. The learner menu is intentionally limited to Grade 3 and 4; preserve Grade 5–6 source, notebook routes and teacher archive access. Never delete content or backups to hide an inactive grade.
 - Preserve all 32 games and 96 levels; a new task must be an actual interaction with a pure evaluator and checks for valid/invalid attempts. Do not award notebook assessment or teacher review from a game win. Reuse the 13 game engines and existing local art; avoid replacing gameplay with a quiz or reading page.
 - Run src/tests/arcade.test.ts and e2e/arcade.spec.ts as well as the original assessment checks. Report actual results. Do not deploy without explicit authorization.
+
+## Arcade second wave (64 games / 192 levels)
+Read docs/ARCADE-EXPANSION.md. Preserve original 32 games and the 32 new separate -B game IDs. Each game must have real, distinctive puzzle rules and three functioning variants, not reskins or placeholder success. Preserve qualified notebook/worksheet completion separately. Use shared accessible controls, locally bundled assets and static-only deployment. Update game counts, tests and backup sanitisation whenever adding games. Run both arcade.spec.ts and expansion.spec.ts on desktop/mobile. Do not deploy without approval.

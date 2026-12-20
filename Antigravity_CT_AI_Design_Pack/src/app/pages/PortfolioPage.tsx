@@ -5,7 +5,7 @@ import { recommendNextMission } from '@/features/adaptive/adaptiveEngine';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { COMPANIONS } from '@/features/companions/companions';
 import { curriculum, getMissionById } from '@/features/curriculum/curriculum';
-import { activeMissions,isActiveGrade,isActiveMission,countLevels } from '@/features/arcade/release';
+import { activeMissions,isActiveGrade,isActiveMission,countLevels,activeGameIds } from '@/features/arcade/release';
 import { useProgress } from '@/features/progress/ProgressContext';
 import { evaluateUnitStamps } from '@/features/progress/stamps';
 import type { ArtifactAnswer } from '@/features/progress/storage';
@@ -45,7 +45,8 @@ export function PortfolioPage() {
   const totalStars = progressEntries.reduce((sum, entry) => sum + entry.stars, 0);
   const suggested = recommendNextMission(envelope.progress);
   const recommendation = suggested&&isActiveMission(suggested.missionId)?suggested:null;
-  const levelCount=activeMissions().reduce((n,x)=>n+countLevels(envelope.arcadeProgress,x.mission.id),0);
+  const gameIds=activeGameIds();
+  const levelCount=gameIds.reduce((n,id)=>n+countLevels(envelope.arcadeProgress,id),0);
 
   // Collect ALL saved artifacts across any task ID (q4, q5, etc.)
   const savedArtifacts = Object.entries(envelope.drafts)
@@ -70,7 +71,7 @@ export function PortfolioPage() {
           <button type="button" className="btn btn-secondary no-print" onClick={() => window.print()}><Printer size={18}/> Print</button>
         </div>
         <div className="metric-strip">
-          <div className="metric-tile"><span className="metric-label">Game levels cleared</span><strong className="metric-value">{levelCount}/96</strong></div>
+          <div className="metric-tile"><span className="metric-label">Game levels cleared</span><strong className="metric-value">{levelCount}/{gameIds.length*3}</strong></div>
           <div className="metric-tile"><span className="metric-label">Missions finished</span><strong className="metric-value">{completedCount}/{totalMissions}</strong></div>
           <div className="metric-tile"><span className="metric-label">Solved on your own</span><strong className="metric-value">{independentMasteryCount}</strong></div>
           <div className="metric-tile"><span className="metric-label">Stars earned</span><strong className="metric-value"><Star size={17}/> {totalStars}</strong></div>

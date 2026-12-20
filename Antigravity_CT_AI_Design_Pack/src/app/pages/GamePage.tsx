@@ -8,6 +8,9 @@ import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { ReadAloudButton } from '@/features/audio/localSpeech';
 import { GameBoard } from '@/features/arcade/GameBoard';
 import { GameIcon } from '@/features/arcade/GameIcon';
+import { getExpansionGame } from '@/features/arcade/expansion/catalog';
+import { gameMissionId } from '@/features/arcade/release';
+import { ExpansionGamePage } from './ExpansionGamePage';
 import { getGame } from '@/features/arcade/catalog';
 import { evaluate } from '@/features/arcade/engine';
 import { freshAttempt, type Attempt, type Game, type Result } from '@/features/arcade/types';
@@ -29,7 +32,7 @@ function GameSession({game,context}:{game:Game;context:MissionContext}){
  function chooseLevel(i:number){setIndex(i);setAttempt(freshAttempt());setFeedback(null);setHelp(false);}
  function update(patch:Partial<Attempt>){setAttempt(a=>({...a,...patch}));setFeedback(null);}
  function check(){const r=evaluate(level,attempt);setFeedback(r);if(r.passed)completeGameLevel(game.id,index+1);}
- const next=context.nextMissionId&&getGame(context.nextMissionId);
+ const next=getExpansionGame(game.id+'-B')??(context.nextMissionId&&getGame(context.nextMissionId));
  return <div className="arcade-page stack-md" data-grade={context.grade.grade}>
  <div className="arcade-top"><Link className="btn btn-secondary" to={`/grade/${context.grade.grade}/unit/${context.unit.id}`}><ArrowLeft size={18}/> Games</Link><Link className="btn btn-secondary" to={`/mission/${game.id}`}><BookOpen size={18}/> Learning notebook</Link></div>
  <section className="game-hero" style={{backgroundImage:`linear-gradient(90deg, var(--world-dark) 0%, var(--world-dark) 36%, transparent 100%), url("${art.coverSrc}")`}}>
@@ -48,4 +51,4 @@ function GameSession({game,context}:{game:Game;context:MissionContext}){
  <small className="save-note">{storageStatus==='ready'&&!envelope.guestMode?'Game levels saved on this device.':'Game levels kept for this session; export a backup if needed.'} Game levels do not replace worksheet checks or teacher review.</small>
  </div>;
 }
-export function GamePage(){const {missionId}=useParams();const context=getMissionById(missionId);const game=missionId?getGame(missionId):undefined;if(!context||!game)return <NotFoundPage title="Game not available" message="Choose a Grade 3 or Grade 4 game."/>;return <GameSession key={game.id} game={game} context={context}/>;}
+export function GamePage(){const {missionId}=useParams();const context=getMissionById(missionId?gameMissionId(missionId):undefined);const bonus=missionId?getExpansionGame(missionId):undefined;const game=missionId?getGame(missionId):undefined;if(context&&bonus)return <ExpansionGamePage key={bonus.id} game={bonus} context={context}/>;if(!context||!game)return <NotFoundPage title="Game not available" message="Choose a Grade 3 or Grade 4 game."/>;return <GameSession key={game.id} game={game} context={context}/>;}

@@ -2,7 +2,7 @@ import { ArrowRight, CheckCircle2, Leaf, ListChecks, Radio, HeartHandshake, Rout
 import { Link, useParams } from 'react-router-dom';
 import { getGrade, GRADE_WORLD_META, parseGradeParam } from '@/features/curriculum/curriculum';
 import { useProgress } from '@/features/progress/ProgressContext';
-import { isActiveGrade,countLevels } from '@/features/arcade/release';
+import { isActiveGrade,countLevels,gameIdsForMission } from '@/features/arcade/release';
 import { NotFoundPage } from './NotFoundPage';
 
 const LANDMARK_ICONS = {
@@ -20,15 +20,15 @@ export function GradeHubPage() {
   const grade = getGrade(gradeNum);
   const meta = GRADE_WORLD_META[gradeNum];
   const completed = (id: string) => countLevels(envelope.arcadeProgress,id)===3;
-  const missions = grade.units.flatMap(u => u.missions);
-  const next = missions.find(m => !completed(m.id));
-  const doneTotal = missions.filter(m => completed(m.id)).length;
+  const missions = grade.units.flatMap(u => u.missions.flatMap(m=>gameIdsForMission(m.id)));
+  const next = missions.find(m => !completed(m));
+  const doneTotal = missions.filter(m => completed(m)).length;
   return <div className="stack-lg grade-adventure" data-grade={gradeNum}>
     <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">All worlds</Link><span aria-hidden="true">/</span><span>Grade {gradeNum}</span></nav>
     <section className="world-banner">
       <div className="world-banner-copy stack-md"><span className="grade-label">Grade {gradeNum}</span><h1>{grade.world}</h1><p>{meta.tagline.replace('browser-local ', '').replace('toy neural layers','neural networks')}</p>
         <div className="world-banner-progress"><progress value={doneTotal} max={missions.length} aria-label="World progress"/><span>{doneTotal} of {missions.length} games cleared</span></div>
-        {next && <div><Link className="btn btn-primary" to={`/play/${next.id}`}>{countLevels(envelope.arcadeProgress,next.id)>0 ? 'Continue game' : 'Play next game'} <ArrowRight size={18} /></Link></div>}
+        {next && <div><Link className="btn btn-primary" to={`/play/${next}`}>{countLevels(envelope.arcadeProgress,next)>0 ? 'Continue game' : 'Play next game'} <ArrowRight size={18} /></Link></div>}
       </div>
       <div className="world-banner-art"><img src={meta.coverSrc} alt="" width={720} height={480}/></div>
     </section>
@@ -36,14 +36,15 @@ export function GradeHubPage() {
       <h2 id="trail-heading">Explore your learning trail</h2>
       <ol className="quest-trail">
         {grade.units.map((u,i) => {
-          const done = u.missions.filter(m => completed(m.id)).length;
+          const unitGames=u.missions.flatMap(m=>gameIdsForMission(m.id));
+          const done=unitGames.filter(completed).length;
           const Icon = LANDMARK_ICONS[gradeNum][i] ?? Leaf;
           return <li key={u.id} className="trail-stop">
             <Link className="unit-tile trail-card" to={`/grade/${gradeNum}/unit/${u.id}`}>
-              <div className="landmark-icon"><Icon size={34} strokeWidth={2} aria-hidden="true"/><span className="trail-marker" aria-hidden="true">{done === u.missions.length ? <CheckCircle2 size={20}/> : i+1}</span></div>
+              <div className="landmark-icon"><Icon size={34} strokeWidth={2} aria-hidden="true"/><span className="trail-marker" aria-hidden="true">{done === unitGames.length ? <CheckCircle2 size={20}/> : i+1}</span></div>
               <div className="trail-card-copy"><h3>{meta.landmarks[i]}</h3><p>{u.title}</p>
-                <div className="world-progress"><progress value={done} max={u.missions.length} aria-label={`${u.title} progress`} /><small>{done === u.missions.length ? <><CheckCircle2 size={16}/> Finished</> : `${done} of ${u.missions.length} games cleared`}</small></div>
-                <span className="world-action">{done === u.missions.length ? 'Revisit' : 'Explore'} <ArrowRight size={19} aria-hidden="true"/></span>
+                <div className="world-progress"><progress value={done} max={unitGames.length} aria-label={`${u.title} progress`} /><small>{done === unitGames.length ? <><CheckCircle2 size={16}/> Finished</> : `${done} of ${unitGames.length} games cleared`}</small></div>
+                <span className="world-action">{done === unitGames.length ? 'Revisit' : 'Explore'} <ArrowRight size={19} aria-hidden="true"/></span>
               </div>
             </Link>
           </li>;

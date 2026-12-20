@@ -96,3 +96,8 @@
 - Focused learner home, world trails, game cards and portfolio on Grade 3–4; retained the archived Grade 5–6 source and teacher toggle.
 - Preserved original learning notebooks, worksheets, capstones, content and assessment engines. Added keyboard/tap and row/column pixel input, and optional live 8×8 Three.js view.
 - Added coverage tests for the game catalog, valid and blank attempts, all 96 production-browser levels, local progress and scope.
+
+## Arcade second wave (20 December 2026)
+- Added 32 games with 96 new evaluated levels, one second game per active mission; 64 games and 192 levels total. 32 unique new puzzle-rule families; preserved original games and notebooks.
+- Added interactive visual scenes, direct tap controls, coordinate stage, clock, image matrices, feature plot and simulation previews. Updated world and level totals, hash routes and game progress sanitisation. Existing Three.js retained.
+- Added exhaustive fixture and browser interaction tests. See ARCADE-EXPANSION.md and TEST-REPORT.md.

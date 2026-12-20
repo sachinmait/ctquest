@@ -37,3 +37,6 @@ All four new files are original AI-generated illustrations commissioned for this
 
 ## Grades 3–4 game-first arcade
 Reuses existing locally bundled original world art and mentor illustrations; game objects are served by the existing MIT-licensed lucide-react icon package and styled with CSS. The existing local Three.js MIT-licensed library renders the optional pixel view. No remote or new third-party assets are requested by the game boards.
+
+## Second-wave arcade
+32 new games reuse the original two world illustrations, original companion illustrations, local MIT-licensed lucide-react icons and fonts. Circuit, matrix, plot, clock, tile, paper redaction and other visual game boards are rendered from actual puzzle state via React and CSS. No new remotely fetched art, audio, data, or engine dependencies; no new third-party service.
