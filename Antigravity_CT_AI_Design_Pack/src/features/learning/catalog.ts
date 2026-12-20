@@ -1,0 +1,25 @@
+import {CONTENT} from './content';
+export const SUBJECTS={CT:'Computational thinking & AI',TWAU:'The World Around Us',Maths:'Mathematics',Art:'Art & design',Language:'Language',Digital:'Digital citizenship'} as const;
+export type Subject=keyof typeof SUBJECTS;
+export const SKILLS=['Steps','Space','Test','Groups','Patterns','Rules','Systems','Safety','Evidence','Planning','Codes','Data'] as const;
+export type Skill=typeof SKILLS[number];
+export type Lesson={id:string;subjects:Subject[];skill:Skill;discover:string;how:string;takeaway:string;connection:string;question:string;choices:string[];correct:number;grade:3|4};
+export const LESSONS:Lesson[]=CONTENT.split('\n').map((line)=>{
+ const [id,subjects,skill,discover,how,takeaway,connection,question,correct,wrong1,wrong2]=line.split('|');
+ if(!id||!subjects||!skill||!discover||!how||!takeaway||!connection||!question||!correct||!wrong1||!wrong2||line.split('|').length!==11)throw new Error('Invalid learning content: '+id);
+ const offset=Array.from(id).reduce((n,c)=>n+c.charCodeAt(0),0)%3;
+ const choices=[wrong1,wrong2];choices.splice(offset,0,correct);
+ const grade=id.startsWith('G4')||id.startsWith('4-')||id.startsWith('studio-4')||['lab-inventor','lab-wonder'].includes(id)?4:3;
+ return {id,subjects:subjects.split(',') as Subject[],skill:skill as Skill,discover,how,takeaway,connection,question,choices,correct:offset,grade};
+});
+export const getLesson=(id:string)=>LESSONS.find(l=>l.id===id);
+export type LearningAnswers=Record<string,number>;
+export function sanitizeLearningAnswers(raw:unknown):LearningAnswers{
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return {};
+ const out:LearningAnswers={};
+ for(const l of LESSONS){
+  const val=Object.prototype.hasOwnProperty.call(raw,l.id)?(raw as Record<string,unknown>)[l.id]:undefined;
+  if(typeof val==='number'&&Number.isInteger(val)&&val>=0&&val<l.choices.length)out[l.id]=val;
+ }
+ return out;
+}

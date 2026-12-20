@@ -1,3 +1,4 @@
+import {LearningIntro,LearningRecap} from '@/features/learning/LearningGuide';
 import { ArrowLeft,ArrowRight,CheckCircle2,Palette,RotateCcw,Save,Lightbulb,Printer } from 'lucide-react';
 import { useState } from 'react';
 import { Link,useParams } from 'react-router-dom';
@@ -40,6 +41,7 @@ function StudioEditor({spec}:{spec:StudioSpec}){
  return <div className="studio-page stack-md" data-grade={spec.grade}>
   <div className="arcade-top no-print"><Link className="btn btn-secondary" to="/studio"><ArrowLeft size={18}/> Make Lab</Link><Link className="btn btn-secondary" to={`/grade/${spec.grade}/unit/${spec.id}`}>Unit games</Link><SoundToggle/></div>
   <section className="studio-project-hero" style={{backgroundImage:`linear-gradient(90deg,var(--world-dark) 0%,var(--world-dark) 42%,transparent 100%),url("${GRADE_WORLD_META[spec.grade].coverSrc}")`}}><div className="game-hero-icon"><GameIcon name={spec.icon} size={46}/></div><div><h1>{spec.title}</h1><p>{spec.description}</p></div></section>
+ <LearningIntro id={"studio-"+spec.id}/>
   <section className="studio-workbench">
    <div className="game-coach delight-coach"><button type="button" className="coach-friend" aria-expanded={help} aria-label="Ask Binni for an idea" onClick={()=>{setHelp(!help);if(!help)gameSound(envelope.preferences.audioEnabled,'hint');}}><CompanionAvatar companionId="binni" expression={help?'hint':'demonstrating'} size={76} decorative/><span>Binni</span></button><div className="coach-bubble"><h2>Make it your way</h2><p>{spec.prompt}</p>{help&&<p className="studio-mentor-tip"><Lightbulb size={18}/>{spec.mentor}</p>}</div></div>
    <div className="studio-board-shell"><StudioBoard key={resetKey} spec={spec} values={values} change={change}/></div>
@@ -48,6 +50,7 @@ function StudioEditor({spec}:{spec:StudioSpec}){
    {resetOpen&&<div className="studio-reset" role="group" aria-label="Confirm reset"><p>Replace this design with the starter design? Other work stays saved.</p><button className="btn btn-secondary" onClick={()=>setResetOpen(false)}>Keep my design</button><button className="btn btn-primary" onClick={()=>{saveStudio(spec.id,[...spec.initial],false);setNotice('');setResetKey(k=>k+1);setResetOpen(false);}}>Reset this design</button></div>}
    <div className="studio-save-status" role="status">{notice|| (draft?.saved?'Creation saved.':draft?'Draft kept.':'Make changes to begin.')} {local?'On this device.':'This session only.'}</div>
   </section>
+  {(draft?.saved||envelope.learningAnswers?.["studio-"+spec.id]!==undefined)&&<LearningRecap id={"studio-"+spec.id}/>}
   <section className="studio-reflection"><CompanionAvatar companionId="nila" expression="thinking" size={66} decorative/><div><h2>Try it away from the screen</h2><p>{spec.offline}</p><small>Creative designs are for exploration and human review. They do not earn game stars or complete worksheets.</small></div><Link className="btn btn-secondary no-print" to="/portfolio">My creations <ArrowRight size={18}/></Link></section>
  </div>;
 }

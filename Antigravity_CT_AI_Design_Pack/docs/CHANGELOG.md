@@ -113,3 +113,9 @@
 - Added Explore hub, actual model previews, responsive visual test controls, character hint ladder, sound opt-in, local prediction/last experiment/reflection records, exact-level portfolio links, optional 3D pottery and sky.
 - Maintained 64 existing arcade games, 192 existing arcade levels, 8 Make Lab creations, all 59 mission configs/worksheets and original hours. New achievements never change original mission check or teacher approval.
 - No dependency, server, runtime network or tracker added. New work stored as bounded optional version-1 envelope field; old backups still load.
+
+## 20 December 2026 – Learning enrichment
+- Added subject/skill discovery and distinct teaching, how-to, takeaway, applied learning check and real-life connection for all 98 Grade 3/4 experiences.
+- Added 12 optional skill-family interactive demonstrations and local-only read-aloud controls.
+- Added an optional, bounded learning-answer map and formative learning passport; existing objective checks, original worksheets, game levels, teacher review and artefacts remain separate.
+- No dependency or original curriculum changes; see LEARNING-ENRICHMENT.md, LEARNING-COVERAGE.md and LEARNING-TEST-REPORT.md.

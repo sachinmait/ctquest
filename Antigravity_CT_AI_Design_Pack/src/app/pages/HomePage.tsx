@@ -1,5 +1,5 @@
 import {getAdventure} from '@/features/adventures/catalog';
-import { ArrowRight, Compass, CheckCircle2, Palette, Globe } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
@@ -30,6 +30,7 @@ export function HomePage() {
           <p>Play games, solve puzzles and build things.</p>
           <div className="meta-row">
             {resume ? <Link className="btn btn-primary" to={envelope.lastVisitedRoute!}>Continue playing <ArrowRight size={18} /></Link> : <a className="btn btn-primary" href="#worlds-heading" onClick={e => { e.preventDefault(); document.getElementById('worlds-heading')?.scrollIntoView({block:'start'}); }}>Choose your grade <ArrowRight size={18} /></a>}
+            <Link className="btn btn-secondary" to="/subjects"><BookOpen size={18}/> Play by subject</Link>
             <button className="btn btn-secondary" onClick={() => setTourOpen(true)}><Compass size={18} /> Quick tour</button>
           </div>
         </div>

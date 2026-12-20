@@ -10,6 +10,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { TeacherPage } from './pages/TeacherPage';
+import {SubjectsPage} from './pages/SubjectsPage';
 import { UnitHubPage } from './pages/UnitHubPage';
 
 const AdventurePage=lazy(()=>import('./pages/AdventurePage').then(m=>({default:m.AdventurePage})));
@@ -31,6 +32,7 @@ export function AppRoutes() {
         <Route path="/studio/:unitId" element={<Suspense fallback={<div role="status">Opening project…</div>}><StudioPage/></Suspense>} />
         <Route path="/mission/:missionId" element={<MissionPage />} />
         <Route path="/teacher" element={<TeacherPage />} />
+        <Route path="/subjects" element={<SubjectsPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<NotFoundPage />} />

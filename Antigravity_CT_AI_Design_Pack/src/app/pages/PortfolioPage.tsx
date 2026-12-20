@@ -1,3 +1,4 @@
+import {LearningPassport} from './SubjectsPage';
 import { ADVENTURES,ALL_EXPLORATIONS,recordKey,levelCount as adventureLevelCount } from '@/features/adventures/catalog';
 import { STUDIO_SPECS } from '@/features/studio/catalog';
 import { studioSummary, pixelRows } from '@/features/studio/engine';
@@ -173,6 +174,7 @@ export function PortfolioPage() {
         </section>
       )}
 
+      <LearningPassport/>
       <section className="card stack-md" aria-labelledby="field-notes-heading">
         <div className="mission-heading-row"><div><h2 id="field-notes-heading">My field notes</h2><p>Saved TWAU experiments and open-studio designs.</p></div><Link to="/explore" className="btn btn-primary no-print">Explore more <ArrowRight size={18}/></Link></div>
         <div className="studio-portfolio-grid">{ALL_EXPLORATIONS.flatMap(a=>a.levels.flatMap((l,i)=>{const d=envelope.adventureDrafts?.[recordKey(a.id,i)];if(!d)return [];const data=d.tested?l.run(d.tested):null;return [<article className="studio-portfolio-card" key={recordKey(a.id,i)}><span className="studio-portfolio-icon"><GameIcon name={a.icon} size={29}/></span><div><h3>{a.title}</h3><p>{l.title} · {d.saved?'Notes saved':'Draft'}{d.cleared?' · Level cleared':''}</p>{data&&<small>{data.tiles.map(t=>t.label+': '+t.value).join(' · ')}</small>}</div><Link to={`/explore/${a.id}?level=${i+1}`} className="btn btn-secondary no-print">Open notes</Link></article>];}))}</div>

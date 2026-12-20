@@ -1,3 +1,4 @@
+import {sanitizeLearningAnswers} from '@/features/learning/catalog';
 import { sanitizeAdventureDrafts } from '@/features/adventures/catalog';
 import { sanitizeStudioDrafts } from '@/features/studio/catalog';
 import { sanitizeArcadeProgress } from '@/features/arcade/release';
@@ -116,6 +117,7 @@ export function parseAndValidateImportJson(rawText: string): ImportValidationRes
     arcadeProgress: sanitizeArcadeProgress(candidate.arcadeProgress),
     studioDrafts: sanitizeStudioDrafts(candidate.studioDrafts),
     adventureDrafts: sanitizeAdventureDrafts(candidate.adventureDrafts),
+    learningAnswers: sanitizeLearningAnswers(candidate.learningAnswers),
     drafts: candidate.drafts && typeof candidate.drafts === 'object' ? { ...candidate.drafts } : {},
   };
 

@@ -73,3 +73,8 @@ The owner accepted the next phase of gameplay polish, animations, character inte
 - Choose original deterministic state models and scenarios, not copied textbook exercises; NCERT chapter-level mapping only. Model assumptions and real-world differences are stated.
 - Latest test and previous passing test are distinct bounded snapshots. Clearing a level = one valid model goal achieved, not independent mastery; open-studio work = human review. No free-text names/address, no live sensor, no dietary scores. Existing JSON backup/guest/privacy paths remain.
 - Retain 2D-first diagrams and lazy optional 3D only for pot shape and Earth/Moon positions. Illustrations use existing commissioned-style world artwork and authored semantic diagrams. No new remote dependency.
+
+### Grade 3/4 learning-enrichment decisions
+- To keep the game board playful and light, each experience has one optional worked-example panel, one post-play applied question and concise visible takeaways rather than textbook paragraphs. The demonstrations are shared across the twelve thinking skills; all experience guides, transfer questions and takeaways are individually authored. Existing level-specific instructions remain.
+- Subject links are suggested integrations; only existing TWAU chapter labels are chapter-specific. Added questions are formative practice, not a replacement for worksheet assessments or evidence of mastery. Existing field-note selection indices are preserved and not reinterpreted.
+- New progress is a backward-compatible optional v1 field. No personal data, attempt telemetry or external services.
