@@ -1,4 +1,5 @@
-import { ArrowRight, Compass, CheckCircle2, Palette } from 'lucide-react';
+import {getAdventure} from '@/features/adventures/catalog';
+import { ArrowRight, Compass, CheckCircle2, Palette, Globe } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
@@ -18,8 +19,8 @@ export function HomePage() {
   const { envelope, setCompanion } = useProgress();
   const [tourOpen, setTourOpen] = useState(false);
   const mentor = COMPANIONS[envelope.preferences.companionId];
-  const resumeId=envelope.lastVisitedRoute?.split('/').at(-1)??'';
-  const resume = isActiveGame(resumeId) && Boolean(envelope.lastVisitedRoute);
+  const resumeId=envelope.lastVisitedRoute?.split('?')[0]?.split('/').at(-1)??'';
+  const resume = Boolean(envelope.lastVisitedRoute)&&(isActiveGame(resumeId)||Boolean(envelope.lastVisitedRoute?.startsWith('/explore/')&&getAdventure(resumeId)));
   return (
     <div className="product-home stack-lg">
       <OnboardingModal open={tourOpen} onClose={() => setTourOpen(false)} />
@@ -52,6 +53,7 @@ export function HomePage() {
           })}
         </div>
       </section>
+      <Link to="/explore" className="adventure-home-banner"><div className="adventure-home-icon"><Globe size={44}/></div><div><h2>Explore our world</h2><p>22 TWAU adventures and four open studios. Try real-world puzzles and experiments.</p></div><span className="btn btn-primary">Start exploring <ArrowRight size={18}/></span></Link>
       <Link to="/studio" className="studio-home-banner"><div className="studio-home-icon"><Palette size={44}/></div><div><h2>Make Lab</h2><p>Draw, invent, build and test your own designs.</p></div><span className="btn btn-primary">Explore 8 projects <ArrowRight size={18}/></span></Link>
       <section className="mentor-strip" aria-labelledby="mentor-heading">
         <div><h2 id="mentor-heading">Meet your guides</h2><p>Choose a friend to explore with you.</p></div>

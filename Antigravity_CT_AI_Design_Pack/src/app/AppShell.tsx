@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { Compass, FolderHeart, Palette, Settings } from 'lucide-react';
+import { Compass, Globe, FolderHeart, Palette, Settings } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import emblemSvg from '@/assets/brand/ct-quest-emblem.svg';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
@@ -14,6 +14,8 @@ function resolveActiveGrade(pathname: string): string | null {
     const parsed = parseGradeParam(gradeMatch[1]);
     return parsed ? String(parsed) : null;
   }
+  const adventureMatch=pathname.match(/^\/explore\/(?:grade\/)?([34])(?:-\d+)?$/);
+  if(adventureMatch)return adventureMatch[1]!;
   const studioMatch=pathname.match(/^\/studio\/([34])\.[1-4]$/);
   if(studioMatch)return studioMatch[1]!;
   const missionMatch = pathname.match(/^\/(?:mission|play)\/([^/]+)$/);
@@ -64,9 +66,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               <li>
                 <NavLink to="/" end className="nav-link">
                   <Compass size={18} aria-hidden="true" />
-                  <span>Explore</span>
+                  <span>Play</span>
                 </NavLink>
               </li>
+              <li><NavLink to="/explore" className="nav-link"><Globe size={18} aria-hidden="true"/><span>Explore</span></NavLink></li>
               <li><NavLink to="/studio" className="nav-link"><Palette size={18} aria-hidden="true"/><span>Make Lab</span></NavLink></li>
               <li>
                 <NavLink to="/portfolio" className="nav-link">

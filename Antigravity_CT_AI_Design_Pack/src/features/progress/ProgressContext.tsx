@@ -1,3 +1,4 @@
+import { sanitizeAdventureDrafts, type FieldRecord } from '@/features/adventures/catalog';
 import { getStudio, validStudioValues, type StudioId } from '@/features/studio/catalog';
 import {
   createContext,
@@ -38,6 +39,7 @@ interface ProgressContextValue {
   setContrastMode: (mode: ContrastMode) => void;
   setReducedMotion: (reduced: boolean) => void;
   setAudioEnabled: (enabled: boolean) => void;
+  saveAdventure: (key: string, draft: FieldRecord) => void;
   saveStudio: (id: StudioId, values: number[], saved: boolean) => void;
   completeGameLevel: (missionId: string, level: number) => void;
   setLastVisitedRoute: (route: string) => void;
@@ -157,6 +159,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     });
   },[persist]);
 
+  const saveAdventure = useCallback((key:string, draft:FieldRecord)=>{
+    const clean=sanitizeAdventureDrafts({[key]:draft})[key];
+    if(!clean)return;
+    persist(prev=>({...prev,adventureDrafts:{...prev.adventureDrafts,[key]:clean}}));
+  },[persist]);
+
   const saveStudio = useCallback((id:StudioId, values:number[], saved:boolean)=>{
     const spec=getStudio(id);
     if(!spec||!validStudioValues(spec,values))return;
@@ -259,6 +267,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setLastVisitedRoute,
       completeGameLevel,
       saveStudio,
+      saveAdventure,
       getMissionDraft,
       saveMissionDraft,
       resetMissionDraft,
@@ -279,6 +288,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setLastVisitedRoute,
       completeGameLevel,
       saveStudio,
+      saveAdventure,
       getMissionDraft,
       saveMissionDraft,
       resetMissionDraft,

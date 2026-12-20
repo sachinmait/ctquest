@@ -107,3 +107,9 @@
 - Eight new open-ended Make Lab editors (one per active unit): route, repeating textile, smart gadget, comic, loop theatre, binary postcard, toy example model and detective poster.
 - Make Lab accessible from home, primary navigation, unit gallery and game screens. Actual miniature project thumbnails, local designs and portfolio summaries, optional print, explicit reset, offline and guest fallbacks. No account or backend.
 - Added bounded studio data validation and backup compatibility, unit and browser regression tests.
+
+## TWAU Adventure Lab (Grade 3–4)
+- Added 22 NCERT chapter-linked original adventures / 66 authored fixed-goal scenarios and four open studies: town, farm, ramp, gears.
+- Added Explore hub, actual model previews, responsive visual test controls, character hint ladder, sound opt-in, local prediction/last experiment/reflection records, exact-level portfolio links, optional 3D pottery and sky.
+- Maintained 64 existing arcade games, 192 existing arcade levels, 8 Make Lab creations, all 59 mission configs/worksheets and original hours. New achievements never change original mission check or teacher approval.
+- No dependency, server, runtime network or tracker added. New work stored as bounded optional version-1 envelope field; old backups still load.

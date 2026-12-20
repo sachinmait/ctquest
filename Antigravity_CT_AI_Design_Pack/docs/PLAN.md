@@ -443,3 +443,10 @@ Scope: visual presentation, optional Three.js models and corresponding browser c
 2. Add Make Lab with one project per active unit, real previews and creative save/restore.
 3. Add navigation, portfolio and print, responsive styling and original functional thumbnail previews.
 4. Verify unchanged curriculum and original evaluators, unit and production browser checks, guest / offline / accessibility and real screenshots; deliver source patch and complete source for owner review, no deploy.
+
+## Approved TWAU expansion
+1. Map all 12 Grade 3 and 10 Grade 4 chapters to distinct model interactions.
+2. Implement model controls, three authored scenarios per chapter, four open design studios, companion hints, sound and field-note state.
+3. Integrate Explore navigation, safe persistence/backup, exact-level portfolio, print, mobile and optional 3D.
+4. Validate fixtures for all 66 levels and open models, run desktop/mobile browser tests, inspect actual preview, check offline/guest/WebGL fallback; preserve original curriculum.
+5. Package patch and full source, no deploy. Teacher and child pilot remain for stakeholder signoff.

@@ -1,3 +1,4 @@
+import { sanitizeAdventureDrafts, type AdventureDrafts } from '@/features/adventures/catalog';
 import { sanitizeStudioDrafts, type StudioDrafts } from '@/features/studio/catalog';
 import type { TaskAttemptRecord } from '@/features/adaptive/adaptiveEngine';
 import type { CompanionId } from '@/features/companions/companions';
@@ -74,6 +75,7 @@ export interface ProgressEnvelope {
   drafts: Record<string, MissionDraft>;
   arcadeProgress?: Record<string, number[]>;
   studioDrafts?: StudioDrafts;
+  adventureDrafts?: AdventureDrafts;
 }
 
 export type StorageStatus = 'ready' | 'guest-only' | 'unavailable' | 'recovered-corrupt';
@@ -228,6 +230,7 @@ export function createDefaultEnvelope(guestMode = false): ProgressEnvelope {
     drafts: {},
     arcadeProgress: {},
     studioDrafts: {},
+    adventureDrafts: {},
   };
 }
 
@@ -274,6 +277,7 @@ export function loadLocalEnvelope(): { envelope: ProgressEnvelope; status: Stora
         alias: sanitizeAlias(parsed.alias),
         arcadeProgress: sanitizeArcadeProgress(parsed.arcadeProgress),
         studioDrafts: sanitizeStudioDrafts(parsed.studioDrafts),
+        adventureDrafts: sanitizeAdventureDrafts(parsed.adventureDrafts),
         drafts: parsed.drafts && typeof parsed.drafts === 'object' ? parsed.drafts : {},
       },
       status: parsed.guestMode ? 'guest-only' : 'ready',

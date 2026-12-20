@@ -67,3 +67,9 @@ User asked to double the games without duplication. Preserve 32 original game ru
 
 ## 20 December 2026: Gameplay polish and Make Lab
 The owner accepted the next phase of gameplay polish, animations, character interactions, sound and creative challenges. Implemented eight optional unit-level reusable project editors, not another fixed-answer game count. Preserve all canonical content and original game mechanics. Numeric design choices extend existing schema-version-1 envelope through an optional whitelisted field, allowing older backups to load without migration. Use finite, non-blocking feedback, opt-in low-volume local synthesis and local-only installed speech voices; no new external assets or dependencies. New designs are saved/drafts and explicitly not auto-graded. One design per unit is a deliberate first-release scope. No deployment.
+
+## TWAU extension decisions
+- Keep the four existing grade units/mission sequence and curriculum intact; TWAU chapter activities are optional supplementary Explore mode. Grade 3 has 12 and Grade 4 ten chapter links, while Grade 5–6 remain archived.
+- Choose original deterministic state models and scenarios, not copied textbook exercises; NCERT chapter-level mapping only. Model assumptions and real-world differences are stated.
+- Latest test and previous passing test are distinct bounded snapshots. Clearing a level = one valid model goal achieved, not independent mastery; open-studio work = human review. No free-text names/address, no live sensor, no dietary scores. Existing JSON backup/guest/privacy paths remain.
+- Retain 2D-first diagrams and lazy optional 3D only for pot shape and Earth/Moon positions. Illustrations use existing commissioned-style world artwork and authored semantic diagrams. No new remote dependency.

@@ -12,6 +12,7 @@ import './styles/quest-theme.css';
 import './styles/arcade.css';
 import './styles/expansion.css';
 import './styles/delight.css';
+import './styles/adventure.css';
 import './styles/print.css';
 
 import { StrictMode } from 'react';

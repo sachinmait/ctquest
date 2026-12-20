@@ -45,3 +45,8 @@ Reuses existing locally bundled original world art and mentor illustrations; gam
 - Reused local grade world WebP covers and four original companion SVGs; original imagery and licensing unchanged.
 - New semantic miniature CSS previews and editable diagrams in src/features/studio/StudioThumbnail.tsx and StudioBoard.tsx; local Lucide icons under existing dependency licence. No external visual resources.
 - Six original short synthesized sound motifs in src/features/audio/gameSounds.ts, created by this project with Web Audio oscillator/gain nodes; no sampled music, external voices or downloaded assets.
+
+## TWAU Adventure Lab
+- New original semantic scene diagrams and local card previews: src/features/adventures/AdventureScene.tsx. Uses existing local Lucide icons through GameIcon. Original UI CSS in src/styles/adventure.css. Existing grade art reused for Explore banner; no copied textbook illustrations.
+- Optional procedural pot and sky geometry: src/features/adventures/Adventure3D.tsx, existing locally bundled licensed Three.js; no additional package or model files.
+- Companion and sound effects reused from existing Make Lab release. No remote assets or generated recordings.

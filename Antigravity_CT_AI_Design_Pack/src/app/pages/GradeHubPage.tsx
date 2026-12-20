@@ -32,6 +32,7 @@ export function GradeHubPage() {
       </div>
       <div className="world-banner-art"><img src={meta.coverSrc} alt="" width={720} height={480}/></div>
     </section>
+    <Link to={`/explore/grade/${gradeNum}`} className="adventure-home-banner"><div className="adventure-home-icon"><FlaskConical size={40}/></div><div><h2>Explore TWAU</h2><p>Visit new places and run experiments.</p></div><span className="btn btn-primary">Open adventures <ArrowRight size={18}/></span></Link>
     <section className="trail-section" aria-labelledby="trail-heading">
       <h2 id="trail-heading">Explore your learning trail</h2>
       <ol className="quest-trail">
