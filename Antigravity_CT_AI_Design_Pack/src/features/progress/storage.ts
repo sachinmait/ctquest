@@ -1,5 +1,6 @@
 import type { TaskAttemptRecord } from '@/features/adaptive/adaptiveEngine';
 import type { CompanionId } from '@/features/companions/companions';
+import { sanitizeArcadeProgress } from '@/features/arcade/release';
 import { curriculum } from '@/features/curriculum/curriculum';
 import type { MissionProgress, MissionStatus } from '@/features/curriculum/types';
 import type {
@@ -70,6 +71,7 @@ export interface ProgressEnvelope {
   preferences: UserPreferences;
   progress: Record<string, MissionProgress>;
   drafts: Record<string, MissionDraft>;
+  arcadeProgress?: Record<string, number[]>;
 }
 
 export type StorageStatus = 'ready' | 'guest-only' | 'unavailable' | 'recovered-corrupt';
@@ -222,6 +224,7 @@ export function createDefaultEnvelope(guestMode = false): ProgressEnvelope {
     },
     progress: {},
     drafts: {},
+    arcadeProgress: {},
   };
 }
 
@@ -266,6 +269,7 @@ export function loadLocalEnvelope(): { envelope: ProgressEnvelope; status: Stora
       envelope: {
         ...parsed,
         alias: sanitizeAlias(parsed.alias),
+        arcadeProgress: sanitizeArcadeProgress(parsed.arcadeProgress),
         drafts: parsed.drafts && typeof parsed.drafts === 'object' ? parsed.drafts : {},
       },
       status: parsed.guestMode ? 'guest-only' : 'ready',

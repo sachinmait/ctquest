@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { ProgressProvider } from '@/features/progress/ProgressContext';
 import { AppShell } from './AppShell';
@@ -11,6 +12,8 @@ import { SettingsPage } from './pages/SettingsPage';
 import { TeacherPage } from './pages/TeacherPage';
 import { UnitHubPage } from './pages/UnitHubPage';
 
+const ArcadePage=lazy(()=>import('./pages/GamePage').then(m=>({default:m.GamePage})));
+
 export function AppRoutes() {
   return (
     <AppShell>
@@ -18,6 +21,7 @@ export function AppRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/grade/:grade" element={<GradeHubPage />} />
         <Route path="/grade/:grade/unit/:unitId" element={<UnitHubPage />} />
+        <Route path="/play/:missionId" element={<Suspense fallback={<div role="status">Opening game…</div>}><ArcadePage/></Suspense>} />
         <Route path="/mission/:missionId" element={<MissionPage />} />
         <Route path="/teacher" element={<TeacherPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />

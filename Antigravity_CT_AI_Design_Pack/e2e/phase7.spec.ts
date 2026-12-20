@@ -100,6 +100,8 @@ test.describe('Phase 7 Onboarding, Export/Import Safeguards, Teacher Mode, Offli
 
     // 3. Teacher & Parent Facilitation Guide (59/59 cards + Local Progress Summary)
     await page.goto('/#/teacher');
+    await expect(page.getByText(/All 32 \/ 32 Facilitation Cards Complete/i)).toBeVisible();
+    await page.getByLabel(/Include archived Grades 5–6/i).check();
     await expect(page.getByText(/All 59 \/ 59 Facilitation Cards Complete/i)).toBeVisible();
     await expect(page.getByText(/Local Progress on This Browser \(Explorer 7\)/i)).toBeVisible();
 

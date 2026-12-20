@@ -1,3 +1,4 @@
+import { sanitizeArcadeProgress } from '@/features/arcade/release';
 import { getAllMissions } from '@/features/curriculum/curriculum';
 import {
   CURRENT_SCHEMA_VERSION,
@@ -110,6 +111,7 @@ export function parseAndValidateImportJson(rawText: string): ImportValidationRes
         : null,
     preferences: { ...candidate.preferences },
     progress: candidate.progress && typeof candidate.progress === 'object' ? { ...candidate.progress } : {},
+    arcadeProgress: sanitizeArcadeProgress(candidate.arcadeProgress),
     drafts: candidate.drafts && typeof candidate.drafts === 'object' ? { ...candidate.drafts } : {},
   };
 

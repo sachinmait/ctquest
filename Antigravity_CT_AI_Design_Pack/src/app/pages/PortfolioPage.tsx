@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { recommendNextMission } from '@/features/adaptive/adaptiveEngine';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { COMPANIONS } from '@/features/companions/companions';
-import { curriculum, getMissionById, getMissionCount } from '@/features/curriculum/curriculum';
+import { curriculum, getMissionById } from '@/features/curriculum/curriculum';
+import { activeMissions,isActiveGrade,isActiveMission,countLevels } from '@/features/arcade/release';
 import { useProgress } from '@/features/progress/ProgressContext';
 import { evaluateUnitStamps } from '@/features/progress/stamps';
 import type { ArtifactAnswer } from '@/features/progress/storage';
@@ -22,11 +23,11 @@ export function PortfolioPage() {
   const { envelope } = useProgress();
   const companion = COMPANIONS[envelope.preferences.companionId];
   const [gradeFilter,setGradeFilter] = useState('all');
-  const totalMissions = getMissionCount();
-  const stamps = evaluateUnitStamps(envelope.progress);
+  const totalMissions = activeMissions().length;
+  const stamps = evaluateUnitStamps(envelope.progress).filter(s=>isActiveGrade(s.spec.grade));
   const earnedStamps = stamps.filter((s) => s.earned);
 
-  const progressEntries = Object.values(envelope.progress);
+  const progressEntries = Object.entries(envelope.progress).filter(([id])=>isActiveMission(id)).map(([,value])=>value);
   const completedCount = progressEntries.filter(
     (entry) =>
       entry.status === 'digital-complete' ||
@@ -42,10 +43,13 @@ export function PortfolioPage() {
   ).length;
   const assistedCount = completedCount - independentMasteryCount;
   const totalStars = progressEntries.reduce((sum, entry) => sum + entry.stars, 0);
-  const recommendation = recommendNextMission(envelope.progress);
+  const suggested = recommendNextMission(envelope.progress);
+  const recommendation = suggested&&isActiveMission(suggested.missionId)?suggested:null;
+  const levelCount=activeMissions().reduce((n,x)=>n+countLevels(envelope.arcadeProgress,x.mission.id),0);
 
   // Collect ALL saved artifacts across any task ID (q4, q5, etc.)
   const savedArtifacts = Object.entries(envelope.drafts)
+    .filter(([id])=>isActiveMission(id))
     .map(([missionId, draft]) => {
       const found = Object.values(draft.answers).find(isArtifactAnswer);
       if (!found) return null;
@@ -66,10 +70,11 @@ export function PortfolioPage() {
           <button type="button" className="btn btn-secondary no-print" onClick={() => window.print()}><Printer size={18}/> Print</button>
         </div>
         <div className="metric-strip">
+          <div className="metric-tile"><span className="metric-label">Game levels cleared</span><strong className="metric-value">{levelCount}/96</strong></div>
           <div className="metric-tile"><span className="metric-label">Missions finished</span><strong className="metric-value">{completedCount}/{totalMissions}</strong></div>
           <div className="metric-tile"><span className="metric-label">Solved on your own</span><strong className="metric-value">{independentMasteryCount}</strong></div>
           <div className="metric-tile"><span className="metric-label">Stars earned</span><strong className="metric-value"><Star size={17}/> {totalStars}</strong></div>
-          <div className="metric-tile"><span className="metric-label">Stamps earned</span><strong className="metric-value">{earnedStamps.length}/16</strong></div>
+          <div className="metric-tile"><span className="metric-label">Stamps earned</span><strong className="metric-value">{earnedStamps.length}/8</strong></div>
         </div>
         {recommendation && (
           <div className="adaptive-mentor-strip no-print">
@@ -81,12 +86,12 @@ export function PortfolioPage() {
               </p>
             </div>
             <div className="meta-row">
-              {envelope.lastVisitedRoute && (
+              {envelope.lastVisitedRoute && isActiveMission(envelope.lastVisitedRoute.split('/').at(-1)??'') && (
                 <Link to={envelope.lastVisitedRoute} className="btn btn-secondary">
                   Continue Learning
                 </Link>
               )}
-              <Link to={`/mission/${recommendation.missionId}`} className="btn btn-primary">
+              <Link to={`/play/${recommendation.missionId}`} className="btn btn-primary">
                 <span>Open mission</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
@@ -105,8 +110,8 @@ export function PortfolioPage() {
             <div className="meta-row">
               {Object.entries(envelope.progress)
                 .filter(
-                  ([, entry]) =>
-                    entry.assisted &&
+                  ([id, entry]) =>
+                    isActiveMission(id) && entry.assisted &&
                     (entry.status === 'digital-complete' ||
                       entry.status === 'artifact-pending' ||
                       entry.status === 'reviewed'),
@@ -164,7 +169,7 @@ export function PortfolioPage() {
       {/* Skill Passport Stamps */}
       <section aria-labelledby="passport-units-heading" className="stack-md">
         <h2 id="passport-units-heading">Collect your skill stamps</h2>
-        <label className="no-print">Show stamps for <select className="select-input" value={gradeFilter} onChange={e=>setGradeFilter(e.target.value)}><option value="all">All grades</option>{[3,4,5,6].map(g=><option key={g} value={String(g)}>Grade {g}</option>)}</select></label>
+        <label className="no-print">Show stamps for <select className="select-input" value={gradeFilter} onChange={e=>setGradeFilter(e.target.value)}><option value="all">All grades</option>{[3,4].map(g=><option key={g} value={String(g)}>Grade {g}</option>)}</select></label>
         <div className="units-grid">
           {stamps.filter(s=>gradeFilter==='all'||String(s.spec.grade)===gradeFilter).map(({ spec, completedMissions, totalMissions: unitTotal, earned }) => {
             const gradeSpec = curriculum.grades.find((g) => g.grade === spec.grade);

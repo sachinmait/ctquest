@@ -200,7 +200,7 @@ test.describe('Phase 2 Grade 3 Unit 3.1 Vertical Slice E2E', () => {
     });
 
     await page.goto('/#/');
-    await expect(page.getByRole('link', { name: /Continue learning/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Continue playing/i })).toBeVisible();
 
     expect(externalRequests).toEqual([]);
     expect(consoleErrors).toEqual([]);

@@ -90,7 +90,7 @@ test.describe('Phase 6 Self-Paced Character-Led Learning, Adaptive Remediation &
     await expect(page.getByText(/Nila · Try this next/i)).toBeVisible();
     // One successful task is not full independent mission mastery.
     await expect(page.locator('.metric-tile').filter({hasText:'Solved on your own'}).locator('.metric-value')).toHaveText('0');
-    await expect(page.locator('.metric-tile').filter({hasText:'Missions finished'}).locator('.metric-value')).toHaveText('0/59');
+    await expect(page.locator('.metric-tile').filter({hasText:'Missions finished'}).locator('.metric-value')).toHaveText('0/32');
 
     const passAxe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])

@@ -16,3 +16,8 @@ Read root AGENTS.md and nested AGENTS.md, then docs/PRODUCT-REFINEMENT.md. The s
 - Read docs/THEME-UPDATE.md before UI work. Preserve the grade-specific visual worlds, original mentor roles, responsive quest trail, and all working worksheet controls. Keep original curriculum files and assessment evaluators unchanged during styling.
 - Three.js is on-demand only. Optional scenes must visualise actual task state, preserve exact 2D/text equivalents, support keyboard controls and fail gracefully. Never load a decorative WebGL backdrop on home or require GPU availability.
 - After theme edits run e2e/playful-theme.spec.ts in both desktop and mobile projects, curriculum and assessment regression checks. Fix actual failures rather than weakening assertions.
+
+## Active Grades 3–4 game-first release
+- Read docs/ARCADE-UPDATE.md. The learner menu is intentionally limited to Grade 3 and 4; preserve Grade 5–6 source, notebook routes and teacher archive access. Never delete content or backups to hide an inactive grade.
+- Preserve all 32 games and 96 levels; a new task must be an actual interaction with a pure evaluator and checks for valid/invalid attempts. Do not award notebook assessment or teacher review from a game win. Reuse the 13 game engines and existing local art; avoid replacing gameplay with a quiz or reading page.
+- Run src/tests/arcade.test.ts and e2e/arcade.spec.ts as well as the original assessment checks. Report actual results. Do not deploy without explicit authorization.

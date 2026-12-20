@@ -1,7 +1,7 @@
 import { Compass } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
-import { curriculum } from '@/features/curriculum/curriculum';
+import { activeGrades } from '@/features/arcade/release';
 import { useProgress } from '@/features/progress/ProgressContext';
 
 interface NotFoundPageProps {
@@ -30,7 +30,7 @@ export function NotFoundPage({
           <Compass size={18} aria-hidden="true" />
           <span>Back to Quest Trail</span>
         </Link>
-        {curriculum.grades.map((g) => (
+        {activeGrades.map((g) => (
           <Link key={g.grade} to={`/grade/${g.grade}`} className="btn btn-secondary">
             Grade {g.grade}
           </Link>

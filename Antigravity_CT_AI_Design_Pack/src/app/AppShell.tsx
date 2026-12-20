@@ -13,7 +13,7 @@ function resolveActiveGrade(pathname: string): string | null {
     const parsed = parseGradeParam(gradeMatch[1]);
     return parsed ? String(parsed) : null;
   }
-  const missionMatch = pathname.match(/^\/mission\/([^/]+)$/);
+  const missionMatch = pathname.match(/^\/(?:mission|play)\/([^/]+)$/);
   if (missionMatch) {
     const ctx = getMissionById(missionMatch[1]);
     return ctx ? String(ctx.grade.grade) : null;

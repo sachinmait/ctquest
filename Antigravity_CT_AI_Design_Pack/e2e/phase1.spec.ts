@@ -68,7 +68,9 @@ test.describe('Phase 1 Foundation Verification', () => {
     await expect(page).toHaveURL(/#\/grade\/3\/unit\/3\.1$/);
     await expect(page.getByRole('heading', { name: /Decomposition & Everyday Algorithms/i })).toBeVisible();
 
-    await page.getByRole('link', { name: /Everyday Algorithms/i }).click();
+    await page.getByRole('link', { name: /Lemonade Kitchen/i }).click();
+    await expect(page).toHaveURL(/#\/play\/G3-U1-M1$/);
+    await page.getByRole('link',{name:'Learning notebook',exact:true}).click();
     await expect(page).toHaveURL(/#\/mission\/G3-U1-M1$/);
     await expect(
       page.getByRole('heading', { name: 'Everyday Algorithms', level: 1, exact: true }),

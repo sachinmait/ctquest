@@ -34,3 +34,6 @@ All four new files are original AI-generated illustrations commissioned for this
 - Existing four local WebP world images and original companion SVGs retained. Theme uses CSS and installed local icon/font assets.
 - Three.js v0.180.0 is bundled locally as an optional lazy chunk (MIT). License distributed as `public/licenses/three-MIT.txt` and copied into `dist/licenses/` at build time.
 - Browser screenshots in `docs/theme-preview/` document actual local production preview; not requested from the learner-facing app and not runtime assets.
+
+## Grades 3–4 game-first arcade
+Reuses existing locally bundled original world art and mentor illustrations; game objects are served by the existing MIT-licensed lucide-react icon package and styled with CSS. The existing local Three.js MIT-licensed library renders the optional pixel view. No remote or new third-party assets are requested by the game boards.

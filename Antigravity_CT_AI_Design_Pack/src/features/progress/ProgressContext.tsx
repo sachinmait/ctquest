@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { isActiveMission } from '@/features/arcade/release';
 import { getMissionLessonConfig } from '@/data/missions/registry';
 import type { CompanionId } from '@/features/companions/companions';
 import type { MissionLessonConfig } from '@/features/worksheets/types';
@@ -36,6 +37,7 @@ interface ProgressContextValue {
   setContrastMode: (mode: ContrastMode) => void;
   setReducedMotion: (reduced: boolean) => void;
   setAudioEnabled: (enabled: boolean) => void;
+  completeGameLevel: (missionId: string, level: number) => void;
   setLastVisitedRoute: (route: string) => void;
   getMissionDraft: (config: MissionLessonConfig) => MissionDraft;
   saveMissionDraft: (config: MissionLessonConfig, update: (draft: MissionDraft) => MissionDraft) => void;
@@ -143,6 +145,16 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [persist],
   );
 
+  // Game achievements are separate from curriculum checks and human-reviewed evidence.
+  const completeGameLevel = useCallback((missionId:string,level:number)=>{
+    if(!isActiveMission(missionId)||!Number.isInteger(level)||level<1||level>3)return;
+    persist(prev=>{
+      const existing=prev.arcadeProgress?.[missionId]??[];
+      if(existing.includes(level))return prev;
+      return {...prev,arcadeProgress:{...prev.arcadeProgress,[missionId]:[...existing,level].sort((a,b)=>a-b)},lastVisitedRoute:`/play/${missionId}`};
+    });
+  },[persist]);
+
   const getMissionDraft = useCallback(
     (config: MissionLessonConfig): MissionDraft => {
       return envelope.drafts[config.missionId] ?? createEmptyDraft(config);
@@ -237,6 +249,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setReducedMotion,
       setAudioEnabled,
       setLastVisitedRoute,
+      completeGameLevel,
       getMissionDraft,
       saveMissionDraft,
       resetMissionDraft,
@@ -255,6 +268,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setReducedMotion,
       setAudioEnabled,
       setLastVisitedRoute,
+      completeGameLevel,
       getMissionDraft,
       saveMissionDraft,
       resetMissionDraft,

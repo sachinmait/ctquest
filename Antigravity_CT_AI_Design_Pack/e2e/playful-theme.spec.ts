@@ -13,7 +13,7 @@ test('world trail, accessible mission navigation and actual answer correctness',
   page.on('pageerror',err=>errors.push(err.message));
   await page.goto('/#/');
   await expect(page.getByRole('heading',{name:'Choose your world'})).toBeVisible();
-  await expect(page.locator('.product-world')).toHaveCount(4);
+  await expect(page.locator('.product-world')).toHaveCount(2);
   await expect(page.locator('.product-world img').first()).toBeVisible();
   const homeAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   expect(homeAxe.violations).toEqual([]);
@@ -25,7 +25,8 @@ test('world trail, accessible mission navigation and actual answer correctness',
   expect(gradeAxe.violations).toEqual([]);
   await page.screenshot({path:`test-results/theme-${testInfo.project.name}-grade.png`,fullPage:true});
   await page.getByRole('link',{name:/Garden Trail/i}).click();
-  await page.getByRole('link',{name:/Everyday Algorithms/i}).click();
+  await page.getByRole('link',{name:/Lemonade Kitchen/i}).click();
+  await page.getByRole('link',{name:'Learning notebook',exact:true}).click();
   await page.getByRole('radio',{name:/order never matters/i}).click();
   await expect(page.getByTestId('prediction-feedback')).toContainText('Not quite');
   await page.getByRole('radio',{name:/stirring an empty glass/i}).click();

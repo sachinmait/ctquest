@@ -9,6 +9,7 @@ import {
   getAllMissions,
 } from '@/features/curriculum/curriculum';
 import type { GradeNumber } from '@/features/curriculum/types';
+import { isActiveGrade } from '@/features/arcade/release';
 import { useProgress } from '@/features/progress/ProgressContext';
 
 export function TeacherPage() {
@@ -16,11 +17,13 @@ export function TeacherPage() {
   const [selectedUnit, setSelectedUnit] = useState<string>('all');
   const { envelope, setTeacherReviewed } = useProgress();
 
-  const allMissions = getAllMissions();
+  const [showArchive,setShowArchive]=useState(false);
+  const visibleGrades=curriculum.grades.filter(g=>showArchive||isActiveGrade(g.grade));
+  const allMissions=getAllMissions().filter(x=>showArchive||isActiveGrade(x.grade.grade));
   const availableUnits =
     selectedGrade === 'all'
-      ? curriculum.grades.flatMap((g) => g.units)
-      : (curriculum.grades.find((g) => g.grade === selectedGrade)?.units ?? []);
+      ? visibleGrades.flatMap((g) => g.units)
+      : (visibleGrades.find((g) => g.grade === selectedGrade)?.units ?? []);
 
   const filtered = allMissions.filter((ctx) => {
     if (selectedGrade !== 'all' && ctx.grade.grade !== selectedGrade) return false;
@@ -28,7 +31,8 @@ export function TeacherPage() {
     return true;
   });
 
-  const progressEntries = Object.values(envelope.progress);
+  const activeIds=new Set(allMissions.map(x=>x.mission.id));
+  const progressEntries=Object.entries(envelope.progress).filter(([id])=>activeIds.has(id)).map(([,p])=>p);
   const completedCount = progressEntries.filter(
     (p) =>
       p.status === 'digital-complete' ||
@@ -60,10 +64,11 @@ export function TeacherPage() {
             <BookOpen size={15} aria-hidden="true" />
             <span>Teacher &amp; Parent Support Guide</span>
           </span>
-          <span className="pill pill-ok">All 59 / 59 Facilitation Cards Complete</span>
+          <span className="pill pill-ok">All {allMissions.length} / {allMissions.length} Facilitation Cards Complete</span>
         </div>
 
         <h1 id="teacher-heading">Teacher &amp; Parent Facilitation Guide</h1>
+        <label className="no-print"><input type="checkbox" checked={showArchive} onChange={e=>{setShowArchive(e.target.checked);setSelectedGrade('all');setSelectedUnit('all');}}/> Include archived Grades 5–6</label>
         <p style={{ marginBottom: 0 }}>
           CT Quest is designed for self-paced student learning. Use this supplementary guide to
           review local progress on this browser, facilitate hands-on offline activities, consult
@@ -89,7 +94,7 @@ export function TeacherPage() {
           <div className="metric-strip">
             <div className="metric-tile">
               <span className="metric-label">Missions Completed</span>
-              <strong className="metric-value">{completedCount} / 59</strong>
+              <strong className="metric-value">{completedCount} / {allMissions.length}</strong>
             </div>
             <div className="metric-tile">
               <span className="metric-label">Independent Mastery</span>
@@ -114,7 +119,7 @@ export function TeacherPage() {
             Curriculum Overview &amp; Grade-Wise Objectives (Grades 3–6)
           </summary>
           <div className="stack-sm" style={{ paddingTop: 10 }}>
-            {curriculum.grades.map((g) => (
+            {visibleGrades.map((g) => (
               <div key={g.grade} style={{ fontSize: 'var(--text-sm)' }}>
                 <strong>
                   Grade {g.grade} ({g.world}):
@@ -142,7 +147,7 @@ export function TeacherPage() {
               }}
             >
               <option value="all">All Grades (3–6)</option>
-              {curriculum.grades.map((g) => (
+              {visibleGrades.map((g) => (
                 <option key={g.grade} value={g.grade}>
                   Grade {g.grade} — {g.world}
                 </option>

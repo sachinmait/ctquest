@@ -20,15 +20,15 @@ describe('Phase 1 App Navigation & Companion Preferences', () => {
     window.localStorage.clear();
   });
 
-  it('renders Quest Trail home with 4 grade worlds and switchable companions', async () => {
+  it('renders Quest Trail home with 2 active grade worlds and switchable companions', async () => {
     const user = userEvent.setup();
     renderRoute('/');
 
     expect(screen.getByRole('heading', { name: /What will you discover today/i })).toBeInTheDocument();
     expect(screen.getByText('Nature & Logic Explorers')).toBeInTheDocument();
     expect(screen.getByText('Code & Pattern Builders')).toBeInTheDocument();
-    expect(screen.getByText('Data & AI Investigators')).toBeInTheDocument();
-    expect(screen.getByText('Responsible AI Innovators')).toBeInTheDocument();
+    expect(screen.queryByText('Data & AI Investigators')).not.toBeInTheDocument();
+    expect(screen.queryByText('Responsible AI Innovators')).not.toBeInTheDocument();
 
     const kikoButton = screen.getByRole('button', { name: /Kiko/i });
     await user.click(kikoButton);
@@ -42,7 +42,7 @@ describe('Phase 1 App Navigation & Companion Preferences', () => {
     expect(screen.getByText('Decomposition & Everyday Algorithms')).toBeInTheDocument();
     expect(screen.getByText('Smart vs. Regular Machines')).toBeInTheDocument();
     await user.click(screen.getByRole('link', {name:/Garden Trail/}));
-    expect(screen.getByRole('link', {name:/Everyday Algorithms/})).toBeInTheDocument();
+    expect(screen.getByRole('link', {name:/Lemonade Kitchen/})).toBeInTheDocument();
   });
 
   it('renders playable MissionShell across all 4 grades (Grades 3–6, 59/59) and friendly 404 on invalid IDs', () => {
@@ -70,6 +70,8 @@ describe('Phase 1 App Navigation & Companion Preferences', () => {
     const user = userEvent.setup();
     renderRoute('/teacher');
 
+    expect(screen.getByText(/Showing 32 of 32 mission blocks/i)).toBeInTheDocument();
+    await user.click(screen.getByLabelText(/Include archived Grades 5–6/i));
     expect(screen.getByText(/Showing 59 of 59 mission blocks/i)).toBeInTheDocument();
     await user.selectOptions(screen.getByLabelText(/Filter by grade/i), '6');
     expect(screen.getByText(/Showing 14 of 59 mission blocks/i)).toBeInTheDocument();

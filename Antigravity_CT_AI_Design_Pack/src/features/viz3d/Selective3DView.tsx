@@ -11,10 +11,11 @@ export interface Selective3DProps {
   scoreWithBias?: number;
   activated?: boolean;
   pixelGrid?: number[][];
+  pixelMax?: number;
 }
 
-export function pixelHeight(brightness: number): number {
-  return Math.min(9, Math.max(0, brightness)) / 9 * 2.4;
+export function pixelHeight(brightness: number, maximum=9): number {
+  return Math.min(maximum, Math.max(0, brightness)) / maximum * 2.4;
 }
 
 function block(scene: THREE.Scene, x: number, y: number, z: number, w: number, h: number, d: number, colour: number) {
@@ -43,7 +44,7 @@ function makeScene(props: Selective3DProps) {
     const cols = Math.max(1,...pixelGrid.map(row=>row.length));
     block(scene,0,-.18,0,cols+.25,.18,rows+.25,0x7765a8);
     pixelGrid.forEach((row,r)=>row.forEach((value,c)=>{
-      const h = pixelHeight(value);
+      const h = pixelHeight(value, props.pixelMax??9);
       const x = c-(cols-1)/2;
       const z = r-(rows-1)/2;
       // Dark pixels are genuinely zero height above the platform; thin base tiles preserve position.
@@ -131,9 +132,10 @@ export default function Selective3DView(props: Selective3DProps) {
   useEffect(()=>{
     const renderer=rendererRef.current;
     if(!renderer || !available) return;
-    const scene=makeScene({kind,moisture,threshold,pumpOn,weightedTerms,scoreWithBias,activated,pixelGrid});
+    const scene=makeScene({kind,moisture,threshold,pumpOn,weightedTerms,scoreWithBias,activated,pixelGrid,pixelMax:props.pixelMax});
     try {
-      const camera=new THREE.OrthographicCamera(-6,6,3.6,-3.6,.1,60);
+      const scale=kind==='pixels'?Math.max(1,pixelGrid.length/5):1;
+      const camera=new THREE.OrthographicCamera(-6*scale,6*scale,3.6*scale,-3.6*scale,.1,60);
       const radians=angle*Math.PI/180;
       camera.position.set(10*Math.sin(radians),7.4,10*Math.cos(radians));
       camera.lookAt(0,kind==='pixels'?.55:kind==='irrigation'?.8:0,0);
@@ -143,12 +145,12 @@ export default function Selective3DView(props: Selective3DProps) {
     } finally {
       disposeScene(scene);
     }
-  },[available,angle,kind,moisture,threshold,pumpOn,weightedTerms,scoreWithBias,activated,pixelGrid]);
+  },[available,angle,kind,moisture,threshold,pumpOn,weightedTerms,scoreWithBias,activated,pixelGrid,props.pixelMax]);
 
   const title=kind==='irrigation'?'Soil moisture in 3D':kind==='neural'?'Neural layer in 3D':'Pixel brightness in 3D';
   const description=kind==='irrigation'? `Moisture ${moisture}%, threshold ${threshold}%, pump ${pumpOn?'on':'off'}.`
     :kind==='neural'?`Products: ${weightedTerms.map(t=>`${t.label}: ${t.product}`).join(', ')}. Score including bias: ${scoreWithBias}. Output ${activated?'activated':'not activated'}.`
-    : 'The 5 by 5 input matrix is represented as columns. Every column height is proportional to its pixel brightness; zero is flat and 9 is tallest.';
+    : `The ${pixelGrid.length} by ${pixelGrid[0]?.length??0} matrix is represented as columns. Zero is flat and ${props.pixelMax??9} is tallest.`;
   return <section className="viz3d-shell stack-sm" aria-label={title}>
     <h4>{title}</h4>
     <p>{description}</p>
@@ -156,7 +158,7 @@ export default function Selective3DView(props: Selective3DProps) {
       <div className="viz3d-stage">
         <canvas ref={canvasRef} width={800} height={480} className="viz3d-canvas" role="img" aria-label={description}/>
         <div className="viz3d-stage-legend">
-          {kind==='irrigation' ? <><span><strong>Blue:</strong> moisture {moisture}%</span><span><strong>Yellow:</strong> threshold {threshold}%</span><span><strong>Pump:</strong> {pumpOn?'on (green)':'off (grey)'}</span></> : kind==='neural' ? <><span><strong>Blue / red:</strong> positive / negative products</span><span><strong>Score:</strong> {scoreWithBias}</span><span><strong>Output:</strong> {activated?'activated':'not activated'}</span></> : <><span><strong>0:</strong> flat tile</span><span><strong>9:</strong> tallest column</span><span>Edit a pixel above to see its height change.</span></>}
+          {kind==='irrigation' ? <><span><strong>Blue:</strong> moisture {moisture}%</span><span><strong>Yellow:</strong> threshold {threshold}%</span><span><strong>Pump:</strong> {pumpOn?'on (green)':'off (grey)'}</span></> : kind==='neural' ? <><span><strong>Blue / red:</strong> positive / negative products</span><span><strong>Score:</strong> {scoreWithBias}</span><span><strong>Output:</strong> {activated?'activated':'not activated'}</span></> : <><span><strong>0:</strong> flat tile</span><span><strong>{props.pixelMax??9}:</strong> tallest column</span><span>Edit a pixel above to see its height change.</span></>}
         </div>
       </div>
       <div className="meta-row">

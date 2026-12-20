@@ -56,3 +56,8 @@ The following items from `README.md` are **not blockers for Phases 1–5 prototy
 - Replaced the earlier Canvas projection pretending to require WebGL with an actual on-demand Three.js renderer. Scenes use the real worksheet values and have no continuous render loop. Pixel colour and height represent the same brightness value; original evaluator unchanged.
 - Preserved all 59 mission configurations and all evaluator files byte for byte. No curriculum or assessment refactoring is authorised by the theme work.
 - Updated directly impacted 3D e2e control names to match the child-facing wording. Full test status is recorded separately; automated accessibility scans are not a substitute for real-device and assistive-technology evaluation.
+
+## Grades 3–4 game-first release (20 December 2026)
+- User approved focusing the learner release on Grade 3 and 4. Keep Grade 5 and 6 curriculum, notebooks and stored records archived, not deleted; retain explicit teacher archive access and direct legacy notebook routes.
+- Use 13 reusable interaction mechanics to create 32 games and 96 authored levels. Keep all canonical content and assessment keys untouched. Game completion and notebook mastery are separate.
+- Reuse existing art, local icons and Three.js. Avoid new graphic engines and runtime network dependencies.

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { isActiveMission } from '@/features/arcade/release';
 import { KidIcon } from '@/components/KidIcon';
 import { computeMissionMastery } from '@/features/adaptive/adaptiveEngine';
 import { ReadAloudButton } from '@/features/audio/localSpeech';
@@ -195,6 +196,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
           </ol>
         </nav>
         <div className="mission-toolrow no-print">
+          {isActiveMission(mission.id)&&<Link className="btn btn-primary" to={`/play/${mission.id}`}>Play game <ArrowRight size={18}/></Link>}
           <span className="save-note" role="status">{storageStatus === 'ready' && !envelope.guestMode ? 'Work saved on this device' : 'Guest session · export to keep your work'}</span>
           <details className="mission-tools"><summary>Learning tools</summary><div className="stack-sm">
             <ReadAloudButton text={`${config.title}. ${config.objective}`} label="Listen to objective" />

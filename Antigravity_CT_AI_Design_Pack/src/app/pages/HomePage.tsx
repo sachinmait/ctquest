@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { COMPANIONS, COMPANION_LIST } from '@/features/companions/companions';
-import { curriculum, GRADE_WORLD_META } from '@/features/curriculum/curriculum';
+import { GRADE_WORLD_META } from '@/features/curriculum/curriculum';
+import { activeGrades, isActiveMission, countLevels } from '@/features/arcade/release';
 import { OnboardingModal } from '@/features/onboarding/OnboardingModal';
 import { useProgress } from '@/features/progress/ProgressContext';
 
@@ -17,16 +18,17 @@ export function HomePage() {
   const { envelope, setCompanion } = useProgress();
   const [tourOpen, setTourOpen] = useState(false);
   const mentor = COMPANIONS[envelope.preferences.companionId];
-  const resume = envelope.lastVisitedRoute?.startsWith('/mission/') && Object.values(envelope.progress).some(p => p.status !== 'not-started');
+  const resumeId=envelope.lastVisitedRoute?.split('/').at(-1)??'';
+  const resume = isActiveMission(resumeId) && Boolean(envelope.lastVisitedRoute);
   return (
     <div className="product-home stack-lg">
       <OnboardingModal open={tourOpen} onClose={() => setTourOpen(false)} />
       <section className="welcome-banner" aria-labelledby="welcome-heading">
         <div className="stack-sm">
           <h1 id="welcome-heading">What will you discover today?</h1>
-          <p>Solve puzzles, explore new worlds and build things with computational thinking and AI.</p>
+          <p>Play games, solve puzzles and build things.</p>
           <div className="meta-row">
-            {resume ? <Link className="btn btn-primary" to={envelope.lastVisitedRoute!}>Continue learning <ArrowRight size={18} /></Link> : <a className="btn btn-primary" href="#worlds-heading" onClick={e => { e.preventDefault(); document.getElementById('worlds-heading')?.scrollIntoView({block:'start'}); }}>Choose your grade <ArrowRight size={18} /></a>}
+            {resume ? <Link className="btn btn-primary" to={envelope.lastVisitedRoute!}>Continue playing <ArrowRight size={18} /></Link> : <a className="btn btn-primary" href="#worlds-heading" onClick={e => { e.preventDefault(); document.getElementById('worlds-heading')?.scrollIntoView({block:'start'}); }}>Choose your grade <ArrowRight size={18} /></a>}
             <button className="btn btn-secondary" onClick={() => setTourOpen(true)}><Compass size={18} /> Quick tour</button>
           </div>
         </div>
@@ -34,17 +36,17 @@ export function HomePage() {
       </section>
       <section className="stack-md" aria-labelledby="worlds-heading">
         <h2 id="worlds-heading">Choose your world</h2>
-        <div className="worlds-grid product-worlds">
-          {curriculum.grades.map(grade => {
+        <div className="worlds-grid product-worlds two-worlds">
+          {activeGrades.map(grade => {
             const meta = GRADE_WORLD_META[grade.grade];
             const missions = grade.units.flatMap(u => u.missions);
-            const done = missions.filter(m => ['digital-complete','artifact-pending','reviewed'].includes(envelope.progress[m.id]?.status ?? '')).length;
+            const done = missions.filter(m => countLevels(envelope.arcadeProgress,m.id)===3).length;
             return <Link key={grade.grade} className="world-card product-world" data-grade={grade.grade} to={`/grade/${grade.grade}`}>
-              <div className="world-card-art"><img src={meta.coverSrc} alt="" width={720} height={480} /><span className="grade-label">Grade {grade.grade}</span>{done === missions.length && <span className="world-complete-icon" aria-label="All missions finished"><CheckCircle2 size={24}/></span>}</div>
+              <div className="world-card-art"><img src={meta.coverSrc} alt="" width={720} height={480} /><span className="grade-label">Grade {grade.grade}</span>{done === missions.length && <span className="world-complete-icon" aria-label="All games cleared"><CheckCircle2 size={24}/></span>}</div>
               <div className="world-card-body">
                 <h3>{grade.world}</h3><p>{descriptions[grade.grade]}</p>
-                <div className="world-progress"><progress value={done} max={missions.length} aria-label={`Grade ${grade.grade} progress`} /><small>{done} of {missions.length} missions finished</small></div>
-                <span className="world-action">{done === missions.length ? 'Revisit world' : done > 0 ? 'Continue exploring' : 'Explore world'} <ArrowRight size={20} /></span>
+                <div className="world-progress"><progress value={done} max={missions.length} aria-label={`Grade ${grade.grade} progress`} /><small>{done} of {missions.length} games cleared</small></div>
+                <span className="world-action">{done === missions.length ? 'Revisit world' : done > 0 ? 'Continue exploring' : 'Play in this world'} <ArrowRight size={20} /></span>
               </div>
             </Link>;
           })}

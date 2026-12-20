@@ -90,3 +90,9 @@
 - Added lazy-loaded Three.js 0.180.0 with live pixel, irrigation and neural visualisations, optional camera controls and 2D fallback.
 - Corrected visible pixel shade convention to match the supplied values. No assessment or curriculum data changes.
 - Added desktop/mobile browser coverage for the world trail, correct/incorrect prediction feedback, lazy 3D, blocked WebGL and simulation views.
+
+## Grades 3–4 game-first arcade (20 December 2026)
+- Launched 32 game-first routes and 96 evaluated levels, with new game boards, contextual companion coaching, hints, reset and separate saved-level progress.
+- Focused learner home, world trails, game cards and portfolio on Grade 3–4; retained the archived Grade 5–6 source and teacher toggle.
+- Preserved original learning notebooks, worksheets, capstones, content and assessment engines. Added keyboard/tap and row/column pixel input, and optional live 8×8 Three.js view.
+- Added coverage tests for the game catalog, valid and blank attempts, all 96 production-browser levels, local progress and scope.
