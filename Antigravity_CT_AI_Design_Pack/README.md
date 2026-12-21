@@ -1,7 +1,8 @@
-# CT Quest | Explore and Challenge World, Grades 3–5
+# CT Quest | Adventure Edition, Grades 3–5
 
 **Current learner release:** 217 fixed-goal games and missions, 651 authored levels/stages, 12 creative experiences and 229 learning guides. All three learner grades now have Future Tech, Maths and TWAU. Grade 5 Future Tech adds 16 introductory AI games across four stations (48 levels); see [Grade 5 Future Tech Lab](docs/GRADE5-FUTURE-TECH.md). It is a gentle bridge inspired by CBSE Grade 6 introductory AI themes, not the original advanced Grade 5/6 modules. Earlier 86 Mathematics games, 42 TWAU adventures, nine interdisciplinary challenges, 64 Future Tech games and 59 original notebooks remain intact. Grade 6 stays archived. See [TWAU-5-CHALLENGE-WORLD.md](docs/TWAU-5-CHALLENGE-WORLD.md) and [CBSE-MATHS-ALIGNMENT.md](docs/CBSE-MATHS-ALIGNMENT.md).
 
+- The Adventure Edition theme adds original 3D-style mentor artwork, clear grade cards, a consistent blue/yellow design system and product-wide Practice spelling. See [PROFESSIONAL-THEME.md](docs/PROFESSIONAL-THEME.md).
 - Run `npm ci` then `npm run dev` from this application directory to preview.
 - Run `npm run typecheck`, `npm run lint`, `npm run test`, `npm run validate:curriculum`, `npm run build`, and `npm run test:e2e` to verify.
 - See [MAKE-LAB-POLISH.md](docs/MAKE-LAB-POLISH.md) for the creative studio, audio and gameplay polish.

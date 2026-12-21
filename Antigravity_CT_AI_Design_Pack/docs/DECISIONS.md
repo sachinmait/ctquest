@@ -95,3 +95,7 @@ The owner accepted the next phase of gameplay polish, animations, character inte
 
 ## Grade 5 Future Tech learner scope (21 December 2026)
 The user requests a Grade 5 lab and explicitly considers the current advanced level too difficult. Keep all original canonical Grade 5/6 materials unchanged, but provide 16 original supplementary games informed by the four CBSE Grade 6 early AI themes. Remove advanced technical prerequisites from the learner path; use short visual tasks and model examples. New activities do not replace official Grade 5 CT or constitute official Grade 6 AI coverage. Reuse local progress records and existing world art.
+
+## Adventure Edition (21 December 2026)
+
+Use original mascot artwork and a strong blue/yellow hero, white navigation, a cool neutral canvas and existing grade colour accents. Do not copy any referenced commercial product. The decorative hero is a WebP rather than an interactive WebGL scene to stay fast and readable; existing purposeful Three.js experiences are unchanged. Grade cards retain their actual progress, links and subject labels. The Practice word family is a product-wide exception to the inherited Indian/British editorial standard.

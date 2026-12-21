@@ -1,5 +1,11 @@
 # CT Quest — Changelog
 
+## Adventure Edition professional theme (21 December 2026)
+- Original local 3D-style adventure hero with Tara, Binni, Kiko and Nila, new Maths grade art, consistent navigation, surface styling and readable blue/yellow primary actions.
+- Distinct grade accents retained; Explore, Challenge World and Make Lab use compact discovery cards. Keyboard focus lands on the grade chooser, and mobile layouts adapt to 320px.
+- Standardised the Practice word family in UI, content, guides and editorial safeguards. All 217 fixed-goal games and missions, 651 levels, 12 creative experiences and 229 guides preserved.
+- See PROFESSIONAL-THEME.md and PROFESSIONAL-THEME-TEST-REPORT.md.
+
 ## Grade 5 Future Tech Lab (21 December 2026)
 - Restore a Grade 5 Future Tech home card and separate introductory AI world; four stations, 16 games, 48 levels.
 - Add simple labelled-card model training and testing, retryable learning checks, field notes, progress and guide.

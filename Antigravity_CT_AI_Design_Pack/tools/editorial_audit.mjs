@@ -64,8 +64,7 @@ const BRITISH_MAP = [
   [/\bbehaviors\b/g, 'behaviours'],
   [/\bcenter\b/g, 'centre'],
   [/\bCenter\b/g, 'Centre'],
-  [/\bpracticing\b/g, 'practising'],
-  [/\bPracticing\b/g, 'Practising'],
+  [/\bpracti[s](e[ds]?|ing)\b/gi, (match) => match.slice(0, 6) + (match[6] === 'S' ? 'C' : 'c') + match.slice(7)],
   [/\bpenalize\b/g, 'penalise'],
   [/\bpenalizes\b/g, 'penalises'],
   [/\bgeneralize\b/g, 'generalise'],
@@ -146,7 +145,7 @@ function cleanText(str, keyName) {
     }
   }
 
-  // 2. Normalise to British English (skip if inside backtick code identifier)
+  // 2. Normalise to British English, with Practice as the product-wide exception (skip if inside backtick code identifier)
   if (!out.includes('color_')) {
     for (const [rx, rep] of BRITISH_MAP) {
       const next = out.replace(rx, rep);

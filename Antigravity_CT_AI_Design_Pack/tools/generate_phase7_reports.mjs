@@ -99,7 +99,7 @@ const teacherLines = [
   '',
   '## 1. Pedagogical Role of Teachers & Parents',
   '',
-  'CT Quest is designed so children in Grades 3–6 can independently discover, understand, practise, and reflect on Computational Thinking and Artificial Intelligence concepts using four virtual mentors (**Tara**, **Binni**, **Kiko**, and **Nila**). Adult participation is supplementary and focused where human judgement or safety genuinely matters:',
+  'CT Quest is designed so children in Grades 3–6 can independently discover, understand, practice, and reflect on Computational Thinking and Artificial Intelligence concepts using four virtual mentors (**Tara**, **Binni**, **Kiko**, and **Nila**). Adult participation is supplementary and focused where human judgement or safety genuinely matters:',
   '',
   '1. **Facilitating hands-on unplugged activities:** Preserving the mandated 80% offline ratio in Grades 3–4 (40h/year) and 50% offline ratio in Grades 5–6 (37.5h/year).',
   '2. **Supervising safety-sensitive physical or community tasks:** Nine missions include classroom movement, outdoor observation, or neighbourhood survey tasks; each card includes a safe independent desk alternative.',

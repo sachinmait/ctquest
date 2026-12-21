@@ -225,7 +225,7 @@ export function recommendNextMission(
       return {
         missionId: ctx.mission.id,
         title: ctx.mission.title,
-        reason: 'Completed with hints earlier. Revisit to practise independently.',
+        reason: 'Completed with hints earlier. Revisit to practice independently.',
       };
     }
   }

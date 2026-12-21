@@ -1,7 +1,7 @@
 # CT Quest | Grades 3–4 Game-first release
 
 ## Learner experience
-The active release contains Grade 3 Nature & Logic Explorers and Grade 4 Code & Pattern Builders only. A child chooses a world, a trail and a game. Every game offers Discover, Practise and Challenge: three authored variants, not three copies of a question. The game room presents a short companion instruction, visual board, hint, reset, check/run, constructive feedback and navigation to the next level/game. No timer, leaderboard, paid rewards or streaks.
+The active release contains Grade 3 Nature & Logic Explorers and Grade 4 Code & Pattern Builders only. A child chooses a world, a trail and a game. Every game offers Discover, Practice and Challenge: three authored variants, not three copies of a question. The game room presents a short companion instruction, visual board, hint, reset, check/run, constructive feedback and navigation to the next level/game. No timer, leaderboard, paid rewards or streaks.
 
 All 32 original Grade 3–4 notebooks are still reachable from the matching game. All original instructional material, worksheets, artifacts, teacher guidance and offline tasks are preserved; game completion does not constitute a worksheet pass or teacher review. Use the full original notebook for curriculum coverage and evidence. Retain the original 80/20 unplugged/plugged allocation; the game-first interface does not change curriculum hours. Proposed new game content needs educator review before release.
 

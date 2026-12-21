@@ -115,7 +115,7 @@ export function PortfolioPage() {
           <div className="sim-control-card stack-sm no-print">
             <strong>Recommended for Independent Revision ({assistedCount})</strong>
             <p style={{ marginBottom: 0, fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)' }}>
-              These missions were completed with hints. Revisit them whenever ready to practise
+              These missions were completed with hints. Revisit them whenever ready to practice
               independently without losing any earned stamps.
             </p>
             <div className="meta-row">
@@ -129,7 +129,7 @@ export function PortfolioPage() {
                 )
                 .map(([mId]) => (
                   <Link key={mId} to={`/mission/${mId}`} className="btn btn-secondary">
-                    Practise {getMissionById(mId)?.mission.title ?? 'mission'}
+                    Practice {getMissionById(mId)?.mission.title ?? 'mission'}
                   </Link>
                 ))}
             </div>

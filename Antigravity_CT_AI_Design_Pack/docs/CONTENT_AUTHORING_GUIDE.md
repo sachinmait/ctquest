@@ -171,3 +171,5 @@ Suppose a school wants to add a new Grade 5 mission **`G5-U2-M4` ("Monsoon Rainw
    npm run typecheck && npm run test && npm run build
    ```
 The mission immediately appears in the Grade 5 Hub, Mission Shell, Learning Passport, Teacher Guide, A4 Print, and Offline PWA manifest with zero UI code edits.
+
+**Product spelling exception:** Use Practice, Practices, Practiced and Practicing throughout all new content. Other existing Indian/British English conventions remain unchanged.

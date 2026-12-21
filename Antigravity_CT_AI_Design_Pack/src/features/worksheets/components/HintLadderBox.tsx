@@ -80,7 +80,7 @@ export function HintLadderBox({
           : level === 3
             ? 'More help: Similar worked example (4/5)'
             : level === 4
-              ? 'Explain solution & practise again (5/5)'
+              ? 'Explain solution & practice again (5/5)'
               : 'All 5 help steps shown';
 
   return (

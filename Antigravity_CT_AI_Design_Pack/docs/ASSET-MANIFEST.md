@@ -50,3 +50,10 @@ Reuses existing locally bundled original world art and mentor illustrations; gam
 - New original semantic scene diagrams and local card previews: src/features/adventures/AdventureScene.tsx. Uses existing local Lucide icons through GameIcon. Original UI CSS in src/styles/adventure.css. Existing grade art reused for Explore banner; no copied textbook illustrations.
 - Optional procedural pot and sky geometry: src/features/adventures/Adventure3D.tsx, existing locally bundled licensed Three.js; no additional package or model files.
 - Companion and sound effects reused from existing Make Lab release. No remote assets or generated recordings.
+
+## Adventure Edition hero
+
+| Asset | Origin | Usage |
+|---|---|---|
+| `src/assets/worlds/quest-adventure-hero.webp` | Original AI-generated clay-style illustration commissioned for CT Quest, compressed locally to WebP (1440×810) | Decorative home hero; Tara, Binni, Kiko and Nila in an imaginary educational landscape. No copied characters or text. Self-hosted and included in the offline asset manifest by the existing build. |
+| Maths grade cover compositions | Existing Lucide SVG icons within original CSS tiles | Decorative, grade titles and progress remain accessible HTML. |

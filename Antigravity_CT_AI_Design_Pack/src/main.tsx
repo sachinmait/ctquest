@@ -16,6 +16,7 @@ import './styles/adventure.css';
 import './styles/learning.css';
 import './styles/maths.css';
 import './styles/expedition.css';
+import './styles/professional-theme.css';
 import './styles/print.css';
 
 import { StrictMode } from 'react';

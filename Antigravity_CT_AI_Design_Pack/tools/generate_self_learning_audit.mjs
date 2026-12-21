@@ -101,7 +101,7 @@ All **59 missions across Grades 3, 4, 5 and 6 (16 units)** have been audited and
 
 Executed via \`node tools/editorial_audit.mjs\` across all 59 mission configs plus companion & shell copy:
 - **59 / 59** mission JSON files audited and re-validated with Ajv Draft 2020-12.
-- **187** American spellings normalised to British English (\`colour\`, \`favourite\`, \`labelled\`, \`organise\`, \`recognise\`, \`analyse\`, \`minimise\`, \`summarise\`, \`visualise\`, \`behaviour\`, \`centre\`, \`practising\`, \`penalise\`, \`generalise\`, \`anonymise\`, \`litres\`, \`neighbourhood\`, \`synthesise\`).
+- **187** American spellings normalised to British English (\`colour\`, \`favourite\`, \`labelled\`, \`organise\`, \`recognise\`, \`analyse\`, \`minimise\`, \`summarise\`, \`visualise\`, \`behaviour\`, \`centre\`, \`practicing\`, \`penalise\`, \`generalise\`, \`anonymise\`, \`litres\`, \`neighbourhood\`, \`synthesise\`).
 - **78** AI-generated filler / exaggerated praise expressions (\`"Spot on!"\`, \`"Awesome!"\`, \`"Brilliant!"\`, \`"Great work!"\`, \`"Good thinking!"\`, \`"Oops!"\`) replaced with calm, precise Indian-schoolteacher feedback.
 - **377** unnecessary exclamation marks replaced with full stops.
 - **281** excessive em dashes simplified into clean clauses.

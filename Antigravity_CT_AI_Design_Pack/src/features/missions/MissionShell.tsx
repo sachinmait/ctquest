@@ -539,7 +539,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                       {kiko.name} · Your challenge
                     </strong>
                     <p style={{ marginBottom: 0, fontSize: 'var(--text-sm)' }}>
-                      Apply what you practised to this new problem on your own. Solutions stay hidden
+                      Apply what you practiced to this new problem on your own. Solutions stay hidden
                       until you test your answer; use Need Help only if you need a clue.
                     </p>
                   </div>

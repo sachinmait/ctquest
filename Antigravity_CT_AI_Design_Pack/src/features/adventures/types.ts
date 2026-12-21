@@ -12,4 +12,4 @@ export function level(title:string,goal:string,controls:Control[],example:number
  return {title,goal,controls,example,hint,scene,run,initial:initial??controls.map(()=>0),context};
 }
 export function value(v:number[],i:number){return v[i]??0;}
-export const variants=['Discover','Practise','Challenge'] as const;
+export const variants=['Discover','Practice','Challenge'] as const;

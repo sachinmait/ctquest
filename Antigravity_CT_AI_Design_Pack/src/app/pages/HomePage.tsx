@@ -1,8 +1,9 @@
+import heroArt from '@/assets/worlds/quest-adventure-hero.webp';
 import {MathsWorldPicker} from '@/features/maths/MathsWorlds';
 import {getMathGame} from '@/features/maths/catalog';
 import {TECH_GAMES,levelCount as techLevelCount} from '@/features/adventures/catalog';
 import {getAdventure} from '@/features/adventures/catalog';
-import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe, Rocket } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe, Rocket, Calculator, Bot } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
@@ -29,21 +30,22 @@ export function HomePage() {
     <div className="product-home stack-lg">
       <OnboardingModal open={tourOpen} onClose={() => setTourOpen(false)} />
       <section className="welcome-banner" aria-labelledby="welcome-heading">
-        <div className="stack-sm">
+        <div className="quest-hero-copy stack-sm">
           <h1 id="welcome-heading">What will you discover today?</h1>
           <p>Play games, solve puzzles and build things.</p>
           <div className="meta-row">
-            {resume ? <Link className="btn btn-primary" to={envelope.lastVisitedRoute!}>Continue playing <ArrowRight size={18} /></Link> : <a className="btn btn-primary" href="#worlds-heading" onClick={e => { e.preventDefault(); document.getElementById('worlds-heading')?.scrollIntoView({block:'start'}); }}>Choose your grade <ArrowRight size={18} /></a>}
+            {resume ? <Link className="btn btn-primary" to={envelope.lastVisitedRoute!}>Continue playing <ArrowRight size={18} /></Link> : <a className="btn btn-primary" href="#worlds-heading" onClick={e => { e.preventDefault(); const heading=document.getElementById('worlds-heading'); heading?.focus({preventScroll:true}); heading?.scrollIntoView({block:'start'}); }}>Choose your grade <ArrowRight size={18} /></a>}
             <Link className="btn btn-secondary" to="/subjects"><BookOpen size={18}/> Play by subject</Link>
             <button className="btn btn-secondary" onClick={() => setTourOpen(true)}><Compass size={18} /> Quick tour</button>
           </div>
+          <div className="quest-hero-guide"><CompanionAvatar companionId={mentor.id} size={46} decorative /><p>Hi! I’m {mentor.name}. Let’s explore together!</p></div>
         </div>
-        <div className="welcome-mentor"><div className="hero-portal"><CompanionAvatar companionId={mentor.id} size={186} decorative /></div><p>Hi! I’m {mentor.name}. Choose a world and we’ll explore it together.</p></div>
+        <div className="quest-hero-art"><img src={heroArt} alt="" width={1440} height={810} fetchPriority="high"/></div>
       </section>
       <section className="stack-md" aria-labelledby="worlds-heading">
-        <h2 id="worlds-heading">Choose your world</h2>
-        <h3>Maths Quest</h3><MathsWorldPicker/>
-        <h3>Future Tech Lab</h3>
+        <h2 id="worlds-heading" tabIndex={-1}>Choose your world</h2>
+        <h3 className="quest-section-title"><Calculator size={24} aria-hidden="true"/> Maths Quest</h3><MathsWorldPicker/>
+        <h3 className="quest-section-title"><Bot size={24} aria-hidden="true"/> Future Tech Lab</h3>
         <div className="worlds-grid product-worlds tech-worlds">
           {activeGrades.map(grade => {
             const meta = GRADE_WORLD_META[grade.grade];
@@ -64,12 +66,17 @@ export function HomePage() {
           </Link>
         </div>
       </section>
+      <section className="stack-md" aria-labelledby="more-worlds-heading">
+        <h2 id="more-worlds-heading">More ways to play</h2>
+        <div className="home-discovery-grid">
       <Link to="/explore" className="adventure-home-banner"><div className="adventure-home-icon"><Globe size={44}/></div><div><h2>Explore our world</h2><p>42 TWAU adventures across Grades 3–5 and four open studios. Try real-world puzzles and experiments.</p></div><span className="btn btn-primary">Start exploring <ArrowRight size={18}/></span></Link>
       <Link to="/explore/challenges" className="adventure-home-banner expedition-home"><div className="adventure-home-icon"><Rocket size={44}/></div><div><h2>Challenge World</h2><p>Real-world missions. Use Maths, TWAU and clever thinking together.</p></div><span className="btn btn-primary">Choose a mission <ArrowRight size={18}/></span></Link>
       <Link to="/studio" className="studio-home-banner"><div className="studio-home-icon"><Palette size={44}/></div><div><h2>Make Lab</h2><p>Draw, invent, build and test your own designs.</p></div><span className="btn btn-primary">Explore 8 projects <ArrowRight size={18}/></span></Link>
+        </div>
+      </section>
       <section className="mentor-strip" aria-labelledby="mentor-heading">
         <div><h2 id="mentor-heading">Meet your guides</h2><p>Choose a friend to explore with you.</p></div>
-        <div className="mentor-choices">{COMPANION_LIST.map(c => <button key={c.id} aria-pressed={mentor.id === c.id} onClick={() => setCompanion(c.id)} className="mentor-choice"><CompanionAvatar companionId={c.id} size={54} decorative /><span>{c.name}</span><small>{({tara:'Discover',binni:'Practise',kiko:'Solve',nila:'Reflect'})[c.id]}</small></button>)}</div>
+        <div className="mentor-choices">{COMPANION_LIST.map(c => <button key={c.id} aria-pressed={mentor.id === c.id} onClick={() => setCompanion(c.id)} className="mentor-choice"><CompanionAvatar companionId={c.id} size={54} decorative /><span>{c.name}</span><small>{({tara:'Discover',binni:'Practice',kiko:'Solve',nila:'Reflect'})[c.id]}</small></button>)}</div>
       </section>
     </div>
   );

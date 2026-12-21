@@ -172,7 +172,7 @@
       "id": "q3",
       "step": "reflect",
       "type": "reflection",
-      "prompt": "Explain how practising Data Minimisation protects students and families when using digital apps or AI tools.",
+      "prompt": "Explain how practicing Data Minimisation protects students and families when using digital apps or AI tools.",
       "allowedResponse": [
         "chooseCardsAndReason",
         "shortText",

@@ -61,7 +61,7 @@ export const COMPANIONS: Record<CompanionId, CompanionProfile> = {
     responsibility: 'Watch and Learn and Guided Practice stages: models each step before you try it yourself.',
     avatarSrc: binniSvg,
     avatarAlt: 'Binni, the Activity Mentor elephant holding a green field notebook.',
-    homeGreeting: 'Every task can be broken into smaller steps. Choose a grade below to watch a worked example and practise.',
+    homeGreeting: 'Every task can be broken into smaller steps. Choose a grade below to watch a worked example and practice.',
     missionTip: 'Watch how each step works in the worked example, then apply the same method one step at a time.',
     accentColor: '#66418A',
     paleColor: '#F0E8F8',
