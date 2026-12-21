@@ -126,3 +126,6 @@ See [LEARNING-PATH-TEST-REPORT.md](LEARNING-PATH-TEST-REPORT.md) for the actual 
 
 ## Adventure Universe visual update (21 December 2026)
 See QUEST-UNIVERSE-TEST-REPORT.md for 627 passing unit/integration tests, final 10/10 focused Playwright cases, desktop/mobile 3D and forced fallback evidence, and remaining limitations. Production build passed with the pre-existing main-chunk size warning.
+
+## Live homepage 3D world
+See [HOMEPAGE-3D-TEST-REPORT.md](HOMEPAGE-3D-TEST-REPORT.md) for observed release checks and limitations. Typecheck, lint, build, 627 unit tests, 14 focused browser regression cases, and 6 final post-CSS focused browser cases passed.

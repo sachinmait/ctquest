@@ -469,3 +469,8 @@ See LEARNING-PATH-TEST-REPORT.md; this increment has not been pushed or deployed
 ## Adventure Universe (21 December 2026)
 
 User-approved visual direction: immersive original adventure island inspired by spatial educational games, bento presentation and local mastery collection. Implement on the existing Grade 3–5 learning-path catalog. Keep the illustrated 2D map as default and lazy-load actual 3D only on request; retain all routes, curriculum, evaluators and persistence. Derive badges and creations from validated current records, never from decorative progress. See QUEST-UNIVERSE.md and QUEST-UNIVERSE-TEST-REPORT.md.
+
+
+## Homepage Live 3D World (21 December 2026)
+
+User requested live 3D on the homepage. The homepage map now defaults to 3D on supported browsers; the separate learning path remains illustrated-first. Retain the fallback, grade progress, native control keyboard access, no continuous animation, and direct route navigation. The original mentor artwork, source curriculum, objective game mechanics, worksheets and progress storage are unchanged. See HOMEPAGE-3D-WORLD.md.

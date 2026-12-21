@@ -7,6 +7,7 @@ import type {MathGrade} from '@/features/maths/types';
 type Marker={id:TrackId;left:number;top:number};
 export default function Island3D({grade,selected,onSelect,finished,onFailure}:{grade:MathGrade;selected:TrackId;onSelect:(id:TrackId)=>void;finished:TrackId[];onFailure:()=>void}){
  const canvas=useRef<HTMLCanvasElement>(null);
+ const dragStart=useRef<number|null>(null);
  const [angle,setAngle]=useState(0);
  const [markers,setMarkers]=useState<Marker[]>([]);
  const completion=finished.join(',');
@@ -68,6 +69,16 @@ export default function Island3D({grade,selected,onSelect,finished,onFailure}:{g
    return {id:p.id,position:new THREE.Vector3(x,3.65,z)};
   });
   for(const [x,z] of [[-5.6,0],[5.6,0],[0,-4.9],[0,4.8],[-2,-4.9],[2,4.9],[-5,2],[5,-2]])tree(x!,z!,.65);
+  // Hand-built grade landmarks make each island recognisable beyond its palette.
+  if(grade===3){
+   for(const [x,z] of [[-2.7,0.5],[2.6,0.7],[0.2,4.4]]){for(let i=0;i<4;i++){const a=i*Math.PI/2;ball(.115,0xffb7a0,x!+Math.cos(a)*.17,.29,z!+Math.sin(a)*.17);}ball(.13,0xf7de75,x!,.32,z!);}
+  }else if(grade===4){
+   for(const [x,z,c] of [[-2.3,.3,0x7fa8cf],[2.15,.55,0xefb66e],[.3,4.2,0xe6a4bd]]){const toy=box(.55,.55,.55,c!,x!,.4,z!);toy.rotation.y=.35;}
+   const sculpture=mesh(new THREE.TorusGeometry(.45,.10,8,20),0xffd47d,0,.85,4.2);sculpture.rotation.y=.4;
+  }else{
+   for(const [x,z] of [[-2.65,.65],[2.5,.7]]){cyl(.28,.35,.24,0x607fab,x!,.3,z!);ball(.29,0x81e5d4,x!,.61,z!);}
+   const solar=box(1.05,.09,.72,0x485da9,0,.75,4.1);solar.rotation.x=-.35;cyl(.07,.1,.45,0xece8e1,0,.42,4.1,8);
+  }
   for(let j=0;j<11;j++){const t=j*Math.PI*2/11;const x=Math.cos(t)*8.15,z=Math.sin(t)*7.1;const foam=mesh(new THREE.TorusGeometry(.48,.025,5,22,Math.PI*1.15),0xe5f9ff,x,-1.32,z);foam.rotation.x=-Math.PI/2;foam.rotation.z=t;foam.scale.y=.35;foam.castShadow=false;}
   for(const [x,z] of [[-7,-5],[6,6],[7,-6]]){const isle=cyl(.72,.46,.32,0xdcc598,x!,-1.27,z!,12);isle.castShadow=false;ball(.28,0xaabdb0,x!,-1.05,z!);}
 
@@ -76,5 +87,5 @@ export default function Island3D({grade,selected,onSelect,finished,onFailure}:{g
   el.addEventListener('webglcontextlost',lost);const resize=new ResizeObserver(render);resize.observe(el);render();
   return()=>{resize.disconnect();el.removeEventListener('webglcontextlost',lost);scene.traverse(o=>{if(o instanceof THREE.Mesh)o.geometry.dispose();});materials.forEach(m=>m.dispose());renderer.dispose();};
  },[grade,selected,angle,completion,onFailure]);
- return <div className="universe-3d"><div className="island-viewport"><canvas ref={canvas} aria-hidden="true" data-testid="island-canvas"/>{markers.map(m=>{const place=PLACES.find(p=>p.id===m.id)!;return <button type="button" className="island-pin" key={m.id} style={{left:m.left+'%',top:m.top+'%','--place':place.colour} as CSSProperties} onClick={()=>onSelect(m.id)} aria-label={'Visit '+place.name+' · '+place.short} aria-pressed={selected===m.id}>{finished.includes(m.id)&&<Check size={15}/>}<span>{place.name}</span></button>;})}</div><div className="island-camera"><button className="btn btn-secondary" onClick={()=>setAngle(a=>(a+11)%12)}><RotateCcw size={17}/> Turn left</button><button className="btn btn-secondary" onClick={()=>setAngle(a=>(a+1)%12)}><RotateCw size={17}/> Turn right</button><button className="btn btn-secondary" onClick={()=>setAngle(0)}>Reset view</button></div></div>;
+ return <div className="universe-3d"><div className="island-viewport"><canvas ref={canvas} aria-hidden="true" data-testid="island-canvas" onPointerDown={event=>{if(event.isPrimary&&event.button===0){dragStart.current=event.clientX;event.currentTarget.setPointerCapture?.(event.pointerId);}}} onPointerUp={event=>{if(dragStart.current===null)return;const dx=event.clientX-dragStart.current;dragStart.current=null;if(Math.abs(dx)>28)setAngle(a=>(a+(dx>0?11:1))%12);}} onPointerCancel={()=>{dragStart.current=null;}}/>{markers.map(m=>{const place=PLACES.find(p=>p.id===m.id)!;return <button type="button" className="island-pin" key={m.id} style={{left:m.left+'%',top:m.top+'%','--place':place.colour} as CSSProperties} onClick={()=>onSelect(m.id)} aria-label={'Visit '+place.name+' · '+place.short} aria-pressed={selected===m.id}>{finished.includes(m.id)&&<Check size={15}/>}<span>{place.name}</span></button>;})}</div><div className="island-camera"><span className="island-drag-hint">Drag or use the arrows to turn.</span><button className="btn btn-secondary" onClick={()=>setAngle(a=>(a+11)%12)}><RotateCcw size={17}/> Turn left</button><button className="btn btn-secondary" onClick={()=>setAngle(a=>(a+1)%12)}><RotateCw size={17}/> Turn right</button><button className="btn btn-secondary" onClick={()=>setAngle(0)}>Reset view</button></div></div>;
 }

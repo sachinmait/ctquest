@@ -6,9 +6,10 @@ test('adventure island and collection navigate authentic grade trails',async({pa
  await page.route('**/*',r=>{if(!r.request().url().startsWith('http://127.0.0.1:4173')){outside.push(r.request().url());return r.abort();}return r.continue();});
  await page.goto('/#/');
  await expect(page.locator('.universe-bento')).toBeVisible();
- await expect(page.locator('.universe-map-card img')).toHaveJSProperty('complete',true);
+ await expect(page.locator('.home-world-showcase')).toBeVisible();
+ await expect(page.getByTestId('island-canvas').or(page.getByText(/3D is unavailable/))).toBeVisible({timeout:30000});
  await page.screenshot({path:'docs/universe-preview/home-'+info.project.name+'.jpg',quality:85,type:'jpeg'});
- await page.locator('.universe-map-card').click();
+ await page.getByRole('link',{name:'Open my learning path'}).click();
  await expect(page.getByRole('heading',{name:'Discovery Island'})).toBeVisible();
  await page.getByRole('button',{name:'Grade 5',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Future Frontier'})).toBeVisible();

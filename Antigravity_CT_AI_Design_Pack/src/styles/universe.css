@@ -103,3 +103,56 @@
  .home-discovery-grid .adventure-home-icon,.home-discovery-grid .studio-home-icon{margin-top:-40px;border:3px solid white;box-shadow:0 4px 12px #253e3730;}
 }
 @media screen and (min-width:681px){.universe-bento .welcome-banner .quest-hero-art img{object-position:76% center;}}
+
+/* Home live world: the spatial experience is the primary interactive surface. */
+@media screen {
+ .universe-home-live{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:16px;}
+ .universe-home-live .welcome-banner{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:0;align-self:stretch;}
+ .universe-home-live .welcome-banner .quest-hero-copy{padding:clamp(22px,2.5vw,34px);flex:1;}
+ .universe-home-live .welcome-banner h1{font-size:clamp(2.1rem,3.25vw,3.25rem);max-width:12ch;}
+ .universe-home-live .welcome-banner .quest-hero-art{min-height:180px;max-height:265px;flex:1;position:relative;border-radius:0 0 26px 26px;}
+ .universe-home-live .welcome-banner .quest-hero-art img{height:100%;width:100%;object-fit:cover;object-position:center 55%;min-height:0;}
+ .home-world-showcase{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-width:0;background:#fafff8;border:1px solid #c4d8cb;border-radius:27px;overflow:hidden;box-shadow:var(--shadow-card);}
+ .home-island-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:16px 20px;background:#153e37;color:#fff;}
+ .product-home .home-island-banner h2{color:#fff;font-size:clamp(1.2rem,2.1vw,1.6rem);line-height:1.2;margin:0;display:flex;align-items:center;gap:8px;}
+ .home-island-banner span{font-size:.88rem;font-weight:700;color:#e0f2e8;}
+ .home-world-showcase .universe-map{border:0;border-radius:0;box-shadow:none;flex:1;display:flex;flex-direction:column;background:transparent;}
+ .home-world-showcase .map-top{padding:16px 19px 13px;gap:10px;}
+ .home-world-showcase .map-top h2{font-size:clamp(1.45rem,2.55vw,2rem);line-height:1.2;}
+ .home-world-showcase .map-top p{font-size:.95rem;line-height:1.35;}
+ .home-world-showcase .map-modes{gap:6px;}
+ .home-world-showcase .map-modes .btn{padding:8px 10px;min-height:44px;font-size:.84rem;}
+ .home-island-grades{display:flex;flex:1 0 100%;align-items:center;gap:8px;}
+ .home-island-grades button{flex:1;min-height:44px;padding:8px 12px;border-radius:13px;border:1px solid #b8cfc3;color:#24493d;background:#f2f8f2;font:inherit;font-weight:700;cursor:pointer;}
+ .home-island-grades button[aria-pressed=true]{background:#f8d96f;color:#3b331e;border:2px solid #9a7428;box-shadow:0 2px 0 #bda352;}
+ .home-world-showcase .universe-3d{display:flex;flex-direction:column;flex:1;}
+ .home-world-showcase .island-viewport{min-height:330px;flex:1;aspect-ratio:16/10;}
+ .home-world-showcase .island-camera{padding:10px;gap:6px;}
+ .home-world-showcase .island-camera .btn{min-height:44px;font-size:.81rem;padding:7px 11px;}
+ .home-island-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:15px 19px;border-top:1px solid #d8e6d8;}
+ .home-island-footer p{font-size:.91rem;color:#35594a;margin:0;flex:1;min-width:150px;}
+ .home-island-footer .btn{background:#f8d96f;color:#203d35;border-color:#a67d2b;white-space:normal;min-height:44px;}
+ .universe-home-live .collection-home{grid-column:1;grid-row:2;}
+ .universe-home-live .make-home{grid-column:2;grid-row:2;}
+ .island-viewport canvas{touch-action:pan-y;cursor:grab;}
+ .island-viewport canvas:active{cursor:grabbing;}
+ @media(min-width:1100px){.universe-home-live{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);}.home-world-showcase .island-viewport{min-height:385px}.universe-home-live .welcome-banner .quest-hero-art{max-height:340px;}}
+ @media(max-width:850px){.universe-home-live{grid-template-columns:repeat(2,minmax(0,1fr));}.universe-home-live .welcome-banner{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:1fr 1fr;}.universe-home-live .welcome-banner .quest-hero-art{max-height:none;min-height:0;border-radius:0 26px 26px 0;}.universe-home-live .welcome-banner .quest-hero-copy{padding:20px;}.home-world-showcase{grid-column:1/-1;grid-row:2;}.universe-home-live .collection-home,.universe-home-live .make-home{grid-row:3;}}
+ @media(max-width:680px){.universe-home-live .welcome-banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,.55fr);}.universe-home-live .welcome-banner .quest-hero-copy{padding:16px 12px 17px 16px;}.universe-home-live .welcome-banner h1{font-size:clamp(1.52rem,6vw,2.05rem);}.universe-home-live .welcome-banner p{font-size:.89rem;line-height:1.35;}.universe-home-live .welcome-banner .meta-row{gap:6px;}.universe-home-live .welcome-banner .meta-row .btn{font-size:.77rem;padding:7px 9px;min-height:44px;}.universe-home-live .welcome-banner .quest-hero-guide{padding:7px;gap:7px;}.universe-home-live .welcome-banner .quest-hero-guide p{font-size:.79rem;}.universe-home-live .welcome-banner .quest-hero-art img{object-position:73% center;}.home-island-banner{padding:12px 14px;}.home-world-showcase .map-top{padding:14px;}.home-world-showcase .island-viewport{aspect-ratio:4/3;min-height:245px;}.home-world-showcase .island-camera{padding:7px;}.home-world-showcase .island-camera .btn{padding:6px 8px;}.home-island-grades button{padding:7px 6px;}.home-island-footer{padding:14px;}.home-island-footer .btn{width:100%;justify-content:center;}.home-island-banner span{font-size:.8rem;}}
+ [data-contrast=high] .home-world-showcase{border:2px solid #17253a;}
+}
+@media screen {
+ .island-drag-hint{font-size:.81rem;font-weight:700;color:#33594e;flex:1 0 100%;text-align:center;line-height:1.25;}
+}
+@media screen{
+ .home-world-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:0 19px 15px;}
+ .home-world-actions .btn{min-height:44px;font-size:.87rem;flex:0 1 auto;}
+ .universe-home-live .welcome-banner .quest-hero-art{align-self:stretch;}
+ @media(min-width:851px){.universe-home-live .welcome-banner .quest-hero-copy{justify-content:center;}.home-world-showcase .island-viewport{aspect-ratio:16/8.8;min-height:320px;}.universe-home-live .welcome-banner .quest-hero-art{max-height:none;}}
+ @media(max-width:680px){.universe-home-live .welcome-banner .quest-hero-copy{gap:8px;padding:16px 10px 15px 15px;}.universe-home-live .welcome-banner .quest-hero-art img{position:absolute;inset:0;object-position:76% center;}.universe-home-live .welcome-banner .quest-hero-guide{margin-top:0;}.universe-home-live .welcome-banner .quest-hero-guide .companion-avatar{max-width:35px;}.home-world-actions{padding:0 14px 14px;}.home-world-actions .btn{flex:1;font-size:.81rem;}}
+}
+@media screen and (min-width:851px){
+ .universe-home-live .welcome-banner .quest-hero-copy{flex:0 0 auto;padding-block:28px;}
+ .universe-home-live .welcome-banner .quest-hero-art{flex:1 1 auto;min-height:230px;}
+ .universe-home-live .welcome-banner .quest-hero-art img{position:absolute;inset:0;object-position:70% center;}
+}
