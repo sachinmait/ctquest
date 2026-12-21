@@ -1,3 +1,4 @@
+import {Collection} from '@/features/universe/CollectionGallery';
 import { lazy, Suspense } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { ProgressProvider } from '@/features/progress/ProgressContext';
@@ -46,6 +47,7 @@ export function AppRoutes() {
         <Route path="/teacher" element={<TeacherPage />} />
         <Route path="/subjects" element={<SubjectsPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/collection" element={<Collection standalone/>} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

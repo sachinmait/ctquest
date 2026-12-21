@@ -1,0 +1,105 @@
+/* Quest Universe: original illustrated maps, locally rendered art and meaningful collection. */
+@media screen {
+ :root:not([data-contrast="high"]){--bg-canvas:#eef5ef;--bg-surface-alt:#f7faf5;--ink-primary:#203a36;--ink-secondary:#425a52;--ink-muted:#52675f;--border-subtle:#d0dfd6;--radius-card:25px;--shadow-card:0 8px 22px #28483b12;--shadow-lift:0 12px 30px #28483b20;}
+ .universe-bento{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+ .universe-bento .welcome-banner{grid-column:1/-1;min-height:310px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:#123f3a;border:0;border-radius:30px;box-shadow:0 12px 26px #254f3d25;}
+ .universe-bento .welcome-banner .quest-hero-copy{padding:clamp(22px,4vw,46px);}
+ .universe-bento .welcome-banner h1{font-size:clamp(2.35rem,4vw,3.75rem);letter-spacing:-.045em;max-width:15ch;}
+ .universe-bento .welcome-banner .quest-hero-art{background:#9bdbca;}
+ .universe-bento .welcome-banner .quest-hero-art img{object-position:center;min-height:100%;}
+ .universe-bento .welcome-banner .btn-secondary{border-color:#bddfd3;}
+ .universe-bento .welcome-banner .quest-hero-guide{padding:8px 12px;background:#ffffff16;border-radius:15px;}
+ .universe-map-card{grid-column:1/3;grid-row:2/4;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:330px;overflow:hidden;border-radius:27px;background:#9dd9ea;color:#fff;text-decoration:none;border:1px solid #a0cada;box-shadow:var(--shadow-card);isolation:isolate}
+ .universe-map-card>img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;z-index:-2;}
+ .universe-map-card::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#102d32f5 0%,#102d32d1 28%,#102d3220 62%,transparent 100%);z-index:-1;}
+ .map-card-body{padding:24px 24px 22px;display:grid;justify-items:start;gap:7px;}
+ .product-home .map-card-body h2{color:white;font-size:clamp(1.7rem,3vw,2.4rem);margin:0;}
+ .map-card-body p{color:white;margin:0;}
+ .island-grade{display:flex;align-items:center;gap:6px;font-size:.88rem;background:#fff;color:#254a42;padding:5px 10px;border-radius:999px;font-weight:700;}
+ .map-card-body .btn{margin-top:6px;background:#ffda6a;color:#223d35;border-color:#ffda6a;box-shadow:0 3px 0 #b6933f;}
+ .universe-small-card{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #c3d5be;border-radius:24px;text-decoration:none;padding:20px;box-shadow:var(--shadow-card);min-width:0;background:#e6f2dc;color:#294a39;}
+ .universe-small-card h2{font-size:1.28rem;color:inherit;line-height:1.1;margin:0 0 6px;}
+ .universe-small-card p{font-size:.93rem;line-height:1.35;margin:0;color:inherit;}
+ .universe-small-card>svg{flex-shrink:0}
+ .universe-small-card .bento-orb{width:62px;height:62px;flex-shrink:0;display:grid;place-items:center;border-radius:20px;background:#f6d26e;color:#80551d;box-shadow:0 5px 0 #d3ad54;}
+ .universe-small-card.make-home{background:#ece6ff;border-color:#d8c9ef;color:#4d3c76;}
+ .universe-small-card.make-home .bento-orb{background:#9574dc;color:#fff;box-shadow:0 5px 0 #6e4eb2;}
+ .universe-map-card:hover,.universe-small-card:hover{box-shadow:var(--shadow-lift);}
+ .universe-map-card:focus-visible{outline:3px solid #285a43;outline-offset:4px}
+ .universe-map{overflow:hidden;border-radius:26px;background:#fff;border:1px solid var(--border-subtle);box-shadow:var(--shadow-card);}
+ .map-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 24px;}
+ .map-top h2{font-size:clamp(1.45rem,3vw,2rem);margin:0;}
+ .map-top p{margin:4px 0 0;font-size:.95rem;}
+ .map-modes,.island-camera{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+ .map-modes .btn[aria-pressed=true],.collection-filter .btn[aria-pressed=true]{background:#254e45;color:white;border-color:#254e45;}
+ .island-viewport{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;min-height:260px;background:#addce8;overflow:hidden;}
+ .island-viewport>img,.island-viewport canvas{display:block;width:100%;height:100%;object-fit:cover;}
+ .island-viewport canvas{position:absolute;inset:0;}
+ .island-pin{position:absolute;transform:translate(-50%,-50%);min-height:44px;max-width:42%;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 11px;border:2px solid white;border-radius:14px;background:var(--place);color:#fff;font:700 clamp(.76rem,1.4vw,1rem)/1.13 'Atkinson Hyperlegible',sans-serif;box-shadow:0 4px 0 #213b4560,0 6px 12px #213b4540;text-align:center;z-index:2;cursor:pointer;}
+ .island-pin svg{flex-shrink:0}
+ .island-pin[aria-pressed=true]{background:#fff3c4;color:#253a33;border:3px solid #75551f;box-shadow:0 4px 0 #7c5a26;}
+ .island-pin:focus-visible{outline:4px solid #213a55;outline-offset:3px;}
+ .island-camera{justify-content:center;padding:12px;background:#f2faf8;}
+ .island-loading{position:relative;aspect-ratio:16/9;}
+ .island-loading img{width:100%;height:100%;object-fit:cover;}
+ .island-loading span{position:absolute;inset:auto 12px 12px;background:#fff;padding:12px;border-radius:12px;font-weight:700;}
+ .map-fallback{padding:14px;margin:0;background:#fff7de;}
+ .path-track-grid{margin-top:6px;}
+ .path-game-icon:has(.game-artwork){width:68px;height:54px;background:transparent;}
+ .game-artwork{width:100%;height:100%;min-height:130px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 28% 22%,#fff9,transparent 60%),var(--art-bg);isolation:isolate;color:var(--art-main);}
+ .game-artwork .art-orbit{position:absolute;width:70%;height:28%;bottom:13%;border-radius:50%;background:var(--art-main);opacity:.14;transform:rotate(-7deg);}
+ .art-token{position:absolute;display:grid;place-items:center;border-radius:23%;box-shadow:0 7px 0 #24364d24,0 11px 14px #24364d20;top:50%;left:50%;border:2px solid #fff9;transform-origin:center;}
+ .art-main{width:88px;height:88px;background:var(--art-main);color:white;transform:translate(-50%,-57%) rotate(var(--art-tilt));z-index:2;}
+ .art-small{width:52px;height:52px;background:white;color:var(--art-main);}
+ .art-left{transform:translate(-149%,-15%) rotate(-17deg);z-index:1;}
+ .art-right{background:var(--art-accent);color:#353e46;transform:translate(55%,-88%) rotate(16deg);z-index:1;}
+ .game-artwork>i{width:7px;height:7px;position:absolute;border-radius:50%;background:var(--art-main);opacity:.5;top:14%;left:18%;}
+ .game-artwork>i:nth-last-child(2){top:76%;left:79%;width:10px;height:10px;background:var(--art-accent);}
+ .game-artwork>i:last-child{top:25%;left:85%;width:5px;height:5px;}
+ .game-artwork-compact{min-height:0;border-radius:12px;}
+ .game-artwork-compact .art-main{width:31px;height:31px;border-radius:8px;box-shadow:0 3px 0 #24364d24;}
+ .game-artwork-compact .art-small{width:20px;height:20px;border-radius:6px;box-shadow:0 2px 0 #24364d24;}
+ .arcade-game-art:has(.game-artwork){padding:0;position:relative;overflow:hidden;}
+ .arcade-game-art .game-artwork{height:100%;min-height:160px;}
+ .arcade-game-art .game-art-badge{position:absolute;z-index:3;right:12px;top:12px;}
+ .maths-game-card:has(.game-artwork){display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;gap:0;}
+ .maths-game-card:has(.game-artwork)>div:last-child{padding:14px 16px;flex:1;}
+ .maths-game-card .game-artwork{min-height:132px;flex-shrink:0;}
+ .collection-gallery{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:26px;padding:clamp(16px,3vw,28px);box-shadow:var(--shadow-card);}
+ .collection-heading{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+ .collection-heading h2{margin:0;}
+ .collection-heading p{margin:5px 0 0;}
+ .collection-medal{background:#fff4ce;border:1px solid #ddc481;color:#60461e;padding:10px 13px;display:flex;align-items:center;gap:8px;font-weight:700;border-radius:16px;}
+ .collection-filter{display:flex;flex-wrap:wrap;gap:8px;}
+ .collection-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+ .collection-badge{min-width:0;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center;border-radius:19px;padding:18px 10px;background:#f2f5f0;border:1px solid #d0ded2;color:var(--ink-primary);text-decoration:none;}
+ .badge-medallion{background:#dce5de;border:4px solid #fff;box-shadow:0 4px 0 #b7cbbd,0 6px 15px #283d3220;color:#52675a;border-radius:50%;width:72px;height:72px;display:grid;place-items:center;margin-bottom:6px;}
+ .collection-badge[data-earned=true]{background:#fff7da;border-color:#d8bf60;}
+ .collection-badge[data-earned=true] .badge-medallion{background:var(--badge-colour);color:white;border-color:#f7d982;box-shadow:0 4px 0 #cda349,0 6px 15px #283d3220;}
+ .collection-badge>span:not(.badge-medallion){font-size:.84rem;}
+ .collection-badge small{display:flex;gap:4px;align-items:center;}
+ .collection-badge progress{width:100%;height:8px;}
+ .collection-note{font-size:.93rem;}
+ .collection-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+ .collection-project{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--border-subtle);text-decoration:none;background:var(--bg-surface-alt);color:var(--ink-primary);}
+ .collection-project>span{flex:1;min-width:0;}
+ .collection-project small{display:block;}
+ .collection-empty{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px;background:var(--bg-surface-alt);border:1px dashed var(--border-strong);border-radius:18px;}
+ .collection-empty p{flex:1;min-width:150px;margin:0;}
+ [data-contrast=high] :is(.universe-small-card,.universe-map,.collection-gallery,.collection-badge){border:2px solid #17253a;box-shadow:none;}
+ @media(min-width:1120px){.universe-bento .welcome-banner{grid-column:1/3;grid-row:1/3;min-height:370px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.universe-bento .welcome-banner .quest-hero-copy{padding:27px}.universe-bento .welcome-banner h1{font-size:clamp(2rem,2.8vw,3rem)}.universe-map-card{grid-column:3;grid-row:1/3;min-height:370px}.universe-small-card{grid-column:auto;grid-row:3}.universe-small-card.collection-home{grid-column:1/2}.universe-small-card.make-home{grid-column:2/4}}
+ @media(max-width:850px){.universe-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.universe-map-card{grid-row:auto;grid-column:1/-1;min-height:290px}.universe-small-card{padding:15px}.collection-shelf{grid-template-columns:repeat(3,minmax(0,1fr));}}
+ @media(max-width:680px){.universe-bento{gap:12px}.universe-bento .welcome-banner{grid-template-columns:1fr;min-height:0}.universe-bento .welcome-banner .quest-hero-art{min-height:180px;max-height:230px}.universe-bento .welcome-banner h1{font-size:2.35rem}.universe-small-card{flex-direction:column;align-items:flex-start;gap:10px}.universe-small-card .bento-orb{width:48px;height:48px}.universe-small-card>svg{align-self:flex-end}.universe-small-card h2{font-size:1.18rem}.map-top{padding:16px}.map-card-body{padding:18px}.universe-map-card{min-height:260px}.island-viewport{aspect-ratio:4/3;min-height:230px}.flat-island img{object-fit:cover}.island-pin{max-width:45%;font-size:.73rem;padding:5px 8px;min-height:44px;gap:3px}.island-pin svg{display:none}.collection-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-projects{grid-template-columns:1fr}.collection-heading{align-items:flex-start}.island-camera{gap:6px;padding:9px}.island-camera .btn{font-size:.8rem;padding:7px 9px}.path-game-icon:has(.game-artwork){width:48px;height:43px}.game-artwork-compact .art-small{display:none}}
+ @media(prefers-reduced-motion:reduce){.universe-bento *,.universe-map *,.collection-gallery *{animation:none!important;transition:none!important;}}
+ [data-reduced-motion=true] :is(.universe-bento,.universe-map,.collection-gallery) *{animation:none!important;transition:none!important;}
+}
+@media print{.universe-map,.universe-bento,.collection-filter{display:none!important}.collection-badge{break-inside:avoid;}.collection-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media screen{
+ .universe-small-card h2,.collection-heading h1{color:inherit;}
+ .home-discovery-grid>a{position:relative;isolation:isolate;padding-top:112px;overflow:hidden;}
+ .home-discovery-grid>a::before{content:"";position:absolute;inset:0 0 auto;height:105px;background-image:url('../assets/worlds/adventure-island.webp');background-size:200% auto;background-position:0 100%;z-index:-1;}
+ .home-discovery-grid>a.expedition-home::before{background-position:100% 100%;}
+ .home-discovery-grid>a.studio-home-banner::before{background-position:100% 0;}
+ .home-discovery-grid .adventure-home-icon,.home-discovery-grid .studio-home-icon{margin-top:-40px;border:3px solid white;box-shadow:0 4px 12px #253e3730;}
+}
+@media screen and (min-width:681px){.universe-bento .welcome-banner .quest-hero-art img{object-position:76% center;}}

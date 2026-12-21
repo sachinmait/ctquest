@@ -1,9 +1,14 @@
-import heroArt from '@/assets/worlds/quest-adventure-hero.webp';
+import mapArt from '@/assets/worlds/adventure-island.webp';
+import {ISLANDS} from '@/features/universe/places';
+import {collectionFrom} from '@/features/universe/collection';
+import {getPath,pathStats,trackGames} from '@/features/learningPath/path';
+import {Award,MapPin,Sparkles} from 'lucide-react';
+import heroArt from '@/assets/worlds/universe-hero.webp';
 import {MathsWorldPicker} from '@/features/maths/MathsWorlds';
 import {getMathGame} from '@/features/maths/catalog';
 import {TECH_GAMES,levelCount as techLevelCount} from '@/features/adventures/catalog';
 import {getAdventure} from '@/features/adventures/catalog';
-import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe, Rocket, Calculator, Bot, Route } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe, Rocket, Calculator, Bot } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
@@ -24,13 +29,16 @@ export function HomePage() {
   const { envelope, setCompanion } = useProgress();
   const [tourOpen, setTourOpen] = useState(false);
   const techDone=TECH_GAMES.filter(g=>techLevelCount(envelope.adventureDrafts,g.id)===3).length;
+  const grade=gradeFromRoute(envelope.lastVisitedRoute)??3;
+  const collected=collectionFrom(envelope);
+  const journey=pathStats(getPath(grade).flatMap(trackGames),envelope);
   const mentor = COMPANIONS[envelope.preferences.companionId];
   const resumeId=envelope.lastVisitedRoute?.split('?')[0]?.split('/').at(-1)??'';
   const resume = Boolean(envelope.lastVisitedRoute)&&(isActiveGame(resumeId)||Boolean(getMathGame(resumeId))||Boolean(envelope.lastVisitedRoute?.startsWith('/explore/')&&getAdventure(resumeId)));
   return (
     <div className="product-home stack-lg">
       <OnboardingModal open={tourOpen} onClose={() => setTourOpen(false)} />
-      <section className="welcome-banner" aria-labelledby="welcome-heading">
+      <div className="universe-bento"><section className="welcome-banner" aria-labelledby="welcome-heading">
         <div className="quest-hero-copy stack-sm">
           <h1 id="welcome-heading">What will you discover today?</h1>
           <p>Play games, solve puzzles and build things.</p>
@@ -39,11 +47,13 @@ export function HomePage() {
             <Link className="btn btn-secondary" to="/subjects"><BookOpen size={18}/> Play by subject</Link>
             <button className="btn btn-secondary" onClick={() => setTourOpen(true)}><Compass size={18} /> Quick tour</button>
           </div>
-          <div className="quest-hero-guide"><CompanionAvatar companionId={mentor.id} size={46} decorative /><p>Hi! I’m {mentor.name}. Let’s explore together!</p></div>
+          <div className="quest-hero-guide"><CompanionAvatar companionId={mentor.id} size={46} expression={journey.cleared>0?'recognising':'explaining'} animated decorative /><p>{journey.cleared>0?'Welcome back! I’m '+mentor.name+'. Ready for another adventure?':'Hi! I’m '+mentor.name+'. Let’s explore together!'}</p></div>
         </div>
-        <div className="quest-hero-art"><img src={heroArt} alt="" width={1440} height={810} fetchPriority="high"/></div>
+        <div className="quest-hero-art"><img src={heroArt} alt="" width={1440} height={960} fetchPriority="high"/></div>
       </section>
-      <Link to={learningPathHref(gradeFromRoute(envelope.lastVisitedRoute)??3,envelope.lastVisitedRoute)} className="home-path-card"><div className="home-path-icon"><Route size={34} aria-hidden="true"/></div><div><h2>My learning path</h2><p>Follow your grade’s trails and find your next game.</p></div><span className="btn btn-primary">Open my path <ArrowRight size={18}/></span></Link>
+      <Link to={learningPathHref(grade,envelope.lastVisitedRoute)} className="universe-map-card"><img src={mapArt} alt="" width={1440} height={810}/><div className="map-card-body"><span className="island-grade"><MapPin size={17}/> Grade {grade}</span><h2>{ISLANDS[grade].name}</h2><p>Choose your trail on the adventure map.</p><span className="btn btn-primary">Open my learning path <ArrowRight size={18}/></span></div></Link>
+      <Link to="/collection" className="universe-small-card collection-home"><span className="bento-orb"><Award size={38}/></span><div><h2>My collection</h2><p>{collected.earned} badges · {collected.projects.length} saved creations</p></div><ArrowRight size={20}/></Link>
+      <Link to="/studio" className="universe-small-card make-home"><span className="bento-orb"><Sparkles size={36}/></span><div><h2>Make something</h2><p>Invent, design and create.</p></div><ArrowRight size={20}/></Link></div>
       <section className="stack-md" aria-labelledby="worlds-heading">
         <h2 id="worlds-heading" tabIndex={-1}>Choose your world</h2>
         <h3 className="quest-section-title"><Calculator size={24} aria-hidden="true"/> Maths Quest</h3><MathsWorldPicker/>

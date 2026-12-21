@@ -1,5 +1,5 @@
 import { useRef,useState,type RefObject } from 'react';
-import { Compass, Route, Globe, FolderHeart, Palette, Settings, Calculator, Bot, Rocket, BookOpen, GraduationCap, PanelLeftClose, PanelLeftOpen, Menu, X } from 'lucide-react';
+import { Compass, Route, Globe, FolderHeart, Award, Palette, Settings, Calculator, Bot, Rocket, BookOpen, GraduationCap, PanelLeftClose, PanelLeftOpen, Menu, X } from 'lucide-react';
 import { Link,useLocation } from 'react-router-dom';
 import {learningPathHref} from '@/features/learningPath/path';
 import type {MathGrade} from '@/features/maths/types';
@@ -17,6 +17,7 @@ function links(grade:MathGrade,route:string):Item[]{
   {label:'Make Lab',short:'Make Lab',to:'/studio',icon:Palette,section:'worlds',matches:path('/studio')},
   {label:'Subjects',short:'Subjects',to:'/subjects?grade='+grade,icon:BookOpen,section:'more',matches:path('/subjects')},
   {label:'My work',short:'My work',to:'/portfolio',icon:FolderHeart,section:'more',matches:path('/portfolio')},
+  {label:'My collection',short:'Collection',to:'/collection',icon:Award,section:'more',matches:path('/collection')},
   {label:'Settings',short:'Settings',to:'/settings',icon:Settings,section:'more',matches:path('/settings')},
   {label:'Teacher guide',short:'Teacher',to:'/teacher',icon:GraduationCap,section:'more',matches:path('/teacher')},
  ];

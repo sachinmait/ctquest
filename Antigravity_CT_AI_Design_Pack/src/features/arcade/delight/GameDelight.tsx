@@ -20,7 +20,7 @@ export function GameCoach({title,instruction,feedback,level,help,onHelp}:{title:
  const expression:MentorExpression=feedback===true?'recognising':feedback===false?'encouraging':help?'hint':'explaining';
  return <div className="game-coach delight-coach" data-mood={expression}>
   <button type="button" className="coach-friend" onClick={onHelp} aria-label={`Ask ${COMPANIONS[id].name} for a hint`} aria-expanded={help}>
-   <CompanionAvatar companionId={id} expression={expression} size={76} decorative/>
+   <CompanionAvatar companionId={id} expression={expression} size={76} animated={feedback!==null||help} decorative/>
    <span>{COMPANIONS[id].name} <ChevronDown size={13} aria-hidden="true"/></span>
   </button>
   <div className="coach-bubble"><h2>{title}</h2><p>{instruction}</p></div>

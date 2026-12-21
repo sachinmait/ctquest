@@ -4,7 +4,7 @@ import { getUnit, parseGradeParam, GRADE_WORLD_META, getGrade } from '@/features
 import { getExpansionGame } from '@/features/arcade/expansion/catalog';
 import { getGame } from '@/features/arcade/catalog';
 import { isActiveGrade,countLevels,gameIdsForMission } from '@/features/arcade/release';
-import { GameIcon } from '@/features/arcade/GameIcon';
+import { GameArtwork } from '@/features/universe/GameArtwork';
 import { useProgress } from '@/features/progress/ProgressContext';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -24,7 +24,7 @@ export function UnitHubPage() {
       const game=getGame(id)??getExpansionGame(id); if(!game)return null;
       const levels=countLevels(envelope.arcadeProgress,id);
       return <Link to={`/play/${id}`} className={`arcade-game-card ${id.endsWith('-B')?'xp-gallery-card':''}`} key={id} data-grade={gradeNum}>
-        <div className="arcade-game-art"><GameIcon name={game.icon} size={72}/><span className="game-art-badge">{levels===3?<CheckCircle2 size={24}/>:<PlayCircle size={24}/>}</span></div>
+        <div className="arcade-game-art"><GameArtwork id={id}/><span className="game-art-badge">{levels===3?<CheckCircle2 size={24}/>:<PlayCircle size={24}/>}</span></div>
         <div className="arcade-game-copy"><h3>{game.title}</h3><p>{game.subtitle}</p><progress value={levels} max={3} aria-label={`${game.title} progress`}/><small>{levels}/3 levels cleared</small><span className="world-action">{levels===3?'Play again':levels>0?'Continue':'Play'} <ArrowRight size={19}/></span></div>
       </Link>;
     })}</div>

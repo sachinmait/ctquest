@@ -103,3 +103,8 @@ Use original mascot artwork and a strong blue/yellow hero, white navigation, a c
 ## Guided learning journey (21 December 2026)
 
 The learning path is an additional presentation of the released digital catalog, not a new CBSE syllabus or mandatory timetable. Maths and TWAU stops follow chapter order; Grade 3/4 Future Tech follows source units and Grade 5 follows the introductory AI stations; challenges are suggested after foundational trails but may be opened at any time. Existing saved level state is the sole progress source; no marks, new data fields, unlock rules or telemetry. The desktop menu begins compact on reload to maximise room for gameplay; within the tab it can be expanded. Mobile uses a native dialog and retains quick navigation. Grade and trail are encoded in hash-route query parameters.
+
+
+## Adventure Universe (21 December 2026)
+
+User-approved visual direction: immersive original adventure island inspired by spatial educational games, bento presentation and local mastery collection. Implement on the existing Grade 3–5 learning-path catalog. Keep the illustrated 2D map as default and lazy-load actual 3D only on request; retain all routes, curriculum, evaluators and persistence. Derive badges and creations from validated current records, never from decorative progress. See QUEST-UNIVERSE.md and QUEST-UNIVERSE-TEST-REPORT.md.

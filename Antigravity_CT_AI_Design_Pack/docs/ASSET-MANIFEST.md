@@ -57,3 +57,10 @@ Reuses existing locally bundled original world art and mentor illustrations; gam
 |---|---|---|
 | `src/assets/worlds/quest-adventure-hero.webp` | Original AI-generated clay-style illustration commissioned for CT Quest, compressed locally to WebP (1440×810) | Decorative home hero; Tara, Binni, Kiko and Nila in an imaginary educational landscape. No copied characters or text. Self-hosted and included in the offline asset manifest by the existing build. |
 | Maths grade cover compositions | Existing Lucide SVG icons within original CSS tiles | Decorative, grade titles and progress remain accessible HTML. |
+
+## Adventure Universe (21 December 2026)
+
+- `src/assets/worlds/adventure-island.webp`: original generated educational island illustration, a 2D visual navigation backdrop. Locally compressed to WebP for bundled static use.
+- `src/assets/worlds/universe-hero.webp`: original generated four-mentor landscape, locally compressed to WebP. Decorative, with existing accessible companion profiles retained.
+- `src/features/universe/Island3D.tsx`: original procedural Three.js landscape geometry, no downloaded models; existing bundled MIT dependency and license.
+- `src/features/universe/GameArtwork.tsx`: locally rendered CSS/icon compositions derived from existing game definitions. No external images or fonts.

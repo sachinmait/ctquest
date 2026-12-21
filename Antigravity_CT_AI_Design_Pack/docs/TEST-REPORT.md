@@ -123,3 +123,6 @@ See [LEARNING-TEST-REPORT.md](LEARNING-TEST-REPORT.md) for the actual 20 Decembe
 ## Learning path and sidebar increment (21 December 2026)
 
 See [LEARNING-PATH-TEST-REPORT.md](LEARNING-PATH-TEST-REPORT.md) for the actual new catalog, navigation, persistence, offline and accessibility regression results. Prior phase reports are historical.
+
+## Adventure Universe visual update (21 December 2026)
+See QUEST-UNIVERSE-TEST-REPORT.md for 627 passing unit/integration tests, final 10/10 focused Playwright cases, desktop/mobile 3D and forced fallback evidence, and remaining limitations. Production build passed with the pre-existing main-chunk size warning.

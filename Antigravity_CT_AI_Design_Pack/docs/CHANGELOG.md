@@ -148,3 +148,8 @@
 - Six new model families: allocation, route graph, flow ordering, categorisation, pattern transformation and observation charts. Live local diagrams and tile controls, companion-led guidance, editable saved field notes, chapter filters and teacher guide.
 - Total 201 games/missions, 603 levels/stages, 12 creative experiences and 213 guides. Previous Maths, TWAU and Future Tech content retained.
 - Existing local adventure storage/import model extended by catalogue entries; no dependencies, accounts, remote services or servers. Grade 6 remains archived. See TWAU-5-CHALLENGE-WORLD.md.
+
+
+## Adventure Universe (21 December 2026)
+
+User-approved visual direction: immersive original adventure island inspired by spatial educational games, bento presentation and local mastery collection. Implement on the existing Grade 3–5 learning-path catalog. Keep the illustrated 2D map as default and lazy-load actual 3D only on request; retain all routes, curriculum, evaluators and persistence. Derive badges and creations from validated current records, never from decorative progress. See QUEST-UNIVERSE.md and QUEST-UNIVERSE-TEST-REPORT.md.

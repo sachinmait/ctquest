@@ -18,6 +18,7 @@ import './styles/maths.css';
 import './styles/expedition.css';
 import './styles/professional-theme.css';
 import './styles/learning-path.css';
+import './styles/universe.css';
 import './styles/print.css';
 
 import { StrictMode } from 'react';

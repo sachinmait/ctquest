@@ -1,3 +1,4 @@
+import {Collection} from '@/features/universe/CollectionGallery';
 import {MathsPassport} from '@/features/maths/MathsWorlds';
 import {LearningPassport} from './SubjectsPage';
 import { ADVENTURES,CHALLENGES,TECH_GAMES,ALL_EXPLORATIONS,recordKey,levelCount as adventureLevelCount } from '@/features/adventures/catalog';
@@ -137,6 +138,8 @@ export function PortfolioPage() {
         )}
 
       </section>
+
+      <Collection/>
 
       {/* Saved Artifacts */}
       {savedArtifacts.length > 0 && (

@@ -1,3 +1,4 @@
+import {GameArtwork} from '@/features/universe/GameArtwork';
 import {useState,useEffect} from 'react';
 import {Link,useParams,useSearchParams} from 'react-router-dom';
 import {ArrowLeft,ArrowRight,Calculator,CheckCircle2,Grid3x3,Shapes,Route,Layers,ChartColumn,Compass,RotateCcw,Lightbulb,Hash,Scale,Clock,Flag,BookOpen} from 'lucide-react';
@@ -30,7 +31,7 @@ function MathsGallery({grade}:{grade:MathGrade}){
  <label>Find a chapter <select className="select-input" value={chapter} onChange={e=>setChapter(Number(e.target.value))}><option value={0}>All chapters</option>{CHAPTERS[grade].map((name,i)=><option value={i+1} key={name}>{i+1}. {name}</option>)}</select></label>
  {CHAPTERS[grade].map((name,i)=>(chapter===0||chapter===i+1)&&<section className="maths-chapter" key={name}><div className="maths-chapter-heading"><span className="chapter-number">{i+1}</span><h2>{name}</h2></div><div className="maths-chapter-grid">{games.filter(g=>g.chapter===i+1).map(g=>{
  const cleared=envelope.mathProgress?.[g.id]?.length??0;
- return <Link className="maths-game-card" key={g.id} to={'/maths/play/'+g.id}><span className="maths-card-icon"><ChallengeIcon c={g.levels[0]!}/></span><div><h3>{g.title}</h3><p>{g.discover}</p><span className="maths-card-meta">{cleared}/3 levels {cleared===3?<CheckCircle2 size={20}/>:<ArrowRight size={20}/>}</span></div></Link>;
+ return <Link className="maths-game-card" key={g.id} to={'/maths/play/'+g.id}><GameArtwork id={g.id}/><div><h3>{g.title}</h3><p>{g.discover}</p><span className="maths-card-meta">{cleared}/3 levels {cleared===3?<CheckCircle2 size={20}/>:<ArrowRight size={20}/>}</span></div></Link>;
  })}</div></section>)}</div>;
 }
 function MathsPlayer({game}:{game:MathGame}){

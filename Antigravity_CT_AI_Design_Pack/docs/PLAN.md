@@ -464,3 +464,8 @@ Add the missing grade card and four stations, author 16 small games using existi
 - [ ] User applies source patch, reviews published preview and approves release.
 
 See LEARNING-PATH-TEST-REPORT.md; this increment has not been pushed or deployed by the assistant.
+
+
+## Adventure Universe (21 December 2026)
+
+User-approved visual direction: immersive original adventure island inspired by spatial educational games, bento presentation and local mastery collection. Implement on the existing Grade 3–5 learning-path catalog. Keep the illustrated 2D map as default and lazy-load actual 3D only on request; retain all routes, curriculum, evaluators and persistence. Derive badges and creations from validated current records, never from decorative progress. See QUEST-UNIVERSE.md and QUEST-UNIVERSE-TEST-REPORT.md.
