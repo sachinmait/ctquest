@@ -30,7 +30,7 @@ async function solve(page:Page,p:Puzzle){
 test('two grades show 32 games, eight per trail, game and notebook progress independent',async({page})=>{
  await page.addInitScript(data=>{if(!localStorage.getItem('ct-quest-state-v1'))localStorage.setItem('ct-quest-state-v1',JSON.stringify(data));},{schemaVersion:1,curriculumVersion:'1.0.0-proposed',profileId:'local-test',alias:'Explorer 1',guestMode:false,lastVisitedRoute:null,preferences:{companionId:'tara',fontScale:'normal',contrastMode:'standard',reducedMotion:false,audioEnabled:false},progress:{},drafts:{},arcadeProgress:{'G3-U1-M1':[1]}});
  await page.goto('/#/');
- await expect(page.locator('.product-world')).toHaveCount(2);
+ await expect(page.locator('.product-world')).toHaveCount(3);
  await expect(page.locator('.product-world').first()).toContainText('32 games cleared');
  await page.getByRole('link',{name:/Grade 3 Nature & Logic Explorers/}).click();
  await expect(page.getByText(/of 32 games cleared/)).toBeVisible();

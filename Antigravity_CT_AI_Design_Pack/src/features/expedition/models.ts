@@ -8,12 +8,22 @@ export type MapModel={kind:'map';nodes:string[];edges:[number,number,number][];s
 export type SortModel={kind:'sort';items:string[];icons:string[];bins:string[];correct:number[]};
 export type PatternModel={kind:'pattern';palette:string[];size:number;seed:number[];rule:'mirror'|'repeat'|'rotate';target:number[]};
 export type DataModel={kind:'data';labels:string[];counts:number[];queries:{label:string;options:string[];answer:number}[];unit:string};
-export type Model=BudgetModel|FlowModel|MapModel|SortModel|PatternModel|DataModel;
+export type LearnCard={id:string;dots:number;lines:number;label:0|1};
+export type TrainModel={kind:'train';classes:[string,string];pool:LearnCard[];tests:LearnCard[];minimum:number};
+export type Model=BudgetModel|FlowModel|MapModel|SortModel|PatternModel|DataModel|TrainModel;
+export function nearestCard(cards:LearnCard[],item:LearnCard):0|1|'unsure'{
+ if(cards.length===0)return 'unsure';
+ const distances=cards.map(c=>Math.abs(c.dots-item.dots)+Math.abs(c.lines-item.lines));
+ const closest=Math.min(...distances);
+ const labels=new Set(cards.filter((_,i)=>distances[i]===closest).map(c=>c.label));
+ return labels.size===1?[...labels][0]!:'unsure';
+}
+
 export type Stage=Level & {model:Model};
 type Context={title:string;goal:string;hint:string};
 const sum=(x:number[])=>x.reduce((a,b)=>a+b,0);
 const integers=(max:number)=>Array.from({length:max+1},(_,i)=>String(i));
-const isChoice=(m:Model,v:number[])=>v.every(n=>Number.isInteger(n)&&n>=0)&&v.length===(m.kind==='budget'?m.items.length:m.kind==='flow'?m.steps.length:m.kind==='map'?m.stops:m.kind==='sort'?m.items.length:m.kind==='pattern'?m.target.length:m.queries.length);
+const isChoice=(m:Model,v:number[])=>v.every(n=>Number.isInteger(n)&&n>=0)&&v.length===(m.kind==='budget'?m.items.length:m.kind==='flow'?m.steps.length:m.kind==='map'?m.stops:m.kind==='sort'?m.items.length:m.kind==='pattern'?m.target.length:m.kind==='train'?m.pool.length:m.queries.length);
 export function pathMetrics(m:MapModel,v:number[]){
  const route=[m.start,...v,m.end];let distance=0,broken=0;
  for(let i=1;i<route.length;i++){const x=route[i-1],y=route[i];const e=m.edges.find(([a,b])=>(a===x&&b===y)||(a===y&&b===x));if(e)distance+=e[2];else broken++;}
@@ -22,6 +32,17 @@ export function pathMetrics(m:MapModel,v:number[]){
 export function evaluate(m:Model,v:number[]):Result{
  if(!isChoice(m,v))return result(false,'Choose a value in every control.',[tile('Setup','Incomplete','alert',false),tile('Result','Try again','gear',false)],'Every part needs a valid choice.');
  switch(m.kind){
+ case 'train':{
+  const selected=m.pool.filter((_,i)=>v[i]===1),counts=m.classes.map((_,i)=>selected.filter(c=>c.label===i).length);
+  const predictions=m.tests.map(c=>nearestCard(selected,c));
+  const correct=predictions.filter((p,i)=>p===m.tests[i]!.label).length;
+  const ready=v.every(n=>n<=1)&&counts.every(n=>n>=m.minimum);
+  const ok=ready&&correct===m.tests.length;
+  return result(ok,!ready?'Choose at least '+m.minimum+' example cards for each group.':ok?'Your model matched every test card in this round.':'Some new cards were mismatched. Try a more varied set of examples.',
+   [tile('Training cards',String(selected.length),'database',ready),tile('Test matches',correct+'/'+m.tests.length,'check',ok,correct,m.tests.length),
+    ...m.tests.map((c,i)=>tile('Test '+c.id,(predictions[i]==='unsure'?'Unsure':m.classes[predictions[i] as 0|1])+' · actual: '+m.classes[c.label],'robot',predictions[i]===c.label))],
+   'This small model compares dots and lines with the chosen labelled cards. Equal closest matches from different groups mean unsure. The result is only for this fixed practice test, not every possible card.');}
+
  case 'budget':{
   const bounded=v.every((n,i)=>n<=m.items[i]!.max);
   const spent=sum(v.map((n,i)=>n*m.items[i]!.cost)),left=m.limit-spent;
@@ -74,3 +95,8 @@ export function data(c:Context,labels:string[],counts:number[],unit:string,queri
 export const qty=(label:string,icon:string,min:number,max:number,cost=1):Quantity=>({label,icon,min,max,cost});
 export const task=(title:string,goal:string,hint:string):Context=>({title,goal,hint});
 export const query=(label:string,answer:number,other:number[])=>({label,options:[...other,answer].map(String),answer:other.length});
+
+export function train(c:Context,classes:[string,string],pool:LearnCard[],tests:LearnCard[],example:number[],minimum=2){
+ if(new Set([...pool,...tests].map(x=>x.id)).size!==pool.length+tests.length)throw new Error('Training and test card IDs overlap');
+ return stage(c,{kind:'train',classes,pool,tests,minimum},pool.map(x=>control('Card '+x.id+' · '+classes[x.label],['Leave out','Teach robot'],'robot')),example);
+}

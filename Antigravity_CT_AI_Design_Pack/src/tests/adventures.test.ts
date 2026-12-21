@@ -8,7 +8,7 @@ describe('TWAU adventure mechanics',()=>{
   expect(ADVENTURES.filter(a=>a.grade===4).map(a=>a.chapter)).toEqual(Array.from({length:10},(_,i)=>i+1));
   expect(ADVENTURES.filter(a=>a.grade===5).map(a=>a.chapter)).toEqual(Array.from({length:10},(_,i)=>[i+1,i+1]).flat());
   expect(ADVENTURES.reduce((n,a)=>n+a.levels.length,0)).toBe(126);
-  expect(new Set(ALL_EXPLORATIONS.map(a=>a.id)).size).toBe(55);
+  expect(new Set(ALL_EXPLORATIONS.map(a=>a.id)).size).toBe(71);
   expect(SANDBOXES.length).toBe(4);
  });
  for(const a of ADVENTURES)for(const l of a.levels){

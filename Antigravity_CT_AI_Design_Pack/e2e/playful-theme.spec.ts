@@ -13,7 +13,7 @@ test('world trail, accessible mission navigation and actual answer correctness',
   page.on('pageerror',err=>errors.push(err.message));
   await page.goto('/#/');
   await expect(page.getByRole('heading',{name:'Choose your world'})).toBeVisible();
-  await expect(page.locator('.product-world')).toHaveCount(2);
+  await expect(page.locator('.product-world')).toHaveCount(3);
   await expect(page.locator('.product-world img').first()).toBeVisible();
   const homeAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   expect(homeAxe.violations).toEqual([]);

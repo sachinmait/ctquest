@@ -1,5 +1,10 @@
 # CT Quest — Changelog
 
+## Grade 5 Future Tech Lab (21 December 2026)
+- Restore a Grade 5 Future Tech home card and separate introductory AI world; four stations, 16 games, 48 levels.
+- Add simple labelled-card model training and testing, retryable learning checks, field notes, progress and guide.
+- Earlier source, canonical missions and data preserved; no extra dependencies. See GRADE5-FUTURE-TECH.md and FUTURE-TECH-TEST-REPORT.md.
+
 ## Content restoration and assessment repair (20 December 2026)
 - Restored original instructional fields across all 59 missions; kept 55 additional examples as optional material.
 - Correctly evaluate opening predictions, vary displayed answer order and clear stale worksheet checks on edit.

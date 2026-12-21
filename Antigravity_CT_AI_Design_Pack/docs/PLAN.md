@@ -450,3 +450,7 @@ Scope: visual presentation, optional Three.js models and corresponding browser c
 3. Integrate Explore navigation, safe persistence/backup, exact-level portfolio, print, mobile and optional 3D.
 4. Validate fixtures for all 66 levels and open models, run desktop/mobile browser tests, inspect actual preview, check offline/guest/WebGL fallback; preserve original curriculum.
 5. Package patch and full source, no deploy. Teacher and child pilot remain for stakeholder signoff.
+
+
+## Grade 5 Future Tech increment
+Add the missing grade card and four stations, author 16 small games using existing adventure models plus a real card classifier, integrate learning/field notes/teacher guide, verify model and browser tests and package additive ZIP. Preserve canonical source and all prior learner routes.

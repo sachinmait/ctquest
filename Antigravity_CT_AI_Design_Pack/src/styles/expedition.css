@@ -34,3 +34,43 @@
 .adventure-card-preview .exp-map{padding-top:10px}.adventure-card-preview .exp-map .exp-route{display:none}
 .adventure-card-preview .exp-pattern-fields{grid-template-columns:1fr 1fr}
 .expedition-mission-status progress{flex:1;min-width:70px;max-width:220px;height:13px;accent-color:var(--world-primary)}
+
+/* Grade 5: a bright, compact introductory AI lab. */
+.tech-worlds{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tech-worlds .world-card-art{aspect-ratio:1.8}
+.tech-station-nav{display:flex;flex-wrap:wrap;gap:9px}
+.tech-station-nav .btn[aria-pressed=true]{background:#663d96;color:white;border-color:#663d96}
+.tech-welcome .grade-label{display:inline-block;margin-bottom:7px}
+.tech-welcome .btn-primary{background:#ffd36f;color:#35214f;border-color:#b48624}
+.tech-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tech-card-tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tech-sample{border:2px solid #bbc4df;border-radius:14px;background:#fff;color:#26334c;padding:9px;display:grid;justify-items:center;gap:5px;text-align:center;min-width:0;overflow-wrap:anywhere}
+.tech-selected{border-color:#5d3b98;background:#f0e8ff}
+.tech-sample .btn{font-size:.8rem;min-height:44px;padding:5px 9px;width:100%;justify-content:center}
+.tech-sample strong{font-size:.82rem}.tech-sample small{font-size:.74rem}
+.tech-markings{display:flex;gap:7px;min-height:38px;align-items:center;justify-content:center;width:100%}
+.tech-markings>div{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:42px}
+.tech-markings i{width:8px;height:8px;border-radius:50%;background:#7953b2;display:block}
+.tech-markings b{width:17px;height:3px;border-radius:2px;background:#14778c;display:block}
+.adventure-card-preview .tech-sample{padding:4px;gap:2px;font-size:.65rem}
+.adventure-card-preview .tech-sample strong,.adventure-card-preview .tech-sample small{font-size:.63rem}
+.adventure-card-preview .tech-markings{min-height:20px;gap:2px}
+.adventure-card-preview .tech-markings i{width:5px;height:5px}
+.adventure-card-preview .tech-markings b{width:9px;height:2px}
+.adventure-card-preview .tech-card-tray{gap:3px}
+@media(max-width:1000px){.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.tech-worlds{grid-template-columns:1fr}.tech-worlds .world-card-art{aspect-ratio:2.1}}
+@media(max-width:540px){.tech-grid{grid-template-columns:1fr}.tech-card-tray{grid-template-columns:repeat(2,minmax(0,1fr))}.tech-station-nav .btn{flex:1 1 135px;justify-content:center}}
+.tech-train-board{grid-template-columns:1fr!important}
+.tech-train-board .tech-card-tray{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+.tech-train-board .tech-card-tray .tech-sample{max-width:220px;width:100%;justify-self:center}
+/* Original, lightweight themed icon compositions instead of clipped workbench previews. */
+.tech-cover{height:100%;width:100%;min-height:146px;position:relative;overflow:hidden;background:radial-gradient(circle at 45% 45%,#fff 0%,#fff2 55%,transparent 56%),linear-gradient(140deg,#e9f4ff,#f1dffa);isolation:isolate;display:flex;align-items:center;justify-content:center;gap:7px}
+.tech-cover::after{content:"";position:absolute;width:240px;height:240px;right:-70px;bottom:-140px;border:22px solid color-mix(in srgb,var(--adventure-accent) 24%,transparent);border-radius:50%;z-index:-1}
+.tech-orbit{position:absolute;width:80%;height:77%;border:2px dashed color-mix(in srgb,var(--adventure-accent) 45%,white);border-radius:50%;transform:rotate(-16deg);z-index:-1}
+.tech-cover-token{display:grid;place-items:center;border:2px solid var(--adventure-accent);color:var(--adventure-accent);background:#fff;border-radius:17px;width:53px;height:53px;box-shadow:0 5px 0 color-mix(in srgb,var(--adventure-accent) 40%,white);transform:rotate(-11deg)}
+.tech-token-1{width:80px;height:80px;border-radius:23px;color:white;background:var(--adventure-accent);transform:translateY(-3px);box-shadow:0 6px 0 color-mix(in srgb,var(--adventure-accent) 70%,#141c33)}
+.tech-token-2{transform:rotate(13deg)}
+.tech-grid .adventure-card-icon{display:none}
+.tech-grid .adventure-card-label{top:10px;left:10px}
+@media(max-width:540px){.tech-cover{min-height:136px}}

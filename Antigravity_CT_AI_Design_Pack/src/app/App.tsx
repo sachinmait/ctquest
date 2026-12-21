@@ -31,6 +31,8 @@ export function AppRoutes() {
         <Route path="/grade/:grade" element={<GradeHubPage />} />
         <Route path="/grade/:grade/unit/:unitId" element={<UnitHubPage />} />
         <Route path="/play/:missionId" element={<Suspense fallback={<div role="status">Opening game…</div>}><ArcadePage/></Suspense>} />
+        <Route path="/future-tech/grade/5" element={<Suspense fallback={<div role="status">Opening Future Tech Lab…</div>}><AdventurePage/></Suspense>} />
+        <Route path="/future-tech/teacher" element={<Suspense fallback={<div role="status">Opening guide…</div>}><AdventurePage/></Suspense>} />
         <Route path="/explore" element={<Suspense fallback={<div role="status">Opening adventures…</div>}><AdventurePage/></Suspense>} />
         <Route path="/explore/grade/:grade" element={<Suspense fallback={<div role="status">Opening adventures…</div>}><AdventurePage/></Suspense>} />
         <Route path="/explore/challenges" element={<Suspense fallback={<div role="status">Opening challenge world…</div>}><AdventurePage/></Suspense>} />

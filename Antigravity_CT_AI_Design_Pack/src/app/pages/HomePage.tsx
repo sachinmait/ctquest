@@ -1,5 +1,6 @@
 import {MathsWorldPicker} from '@/features/maths/MathsWorlds';
 import {getMathGame} from '@/features/maths/catalog';
+import {TECH_GAMES,levelCount as techLevelCount} from '@/features/adventures/catalog';
 import {getAdventure} from '@/features/adventures/catalog';
 import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe, Rocket } from 'lucide-react';
 import { useState } from 'react';
@@ -20,6 +21,7 @@ const descriptions = {
 export function HomePage() {
   const { envelope, setCompanion } = useProgress();
   const [tourOpen, setTourOpen] = useState(false);
+  const techDone=TECH_GAMES.filter(g=>techLevelCount(envelope.adventureDrafts,g.id)===3).length;
   const mentor = COMPANIONS[envelope.preferences.companionId];
   const resumeId=envelope.lastVisitedRoute?.split('?')[0]?.split('/').at(-1)??'';
   const resume = Boolean(envelope.lastVisitedRoute)&&(isActiveGame(resumeId)||Boolean(getMathGame(resumeId))||Boolean(envelope.lastVisitedRoute?.startsWith('/explore/')&&getAdventure(resumeId)));
@@ -42,7 +44,7 @@ export function HomePage() {
         <h2 id="worlds-heading">Choose your world</h2>
         <h3>Maths Quest</h3><MathsWorldPicker/>
         <h3>Future Tech Lab</h3>
-        <div className="worlds-grid product-worlds two-worlds">
+        <div className="worlds-grid product-worlds tech-worlds">
           {activeGrades.map(grade => {
             const meta = GRADE_WORLD_META[grade.grade];
             const missions = gameIdsForGrade(grade.grade);
@@ -56,6 +58,10 @@ export function HomePage() {
               </div>
             </Link>;
           })}
+          <Link className="world-card product-world" data-grade={5} to="/grade/5">
+            <div className="world-card-art"><img src={GRADE_WORLD_META[5].coverSrc} alt="" width={720} height={480}/><span className="grade-label">Grade 5</span>{techDone===TECH_GAMES.length&&<span className="world-complete-icon" aria-label="All games cleared"><CheckCircle2 size={24}/></span>}</div>
+            <div className="world-card-body"><h3>AI Discovery Lab</h3><p>Meet AI, find patterns, teach a robot and make safe choices.</p><div className="world-progress"><progress value={techDone} max={TECH_GAMES.length} aria-label="Grade 5 Future Tech progress"/><small>{techDone} of {TECH_GAMES.length} games cleared</small></div><span className="world-action">{techDone?'Continue exploring':'Play in this world'} <ArrowRight size={20}/></span></div>
+          </Link>
         </div>
       </section>
       <Link to="/explore" className="adventure-home-banner"><div className="adventure-home-icon"><Globe size={44}/></div><div><h2>Explore our world</h2><p>42 TWAU adventures across Grades 3–5 and four open studios. Try real-world puzzles and experiments.</p></div><span className="btn btn-primary">Start exploring <ArrowRight size={18}/></span></Link>

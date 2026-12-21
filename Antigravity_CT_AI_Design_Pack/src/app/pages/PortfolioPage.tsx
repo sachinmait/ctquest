@@ -1,6 +1,6 @@
 import {MathsPassport} from '@/features/maths/MathsWorlds';
 import {LearningPassport} from './SubjectsPage';
-import { ADVENTURES,CHALLENGES,ALL_EXPLORATIONS,recordKey,levelCount as adventureLevelCount } from '@/features/adventures/catalog';
+import { ADVENTURES,CHALLENGES,TECH_GAMES,ALL_EXPLORATIONS,recordKey,levelCount as adventureLevelCount } from '@/features/adventures/catalog';
 import { STUDIO_SPECS } from '@/features/studio/catalog';
 import { studioSummary, pixelRows } from '@/features/studio/engine';
 import { GameIcon } from '@/features/arcade/GameIcon';
@@ -80,6 +80,7 @@ export function PortfolioPage() {
         <div className="metric-strip">
           <div className="metric-tile"><span className="metric-label">Game levels cleared</span><strong className="metric-value">{levelCount}/{gameIds.length*3}</strong></div>
           <div className="metric-tile"><span className="metric-label">Adventure levels cleared</span><strong className="metric-value">{explorationCount}/{ADVENTURES.length*3}</strong></div>
+          <div className="metric-tile"><span className="metric-label">Grade 5 Future Tech levels</span><strong className="metric-value">{TECH_GAMES.reduce((n,a)=>n+adventureLevelCount(envelope.adventureDrafts,a.id),0)}/{TECH_GAMES.length*3}</strong></div>
           <div className="metric-tile"><span className="metric-label">Challenge stages cleared</span><strong className="metric-value">{CHALLENGES.reduce((n,a)=>n+adventureLevelCount(envelope.adventureDrafts,a.id),0)}/{CHALLENGES.length*3}</strong></div>
           <div className="metric-tile"><span className="metric-label">Missions finished</span><strong className="metric-value">{completedCount}/{totalMissions}</strong></div>
           <div className="metric-tile"><span className="metric-label">Solved on your own</span><strong className="metric-value">{independentMasteryCount}</strong></div>

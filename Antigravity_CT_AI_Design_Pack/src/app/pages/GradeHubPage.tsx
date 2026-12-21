@@ -16,7 +16,7 @@ export function GradeHubPage() {
   const { grade: gradeParam } = useParams();
   const gradeNum = parseGradeParam(gradeParam);
   const { envelope } = useProgress();
-  if(gradeNum===5)return <Navigate replace to="/maths/grade/5"/>;
+  if(gradeNum===5)return <Navigate replace to="/future-tech/grade/5"/>;
   if (!gradeNum || !isActiveGrade(gradeNum)) return <NotFoundPage title="Unknown grade world" />;
   const grade = getGrade(gradeNum);
   const meta = GRADE_WORLD_META[gradeNum];
