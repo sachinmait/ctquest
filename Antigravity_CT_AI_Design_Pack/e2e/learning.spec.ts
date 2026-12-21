@@ -39,6 +39,7 @@ test('subject finder returns actual games, chapters and studios with keyboard-ac
  await page.getByRole('link',{name:'Play by subject'}).click();
  await expect(page.locator('.learning-library-card')).toHaveCount(learningLibrary.filter(l=>l.grade===3).length);
  await page.getByLabel('Grade',{exact:true}).selectOption('4');
+ await expect(page.locator('.learning-library-card')).toHaveCount(learningLibrary.filter(l=>l.grade===4).length);
  await page.getByLabel('Subject',{exact:true}).selectOption('TWAU');
  await expect(page.locator('.learning-library-card')).toHaveCount(learningLibrary.filter(l=>l.grade===4&&l.subjects.includes('TWAU')).length);
  await page.getByLabel('Thinking skill',{exact:true}).selectOption('Space');

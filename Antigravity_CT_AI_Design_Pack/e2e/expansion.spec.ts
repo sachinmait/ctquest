@@ -33,7 +33,7 @@ test('two grades show 32 games, eight per trail, game and notebook progress inde
  await expect(page.locator('.product-world')).toHaveCount(3);
  await expect(page.locator('.product-world').first()).toContainText('32 games cleared');
  await page.getByRole('link',{name:/Grade 3 Nature & Logic Explorers/}).click();
- await expect(page.getByText(/of 32 games cleared/)).toBeVisible();
+ await expect(page.locator('.world-banner')).toContainText('of 32 games cleared');
  await page.getByRole('link',{name:/Garden Trail/}).click();
  await expect(page.locator('.arcade-game-card')).toHaveCount(8);
  await page.getByRole('link',{name:/Picnic Planner/}).click();

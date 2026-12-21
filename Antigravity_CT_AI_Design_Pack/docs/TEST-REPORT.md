@@ -119,3 +119,7 @@ Educator review of new game variants and actual child usability/pilot are still 
 
 ## Learning enrichment update
 See [LEARNING-TEST-REPORT.md](LEARNING-TEST-REPORT.md) for the actual 20 December 2026 build and regression results, including 158 unit tests, 90 browser passes across two final runs, 4 deliberate skips, screenshots and limitations.
+
+## Learning path and sidebar increment (21 December 2026)
+
+See [LEARNING-PATH-TEST-REPORT.md](LEARNING-PATH-TEST-REPORT.md) for the actual new catalog, navigation, persistence, offline and accessibility regression results. Prior phase reports are historical.

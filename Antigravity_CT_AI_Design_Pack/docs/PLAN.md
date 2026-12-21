@@ -454,3 +454,13 @@ Scope: visual presentation, optional Three.js models and corresponding browser c
 
 ## Grade 5 Future Tech increment
 Add the missing grade card and four stations, author 16 small games using existing adventure models plus a real card classifier, integrate learning/field notes/teacher guide, verify model and browser tests and package additive ZIP. Preserve canonical source and all prior learner routes.
+
+## Incremental learning path release
+
+- [x] Derive the path from all released fixed-goal activities by grade and subject.
+- [x] Add non-gated curriculum stops, next-game suggestion and existing local progress.
+- [x] Add desktop expandable menu, mobile drawer, responsive path and accessible controls.
+- [x] Verify catalog completeness, unit and browser tests, spelling, production build and offline route.
+- [ ] User applies source patch, reviews published preview and approves release.
+
+See LEARNING-PATH-TEST-REPORT.md; this increment has not been pushed or deployed by the assistant.

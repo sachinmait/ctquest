@@ -1,11 +1,12 @@
-import { useEffect, type ReactNode } from 'react';
-import { Compass, Globe, FolderHeart, Palette, Settings } from 'lucide-react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import emblemSvg from '@/assets/brand/ct-quest-emblem.svg';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { COMPANIONS } from '@/features/companions/companions';
 import { getMissionById, parseGradeParam } from '@/features/curriculum/curriculum';
 import { gameMissionId } from '@/features/arcade/release';
+import { DesktopNavigation,MobileNavigation,QuickNavigation } from './SideNavigation';
+import {gradeFromRoute,learningPathHref} from '@/features/learningPath/path';
 import { useProgress } from '@/features/progress/ProgressContext';
 
 function resolveActiveGrade(pathname: string): string | null {
@@ -32,9 +33,13 @@ function resolveActiveGrade(pathname: string): string | null {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
+  const { pathname,search } = useLocation();
   const { envelope, storageStatus } = useProgress();
   const activeGrade = resolveActiveGrade(pathname);
+  const grade = gradeFromRoute(pathname+search)??gradeFromRoute(envelope.lastVisitedRoute)??3;
+  const [expanded,setExpanded]=useState(false);
+  const mobileDialog=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{const dialog=mobileDialog.current;if(dialog?.open)dialog.close();},[pathname,search]);
   const companion = COMPANIONS[envelope.preferences.companionId];
 
   useEffect(() => {
@@ -51,13 +56,14 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   return (
-    <div className="app-shell">
+    <div className="app-shell quest-shell" data-sidebar-expanded={expanded}>
       <a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById("main-content")?.focus(); }}>
         Skip to main content
       </a>
 
       <header className="site-header">
         <div className="header-inner">
+          <div className="quest-brand-group"><MobileNavigation grade={grade} dialogRef={mobileDialog}/> 
           <Link to="/" className="brand-link" aria-label="CT Quest home">
             <img src={emblemSvg} alt="" aria-hidden="true" width={46} height={46} />
             <span>
@@ -66,30 +72,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
           </Link>
 
-          <nav aria-label="Primary navigation">
-            <ul className="nav-list">
-              <li>
-                <NavLink to="/" end className="nav-link">
-                  <Compass size={18} aria-hidden="true" />
-                  <span>Play</span>
-                </NavLink>
-              </li>
-              <li><NavLink to="/explore" className="nav-link"><Globe size={18} aria-hidden="true"/><span>Explore</span></NavLink></li>
-              <li><NavLink to="/studio" className="nav-link"><Palette size={18} aria-hidden="true"/><span>Make Lab</span></NavLink></li>
-              <li>
-                <NavLink to="/portfolio" className="nav-link">
-                  <FolderHeart size={18} aria-hidden="true" />
-                  <span>My work</span>
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/settings" className="nav-link">
-                  <Settings size={18} aria-hidden="true" />
-                  <span>Settings</span>
-                </NavLink>
-              </li>
-            </ul>
-          </nav>
+          </div>
+          <QuickNavigation grade={grade}/>
+          <div className="quest-header-path"><Link to={learningPathHref(grade,pathname+search)}>My learning path</Link></div>
+
 
           <Link
             to="/settings"
@@ -105,6 +91,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
+      <DesktopNavigation grade={grade} expanded={expanded} onToggle={()=>setExpanded(x=>!x)}/>
       <main id="main-content" className="main-content" tabIndex={-1}>
         {storageStatus === 'unavailable' && (
           <div className="banner banner-warn" role="status" style={{ marginBottom: '20px' }}>

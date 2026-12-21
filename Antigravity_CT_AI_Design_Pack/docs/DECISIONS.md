@@ -99,3 +99,7 @@ The user requests a Grade 5 lab and explicitly considers the current advanced le
 ## Adventure Edition (21 December 2026)
 
 Use original mascot artwork and a strong blue/yellow hero, white navigation, a cool neutral canvas and existing grade colour accents. Do not copy any referenced commercial product. The decorative hero is a WebP rather than an interactive WebGL scene to stay fast and readable; existing purposeful Three.js experiences are unchanged. Grade cards retain their actual progress, links and subject labels. The Practice word family is a product-wide exception to the inherited Indian/British editorial standard.
+
+## Guided learning journey (21 December 2026)
+
+The learning path is an additional presentation of the released digital catalog, not a new CBSE syllabus or mandatory timetable. Maths and TWAU stops follow chapter order; Grade 3/4 Future Tech follows source units and Grade 5 follows the introductory AI stations; challenges are suggested after foundational trails but may be opened at any time. Existing saved level state is the sole progress source; no marks, new data fields, unlock rules or telemetry. The desktop menu begins compact on reload to maximise room for gameplay; within the tab it can be expanded. Mobile uses a native dialog and retains quick navigation. Grade and trail are encoded in hash-route query parameters.

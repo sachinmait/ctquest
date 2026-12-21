@@ -1,0 +1,163 @@
+/* Adventure Edition: unified path and expandable navigation. All route links are real local links. */
+@media screen {
+ .quest-brand-group{display:flex;align-items:center;gap:4px;min-width:0}
+ .quest-header-path{display:none}
+ .quest-sidebar{display:none}
+ .quest-quick-nav{order:3;flex-basis:100%}
+ .mobile-menu-toggle,.side-toggle{border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--ink-primary);border-radius:14px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:700}
+ .side-toggle:hover,.mobile-menu-toggle:hover{background:var(--world-pale)}
+ .mobile-side-menu{position:fixed;inset:0 auto 0 0;margin:0;padding:16px;width:min(320px,88vw);max-width:88vw;height:100dvh;max-height:100dvh;border:0;border-right:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--ink-primary);box-shadow:12px 0 40px #17294733;overflow-y:auto}
+ .mobile-side-menu::backdrop{background:#16254288}
+ .mobile-menu-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px;font:700 1.45rem var(--font-heading)}
+ .side-nav-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+ .side-nav-list li{min-width:0}
+ .side-nav-list li[data-section="worlds"]:not(li[data-section="worlds"]~li[data-section="worlds"]),.side-nav-list li[data-section="more"]:not(li[data-section="more"]~li[data-section="more"]){border-top:1px solid var(--border-subtle);padding-top:10px;margin-top:5px}
+ .side-nav-link{display:flex;align-items:center;gap:12px;padding:10px 12px;text-decoration:none;color:var(--ink-primary);font-size:var(--text-sm);font-weight:700;min-height:46px;border:1px solid transparent;border-radius:12px;line-height:1.2}
+ .side-nav-link svg{flex-shrink:0}
+ .side-nav-link:hover{background:var(--world-pale);border-color:var(--world-border)}
+ .side-nav-link[aria-current="page"]{background:var(--world-pale);color:var(--world-dark);border-color:var(--world-border)}
+ .quest-shell .header-inner>.pill{margin-left:auto;max-width:48%}
+ .quest-shell .header-inner{justify-content:flex-start}
+ .quest-quick-nav .nav-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .quest-quick-nav .nav-link{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:6px 3px;white-space:normal;min-height:51px;font-size:.82rem;line-height:1.13}
+ .quest-quick-nav .nav-link svg{flex-shrink:0}
+ @media(min-width:1120px){
+  .quest-shell{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:100vh;align-items:start}
+  .quest-shell[data-sidebar-expanded="true"]{grid-template-columns:230px minmax(0,1fr)}
+  .quest-shell .site-header{grid-column:1/-1;grid-row:1;position:sticky;top:0}
+  .quest-shell .header-inner{max-width:none;min-height:76px;padding:10px 22px;flex-wrap:nowrap;gap:24px}
+  .quest-shell .main-content{grid-column:2;grid-row:2;min-width:0}
+  .quest-shell .site-footer{grid-column:2;grid-row:3}
+  .quest-sidebar{display:block;grid-column:1;grid-row:2/4;border-right:1px solid var(--border-subtle);background:var(--bg-surface);align-self:stretch;min-width:0}
+  .side-nav-inner{position:sticky;top:76px;max-height:calc(100dvh - 76px);overflow-y:auto;scrollbar-width:thin;padding:12px 7px}
+  .quest-sidebar[data-expanded="true"] .side-nav-inner{padding:14px 12px}
+  .quest-sidebar .side-toggle{width:100%;margin-bottom:9px;padding:8px 5px}
+  .quest-sidebar[data-expanded="false"] .side-toggle{flex-direction:column;font-size:.73rem;gap:3px}
+  .quest-sidebar[data-expanded="false"] .side-nav-link{flex-direction:column;text-align:center;gap:4px;padding:7px 2px;min-height:54px;font-size:.72rem;overflow-wrap:anywhere}
+  .quest-sidebar[data-expanded="false"] .side-nav-list{gap:2px}
+  .quest-sidebar[data-expanded="true"] .side-toggle{justify-content:flex-start;padding-left:12px}
+  .quest-sidebar[data-expanded="true"] .side-nav-link{min-height:44px}
+  .quest-quick-nav,.mobile-menu-toggle{display:none}
+  .quest-header-path{display:block;margin-left:auto}
+  .quest-header-path a{display:inline-flex;min-height:44px;align-items:center;padding:8px 14px;border-radius:999px;background:var(--world-pale);border:1px solid var(--world-border);color:var(--world-dark);font-weight:700;text-decoration:none}
+  .quest-shell .header-inner>.pill{margin-left:0}
+ }
+ /* Guided journey entry. */
+ .home-path-card{display:flex;align-items:center;gap:17px;flex-wrap:wrap;padding:20px 24px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:24px;box-shadow:var(--shadow-card);text-decoration:none;color:var(--ink-primary)}
+ .home-path-card:hover{border-color:var(--world-primary);box-shadow:var(--shadow-lift)}
+ .home-path-card>div:nth-child(2){flex:1;min-width:160px}
+ .home-path-card h2,.home-path-card p{margin:0}
+ .home-path-card p{color:var(--ink-secondary);margin-top:4px}
+ .home-path-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:#fff1b9;color:#554200;flex-shrink:0}
+ .learning-path{min-width:0}
+ .path-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:var(--world-dark);color:white;border-radius:26px;overflow:hidden;border:1px solid var(--world-dark)}
+ .path-hero-copy{padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;min-width:0}
+ .path-hero h1{color:white;font-size:clamp(2rem,3.8vw,3.15rem);margin:0;line-height:1.08}
+ .path-hero p{color:white;max-width:45ch;margin:0}
+ .path-hero-image{min-width:0;position:relative;overflow:hidden}
+ .path-hero-image img{width:100%;height:100%;object-fit:cover;display:block}
+ .path-grade-switch{display:flex;gap:8px;flex-wrap:wrap}
+ .path-grade-switch .btn{background:white;color:var(--world-dark);border:1px solid #fff;box-shadow:none;min-height:44px;padding:7px 12px}
+ .path-grade-switch .btn[aria-pressed=true]{background:#ffda61;color:#172947;border:2px solid #ffda61}
+ .path-hero-guide{display:flex;gap:10px;align-items:center;color:white;font-size:var(--text-sm);line-height:1.3}
+ .path-hero-guide img,.path-hero-guide svg{flex-shrink:0}
+ .path-hero :focus-visible{outline:3px solid #ffda61;outline-offset:3px}
+ .path-summary,.path-next,.path-create{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px;border-radius:22px;background:var(--bg-surface);border:1px solid var(--border-subtle);box-shadow:var(--shadow-card)}
+ .path-summary-icon,.path-next-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:var(--world-pale);color:var(--world-dark);flex-shrink:0}
+ .path-summary-info,.path-next>div:nth-child(2),.path-create>div{flex:1;min-width:150px}
+ .path-summary h2,.path-next h2,.path-create h2{margin:0;font-size:var(--text-h3)}
+ .path-summary p,.path-next p,.path-create p{margin:4px 0;color:var(--ink-secondary)}
+ .path-summary progress{width:100%;max-width:480px;height:12px}
+ .path-track-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .path-track-card{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0;padding:16px;border:2px solid var(--border-subtle);border-radius:20px;color:var(--ink-primary);background:var(--bg-surface);text-align:left;cursor:pointer;font:inherit;box-shadow:var(--shadow-card)}
+ .path-track-card:hover{border-color:var(--world-primary)}
+ .path-track-card[aria-pressed=true]{border-color:var(--world-primary);background:var(--world-pale)}
+ .path-track-icon{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:#dcecff;color:#184881}
+ .path-track-tech .path-track-icon{background:#eee3ff;color:#583299}
+ .path-track-twau .path-track-icon{background:#d9f4e3;color:#185d39}
+ .path-track-challenges .path-track-icon{background:#fff0c2;color:#6b4707}
+ .path-track-card strong{font-size:1.08rem}
+ .path-track-card small{font-weight:700;margin-top:auto}
+ .path-track-description{font-size:var(--text-sm);color:var(--ink-secondary);line-height:1.38}
+ .path-track-card progress{width:100%;height:9px}
+ .path-next{background:var(--world-pale);border-color:var(--world-border)}
+ .path-next-icon{background:var(--bg-surface)}
+ .path-next p{font-size:1.18rem;font-weight:700;color:var(--ink-primary)}
+ .path-next small{color:var(--ink-secondary)}
+ .path-stops-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+ .path-stops-heading h2,.path-stops-heading p{margin:0}
+ .path-open-note{display:inline-flex;align-items:center;gap:7px;font-size:var(--text-sm);font-weight:700;color:var(--ink-secondary)}
+ .path-stop-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+ .path-stop{position:relative;display:grid;grid-template-columns:45px minmax(0,1fr);gap:12px;align-items:start}
+ .path-stop:not(:last-child)::before{content:'';position:absolute;left:22px;top:40px;bottom:-13px;width:2px;background:var(--world-border)}
+ .path-stop-marker{position:relative;width:44px;height:44px;border-radius:15px;border:1px solid var(--world-border);background:var(--world-pale);color:var(--world-dark);display:grid;place-items:center;margin-top:8px}
+ .path-marker-done{background:var(--world-dark);color:white}
+ .path-stop-card{border:1px solid var(--border-subtle);border-radius:18px;background:var(--bg-surface);box-shadow:var(--shadow-card);min-width:0;overflow:hidden}
+ .path-stop-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:65px;padding:14px 17px}
+ .path-stop-card summary::-webkit-details-marker{display:none}
+ .path-stop-card summary:focus-visible{outline-offset:-4px}
+ .path-stop-title{flex:1;min-width:0}
+ .path-stop-title h3{font-size:var(--text-h3);margin:0;overflow-wrap:anywhere}
+ .path-stop-title small{color:var(--ink-muted)}
+ .path-stop-card summary progress{width:clamp(60px,13%,128px);height:9px}
+ .path-chevron{flex-shrink:0;color:var(--world-dark)}
+ .path-stop-card[open] .path-chevron{transform:rotate(180deg)}
+ .path-game-list{list-style:none;padding:10px 14px 14px;margin:0;border-top:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:7px}
+ .path-game-link{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:56px;border:1px solid var(--border-subtle);border-radius:13px;text-decoration:none;color:var(--ink-primary);background:var(--bg-surface-alt)}
+ .path-game-link>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+ .path-game-link small{color:var(--ink-secondary)}
+ .path-game-link:hover{border-color:var(--world-primary)}
+ .path-game-link.path-game-next{background:var(--world-pale);border-color:var(--world-border)}
+ .path-game-icon{display:grid;place-items:center;color:var(--world-dark);width:38px;height:38px;border-radius:12px;background:var(--bg-surface);flex-shrink:0}
+ .path-game-link>svg{flex-shrink:0;color:var(--world-dark)}
+ .path-create>svg{color:var(--world-primary);flex-shrink:0}
+ @media(max-width:900px){.path-track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:680px){
+  .quest-shell .header-inner{gap:6px 8px}
+  .quest-brand-group .brand-link{gap:5px;padding:0;min-height:44px}
+  .quest-brand-group .brand-link img{width:32px;height:32px}
+  .quest-brand-group .brand-title{font-size:1.2rem}
+  .quest-shell .header-inner>.pill{max-width:42%;min-width:0;font-size:.78rem;padding:5px}
+  .quest-shell .header-inner>.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .quest-quick-nav .nav-link{font-size:.78rem;min-height:50px}
+  .home-path-card{gap:12px;padding:16px}
+  .home-path-icon{width:48px;height:48px;border-radius:15px}
+  .home-path-card .btn{width:100%;justify-content:space-between}
+  .path-hero{grid-template-columns:1fr;border-radius:22px}
+  .path-hero-image{height:clamp(130px,36vw,190px)}
+  .path-hero-image img{object-position:center 55%}
+  .path-grade-switch .btn{padding:8px 10px}
+  .path-summary,.path-next,.path-create{padding:15px;gap:12px}
+  .path-summary .btn,.path-next .btn,.path-create .btn{width:100%;justify-content:space-between}
+  .path-track-card{padding:12px;gap:6px}
+  .path-track-description{font-size:.9rem}
+  .path-track-icon{width:44px;height:44px}
+  .path-stop{grid-template-columns:34px minmax(0,1fr);gap:8px}
+  .path-stop-marker{width:34px;height:34px;border-radius:11px}
+  .path-stop:not(:last-child)::before{left:16px}
+  .path-stop-card summary{padding:12px;gap:8px;flex-wrap:wrap}
+  .path-stop-card summary progress{display:none}
+  .path-game-list{padding:8px}
+  .path-game-link{padding:9px;gap:7px}
+  .path-game-icon{width:30px;height:30px}
+ }
+ @media(max-width:350px){
+  .quest-shell .header-inner>.pill{max-width:34%}
+  .quest-brand-group .brand-title{font-size:1.07rem}
+  .quest-brand-group .brand-link img{width:29px;height:29px}
+  .quest-quick-nav .nav-link{font-size:.72rem}
+  .path-track-grid{gap:8px}
+  .path-track-card{padding:9px}
+  .path-grade-switch .btn{padding:7px 8px}
+ }
+ [data-contrast="high"] :is(.side-nav-link[aria-current="page"],.path-track-card,.path-stop-card,.path-game-link,.home-path-card,.path-summary,.path-next){border:2px solid #17253a;box-shadow:none}
+}
+@media screen and (min-width:1120px){
+ #worlds-heading,#main-content{scroll-margin-top:88px}
+ .quest-shell[data-sidebar-expanded="true"] .welcome-banner h1{font-size:clamp(2.3rem,3.6vw,3.1rem)}
+}
+@media screen{
+ .path-track-card progress::-webkit-progress-bar{background:var(--world-border)}
+ .path-track-card progress::-webkit-progress-value{background:var(--world-primary)}
+ .path-track-card progress{background:var(--border-subtle)}
+}

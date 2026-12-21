@@ -1,5 +1,11 @@
 # CT Quest — Changelog
 
+## Learning path and expandable navigation (21 December 2026)
+- Introduced grade-specific guided trails for Maths, Future Tech, TWAU and Challenge World, sourced directly from the existing game catalog; all activities remain open.
+- Added progress by grade, trail, stop and game; prioritised partially completed games; adventure resume links start at the first uncleared level.
+- Added compact/expanded desktop sidebar, accessible mobile dialog and quick navigation. Kept Make Lab and free studios separate from objective game progress.
+- No gameplay, curriculum or storage schema change. See LEARNING-PATH.md and LEARNING-PATH-TEST-REPORT.md.
+
 ## Adventure Edition professional theme (21 December 2026)
 - Original local 3D-style adventure hero with Tara, Binni, Kiko and Nila, new Maths grade art, consistent navigation, surface styling and readable blue/yellow primary actions.
 - Distinct grade accents retained; Explore, Challenge World and Make Lab use compact discovery cards. Keyboard focus lands on the grade chooser, and mobile layouts adapt to 320px.

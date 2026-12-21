@@ -3,7 +3,7 @@ import {MathsWorldPicker} from '@/features/maths/MathsWorlds';
 import {getMathGame} from '@/features/maths/catalog';
 import {TECH_GAMES,levelCount as techLevelCount} from '@/features/adventures/catalog';
 import {getAdventure} from '@/features/adventures/catalog';
-import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe, Rocket, Calculator, Bot } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe, Rocket, Calculator, Bot, Route } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
@@ -11,6 +11,7 @@ import { COMPANIONS, COMPANION_LIST } from '@/features/companions/companions';
 import { GRADE_WORLD_META } from '@/features/curriculum/curriculum';
 import { activeGrades, isActiveGame, gameIdsForGrade, countLevels } from '@/features/arcade/release';
 import { OnboardingModal } from '@/features/onboarding/OnboardingModal';
+import { gradeFromRoute,learningPathHref } from '@/features/learningPath/path';
 import { useProgress } from '@/features/progress/ProgressContext';
 
 const descriptions = {
@@ -42,6 +43,7 @@ export function HomePage() {
         </div>
         <div className="quest-hero-art"><img src={heroArt} alt="" width={1440} height={810} fetchPriority="high"/></div>
       </section>
+      <Link to={learningPathHref(gradeFromRoute(envelope.lastVisitedRoute)??3,envelope.lastVisitedRoute)} className="home-path-card"><div className="home-path-icon"><Route size={34} aria-hidden="true"/></div><div><h2>My learning path</h2><p>Follow your grade’s trails and find your next game.</p></div><span className="btn btn-primary">Open my path <ArrowRight size={18}/></span></Link>
       <section className="stack-md" aria-labelledby="worlds-heading">
         <h2 id="worlds-heading" tabIndex={-1}>Choose your world</h2>
         <h3 className="quest-section-title"><Calculator size={24} aria-hidden="true"/> Maths Quest</h3><MathsWorldPicker/>
