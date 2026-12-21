@@ -28,7 +28,7 @@ test('character guidance, demo, actual game, retryable learning check and passpo
  await page.screenshot({path:`test-results/learning-game-${testInfo.project.name}.png`,fullPage:true,animations:'disabled'});
  await page.reload();
  await page.goto('/#/portfolio');
- await expect(page.locator('[aria-labelledby="ideas-heading"]')).toContainText('1 of 184 learning checks tried · 1 correct');
+ await expect(page.locator('[aria-labelledby="ideas-heading"]')).toContainText('1 of 213 learning checks tried · 1 correct');
  await expect(page.locator('.learning-passport-item')).toContainText(lesson.takeaway);
  const record=await page.evaluate(()=>JSON.parse(localStorage.getItem('ct-quest-state-v1')!));
  expect(record.learningAnswers[lesson.id]).toBe(lesson.correct);

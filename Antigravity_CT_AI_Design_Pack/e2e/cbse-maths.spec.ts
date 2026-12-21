@@ -61,7 +61,7 @@ test('Maths worlds, practice and saved levels',async({page})=>{
  await page.reload();await expect(page.getByRole('heading',{name:g.title,exact:true})).toBeVisible();
  await expect(page.locator('.maths-header')).toContainText('1/3 levels cleared');
  await page.goto('/#/portfolio');await expect(page.getByRole('heading',{name:'My Maths Quests'})).toBeVisible();await expect(page.getByText('1 of 90 levels cleared')).toBeVisible();
- await page.goto('/#/subjects?grade=5&subject=Maths');await expect(page.locator('.learning-library-card')).toHaveCount(30);
+ await page.goto('/#/subjects?grade=5&subject=Maths');await expect(page.locator('.learning-library-card')).toHaveCount(53);
 });
 for(const [name,predicate] of [
  ['number tiles',(c:Challenge)=>c.kind==='slots'&&c.visual.kind==='tokens'],

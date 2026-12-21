@@ -1,3 +1,5 @@
+> Latest release: [EXPEDITION-TEST-REPORT.md](EXPEDITION-TEST-REPORT.md) covers Grade 5 TWAU and Challenge World. Earlier reports are historical.
+
 > Latest CBSE Mathematics release: [CBSE-MATHS-TEST-REPORT.md](CBSE-MATHS-TEST-REPORT.md) for current results. Earlier reports below are historical.
 
 > Latest assessment repair: 66/66 automated tests, 177 prediction options and 174 worksheet choice options explicitly tested. See [ASSESSMENT-REPAIR.md](ASSESSMENT-REPAIR.md). Browser verification of repaired deployment is pending.

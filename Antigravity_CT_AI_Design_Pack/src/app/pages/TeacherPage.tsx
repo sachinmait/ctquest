@@ -69,6 +69,7 @@ export function TeacherPage() {
 
         <h1 id="teacher-heading">Teacher &amp; Parent Facilitation Guide</h1>
         <Link className="btn btn-secondary" to="/maths/teacher">Mathematics chapter and CT mapping (Grades 3–5)</Link>
+        <Link className="btn btn-secondary" to="/explore/teacher">TWAU and interdisciplinary challenge guide</Link>
         <label className="no-print"><input type="checkbox" checked={showArchive} onChange={e=>{setShowArchive(e.target.checked);setSelectedGrade('all');setSelectedUnit('all');}}/> Include archived Grades 5–6</label>
         <p style={{ marginBottom: 0 }}>
           CT Quest is designed for self-paced student learning. Use this supplementary guide to

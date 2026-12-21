@@ -16,8 +16,10 @@ function resolveActiveGrade(pathname: string): string | null {
     const parsed = parseGradeParam(gradeMatch[1]);
     return parsed ? String(parsed) : null;
   }
-  const adventureMatch=pathname.match(/^\/explore\/(?:grade\/)?([34])(?:-\d+)?$/);
+  const adventureMatch=pathname.match(/^\/explore\/(?:grade\/)?([345])(?:-\d+(?:-[ab])?)?$/);
   if(adventureMatch)return adventureMatch[1]!;
+  const challengeMatch=pathname.match(/^\/explore\/challenge-([345])-/);
+  if(challengeMatch)return challengeMatch[1]!;
   const studioMatch=pathname.match(/^\/studio\/([34])\.[1-4]$/);
   if(studioMatch)return studioMatch[1]!;
   const missionMatch = pathname.match(/^\/(?:mission|play)\/([^/]+)$/);

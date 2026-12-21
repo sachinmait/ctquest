@@ -1,6 +1,6 @@
 import {MathsPassport} from '@/features/maths/MathsWorlds';
 import {LearningPassport} from './SubjectsPage';
-import { ADVENTURES,ALL_EXPLORATIONS,recordKey,levelCount as adventureLevelCount } from '@/features/adventures/catalog';
+import { ADVENTURES,CHALLENGES,ALL_EXPLORATIONS,recordKey,levelCount as adventureLevelCount } from '@/features/adventures/catalog';
 import { STUDIO_SPECS } from '@/features/studio/catalog';
 import { studioSummary, pixelRows } from '@/features/studio/engine';
 import { GameIcon } from '@/features/arcade/GameIcon';
@@ -79,7 +79,8 @@ export function PortfolioPage() {
         </div>
         <div className="metric-strip">
           <div className="metric-tile"><span className="metric-label">Game levels cleared</span><strong className="metric-value">{levelCount}/{gameIds.length*3}</strong></div>
-          <div className="metric-tile"><span className="metric-label">Adventure levels cleared</span><strong className="metric-value">{explorationCount}/66</strong></div>
+          <div className="metric-tile"><span className="metric-label">Adventure levels cleared</span><strong className="metric-value">{explorationCount}/{ADVENTURES.length*3}</strong></div>
+          <div className="metric-tile"><span className="metric-label">Challenge stages cleared</span><strong className="metric-value">{CHALLENGES.reduce((n,a)=>n+adventureLevelCount(envelope.adventureDrafts,a.id),0)}/{CHALLENGES.length*3}</strong></div>
           <div className="metric-tile"><span className="metric-label">Missions finished</span><strong className="metric-value">{completedCount}/{totalMissions}</strong></div>
           <div className="metric-tile"><span className="metric-label">Solved on your own</span><strong className="metric-value">{independentMasteryCount}</strong></div>
           <div className="metric-tile"><span className="metric-label">Stars earned</span><strong className="metric-value"><Star size={17}/> {totalStars}</strong></div>
@@ -178,7 +179,7 @@ export function PortfolioPage() {
       <MathsPassport/>
       <LearningPassport/>
       <section className="card stack-md" aria-labelledby="field-notes-heading">
-        <div className="mission-heading-row"><div><h2 id="field-notes-heading">My field notes</h2><p>Saved TWAU experiments and open-studio designs.</p></div><Link to="/explore" className="btn btn-primary no-print">Explore more <ArrowRight size={18}/></Link></div>
+        <div className="mission-heading-row"><div><h2 id="field-notes-heading">My field notes</h2><p>Saved TWAU experiments, challenge plans and open-studio designs.</p></div><Link to="/explore" className="btn btn-primary no-print">Explore more <ArrowRight size={18}/></Link></div>
         <div className="studio-portfolio-grid">{ALL_EXPLORATIONS.flatMap(a=>a.levels.flatMap((l,i)=>{const d=envelope.adventureDrafts?.[recordKey(a.id,i)];if(!d)return [];const data=d.tested?l.run(d.tested):null;return [<article className="studio-portfolio-card" key={recordKey(a.id,i)}><span className="studio-portfolio-icon"><GameIcon name={a.icon} size={29}/></span><div><h3>{a.title}</h3><p>{l.title} · {d.saved?'Notes saved':'Draft'}{d.cleared?' · Level cleared':''}</p>{data&&<small>{data.tiles.map(t=>t.label+': '+t.value).join(' · ')}</small>}</div><Link to={`/explore/${a.id}?level=${i+1}`} className="btn btn-secondary no-print">Open notes</Link></article>];}))}</div>
         {!Object.keys(envelope.adventureDrafts??{}).length&&<p>No notes yet. Try an adventure or open studio.</p>}
       </section>

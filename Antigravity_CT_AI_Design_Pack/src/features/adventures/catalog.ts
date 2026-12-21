@@ -1,9 +1,11 @@
 import {GRADE3} from './grade3';
 import {GRADE4} from './grade4';
+import {GRADE5,CHALLENGES} from '@/features/expedition/content';
+export {CHALLENGES};
 import {SANDBOXES} from './sandboxes';
 import type {Level} from './types';
-export const ADVENTURES=[...GRADE3,...GRADE4];
-export const ALL_EXPLORATIONS=[...ADVENTURES,...SANDBOXES];
+export const ADVENTURES=[...GRADE3,...GRADE4,...GRADE5];
+export const ALL_EXPLORATIONS=[...ADVENTURES,...SANDBOXES,...CHALLENGES];
 export {SANDBOXES};
 export const getAdventure=(id:string|undefined)=>ALL_EXPLORATIONS.find(a=>a.id===id);
 export type FieldRecord={values:number[];tested?:number[];passedTest?:number[];cleared:boolean;prediction:number;reflection:number;saved:boolean};

@@ -125,3 +125,9 @@
 - New learner-facing Grade 5 Maths world; original Grades 3–4 Future Tech games, TWAU adventures, Make Lab and original notebook routes remain intact. Grade 6 stays archived; Grade 5 TWAU awaits mapping.
 - 172 games, 516 authored game levels, 12 creative experiences and 184 learning guides in total. Existing assets reused, new authored visual workbenches include rotating isometric stacks, jugs, cipher wheels, pixel reflection, map paths, fractions, clocks and charts.
 - New version-1 optional maths progress field, local backup/import, no backend, account or dependency changes. See CBSE-MATHS-ALIGNMENT.md and CBSE-MATHS-TEST-REPORT.md.
+
+## 21 December 2026 – Grade 5 TWAU and Challenge World
+- Added 20 original Grade 5 TWAU games and 60 levels spanning the ten chapters of NCERT's Grade 5 textbook. Nine interdisciplinary missions across Grades 3–5 add 27 checked stages.
+- Six new model families: allocation, route graph, flow ordering, categorisation, pattern transformation and observation charts. Live local diagrams and tile controls, companion-led guidance, editable saved field notes, chapter filters and teacher guide.
+- Total 201 games/missions, 603 levels/stages, 12 creative experiences and 213 guides. Previous Maths, TWAU and Future Tech content retained.
+- Existing local adventure storage/import model extended by catalogue entries; no dependencies, accounts, remote services or servers. Grade 6 remains archived. See TWAU-5-CHALLENGE-WORLD.md.

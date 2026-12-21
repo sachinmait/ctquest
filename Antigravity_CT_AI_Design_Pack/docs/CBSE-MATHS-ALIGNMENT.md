@@ -1,3 +1,5 @@
+> Subsequent release: Grade 5 TWAU is now mapped at chapter level and a separate Challenge World is available. See [TWAU-5-CHALLENGE-WORLD.md](TWAU-5-CHALLENGE-WORLD.md). The original Maths report below describes its historical scope.
+
 # CBSE primary CT and AI: Mathematics Quest alignment (2026–27)
 
 ## Source and scope

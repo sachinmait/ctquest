@@ -44,7 +44,7 @@ test('four sandboxes save tested designs and field notes, reopen from portfolio,
  for(const a of SANDBOXES){const l=a.levels[0]!;await page.goto('/#/explore/'+a.id);await page.getByLabel('My prediction').selectOption('1');await apply(page,l,l.example);await page.getByRole('button',{name:'Test my design'}).click();await expect(page.locator('.adventure-test h3')).toHaveText('Your test');await page.getByLabel('What I noticed').selectOption('2');await page.getByRole('button',{name:'Save field notes'}).click();await page.reload();await expect(page.locator('.adventure-save-status')).toContainText('Field notes saved.');}
  await page.goto('/#/portfolio');
  await expect(page.locator('[aria-labelledby="field-notes-heading"] .studio-portfolio-card')).toHaveCount(4);
- await expect(page.getByText('0/66',{exact:true})).toBeVisible();
+ await expect(page.getByText('0/126',{exact:true})).toBeVisible();
  await page.locator('[aria-labelledby="field-notes-heading"] a').filter({hasText:'Open notes'}).first().click();await expect(page.locator('.adventure-save-status')).toContainText('Field notes saved.');
 });
 test('field notes record last test separately; reset preserves cleared level; optional 3D has fallback',async({page})=>{

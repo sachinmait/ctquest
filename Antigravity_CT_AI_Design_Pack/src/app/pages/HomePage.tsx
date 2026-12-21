@@ -1,7 +1,7 @@
 import {MathsWorldPicker} from '@/features/maths/MathsWorlds';
 import {getMathGame} from '@/features/maths/catalog';
 import {getAdventure} from '@/features/adventures/catalog';
-import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe } from 'lucide-react';
+import { ArrowRight, BookOpen, Compass, CheckCircle2, Palette, Globe, Rocket } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
@@ -58,7 +58,8 @@ export function HomePage() {
           })}
         </div>
       </section>
-      <Link to="/explore" className="adventure-home-banner"><div className="adventure-home-icon"><Globe size={44}/></div><div><h2>Explore our world</h2><p>22 TWAU adventures and four open studios. Try real-world puzzles and experiments.</p></div><span className="btn btn-primary">Start exploring <ArrowRight size={18}/></span></Link>
+      <Link to="/explore" className="adventure-home-banner"><div className="adventure-home-icon"><Globe size={44}/></div><div><h2>Explore our world</h2><p>42 TWAU adventures across Grades 3–5 and four open studios. Try real-world puzzles and experiments.</p></div><span className="btn btn-primary">Start exploring <ArrowRight size={18}/></span></Link>
+      <Link to="/explore/challenges" className="adventure-home-banner expedition-home"><div className="adventure-home-icon"><Rocket size={44}/></div><div><h2>Challenge World</h2><p>Real-world missions. Use Maths, TWAU and clever thinking together.</p></div><span className="btn btn-primary">Choose a mission <ArrowRight size={18}/></span></Link>
       <Link to="/studio" className="studio-home-banner"><div className="studio-home-icon"><Palette size={44}/></div><div><h2>Make Lab</h2><p>Draw, invent, build and test your own designs.</p></div><span className="btn btn-primary">Explore 8 projects <ArrowRight size={18}/></span></Link>
       <section className="mentor-strip" aria-labelledby="mentor-heading">
         <div><h2 id="mentor-heading">Meet your guides</h2><p>Choose a friend to explore with you.</p></div>

@@ -1,6 +1,6 @@
-# CT Quest | CBSE Mathematics Quest, Grades 3–5
+# CT Quest | Explore and Challenge World, Grades 3–5
 
-**Current learner release:** 86 original Mathematics games and 258 levels covering 43 CBSE primary Mathematics chapters across Grades 3–5, in addition to the previous 86 games, 258 levels and 12 creative experiences. All 184 experiences have learning guides. Grade 3–4 TWAU and Future Tech remain intact; Grade 5 Mathematics is now available, while Grade 5 TWAU remains unmapped. All 59 original mission notebooks and canonical configs remain in the source. Grade 6 stays archived. See [CBSE-MATHS-ALIGNMENT.md](docs/CBSE-MATHS-ALIGNMENT.md) for chapter mapping, sources and limitations.
+**Current learner release:** 201 fixed-goal games and missions, 603 authored levels/stages, 12 creative experiences and 213 learning guides. Grade 5 TWAU now includes 20 games across all ten NCERT chapters, and Challenge World adds nine three-stage interdisciplinary missions across Grades 3–5. The prior 86 Mathematics games, Grade 3–4 TWAU, Future Tech and 59 original notebooks remain intact. Grade 6 stays archived. See [TWAU-5-CHALLENGE-WORLD.md](docs/TWAU-5-CHALLENGE-WORLD.md) and [CBSE-MATHS-ALIGNMENT.md](docs/CBSE-MATHS-ALIGNMENT.md).
 
 - Run `npm ci` then `npm run dev` from this application directory to preview.
 - Run `npm run typecheck`, `npm run lint`, `npm run test`, `npm run validate:curriculum`, `npm run build`, and `npm run test:e2e` to verify.

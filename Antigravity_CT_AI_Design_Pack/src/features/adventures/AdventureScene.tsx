@@ -1,3 +1,4 @@
+import {ModelView} from '@/features/expedition/ModelView';
 import {useId,type ReactNode} from 'react';
 import {GameIcon} from '@/features/arcade/GameIcon';
 import {MAP_ARRANGEMENTS} from './grade4';
@@ -78,8 +79,9 @@ function baseScene(spec:Adventure,level:Level,a:number[],index:number,uid:string
  }
  return {content,alt};
 }
-export function AdventureScene({spec,level,values,index=0}:{spec:Adventure;level:Level;values:number[];index?:number}){
+export function AdventureScene({spec,level,values,index=0,compact=false,onChange}:{spec:Adventure;level:Level;values:number[];index?:number;compact?:boolean;onChange?:(i:number,n:number)=>void}){
  const uid=useId();
+ if(level.model)return <ModelView model={level.model} values={values} compact={compact} onChange={onChange}/>;
  const {content,alt}=baseScene(spec,level,values,index,uid);
  return <svg className="adventure-scene" role="img" aria-label={alt} viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="300" rx="18" fill="#f7f5eb"/>{content}</svg>;
 }

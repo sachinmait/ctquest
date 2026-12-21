@@ -1,0 +1,36 @@
+/* Original expedition model diagrams; no runtime image requests. */
+.exp-model{background:#f7fbf4;color:#173448;border:2px solid #8ac6ae;border-radius:17px;padding:clamp(10px,2vw,18px);display:grid;gap:11px;min-width:0;overflow-wrap:anywhere}
+.exp-model-heading{display:flex;align-items:center;gap:9px;font-family:var(--font-heading);font-size:1.08rem}
+.exp-reservoir{position:relative;border:2px solid #2d5670;height:33px;background:#dbeff7;border-radius:10px;overflow:hidden}
+.exp-reservoir span{display:block;height:100%;background:#2482ae;transition:width .2s ease}
+.exp-reservoir i{position:absolute;right:0;top:0;height:100%;border-left:2px dashed #304d66;background:repeating-linear-gradient(45deg,transparent,transparent 5px,#f8d98180 5px,#f8d98180 9px)}
+.exp-budget-labels{display:flex;justify-content:space-between;font-weight:700;flex-wrap:wrap;gap:6px}
+.exp-quantity-grid,.exp-bin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:8px}
+.exp-quantity,.exp-bin{border:1px solid #719da0;border-radius:13px;background:#fff;padding:10px;display:grid;gap:6px;justify-items:center;text-align:center;min-width:0}
+.exp-quantity>svg{color:#14745d}.exp-tokens{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.exp-tokens i{width:13px;height:13px;background:#eaba4b;border:1px solid #7a5b25;border-radius:4px}
+.exp-caption{font-size:.86rem;margin:0;color:#284257}
+.exp-flow-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr));gap:9px}
+.exp-flow-step{background:#fff;border:1px solid #719da0;border-radius:12px;display:grid;gap:7px;justify-items:center;text-align:center;padding:8px;position:relative;min-width:0}
+.exp-flow-step>span:first-child{padding:4px 9px;border-radius:9px;background:#dceee5;color:#163f31;font-weight:700}
+.exp-flow-step svg{color:#316a95}.exp-step-arrow{position:absolute;right:-10px;top:40%;z-index:1;border:1px solid #78979a;background:#fff;border-radius:999px;font-weight:700}
+.exp-map svg{width:100%;height:auto;display:block}.exp-route{margin:0;line-height:1.55}.exp-map-links{font-size:.86rem;line-height:1.55}.exp-map-links summary{cursor:pointer;min-height:44px;display:list-item;padding:8px}.exp-map-links ul{margin:0;padding-left:21px}
+.exp-bin{align-content:start;background:#e9f4f3}.exp-bin>strong{font-size:.92rem;border-bottom:1px solid #9bbcb2;padding-bottom:6px;width:100%}.exp-sorted-item{width:100%;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #9bbcb2;padding:6px;border-radius:8px;text-align:left;font-size:.83rem}.exp-sorted-item svg{flex:none;color:#216354}
+.exp-pattern-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.exp-pattern-cell{display:grid;gap:8px;min-width:0}.exp-pattern-grid{display:grid;gap:3px}.exp-pattern-grid>span,.exp-pattern-grid>button{aspect-ratio:1;border:1px solid #42536a;border-radius:7px;display:grid;place-items:center;text-align:center;font-size:clamp(.62rem,1.1vw,.83rem);font-weight:700;min-width:0;color:#202b3d;overflow-wrap:anywhere}
+.exp-chart{display:grid;gap:11px;padding:4px}.exp-chart-row{display:grid;grid-template-columns:minmax(56px,1fr) 2fr 32px;gap:8px;align-items:center;min-width:0}.exp-chart-row>span{font-size:.86rem}.exp-chart-row>div{background:#e3edee;border-radius:6px;height:20px;overflow:hidden}.exp-chart-row i{display:block;height:100%;background:#397db1;border:1px solid #24587f;border-radius:6px}.exp-chart-row strong{text-align:right}
+.adventure-card-preview .exp-model{padding:8px;gap:5px;font-size:.65rem;height:100%;border:0;overflow:hidden}.adventure-card-preview .exp-model-heading{font-size:.72rem}.adventure-card-preview .exp-model-heading svg{width:16px;height:16px}.adventure-card-preview .exp-quantity-grid,.adventure-card-preview .exp-bin-grid{grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:3px}.adventure-card-preview .exp-quantity,.adventure-card-preview .exp-bin{padding:4px;gap:2px}.adventure-card-preview .exp-quantity svg{height:19px;width:19px}.adventure-card-preview .exp-flow-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.adventure-card-preview .exp-flow-step{padding:3px;font-size:.61rem;gap:2px}.adventure-card-preview .exp-flow-step svg{width:20px;height:20px}.adventure-card-preview .exp-chart-row{grid-template-columns:48px 1fr 20px;gap:4px}.adventure-card-preview .exp-chart-row>span{font-size:.65rem}.adventure-card-preview .exp-chart-row>div{height:10px}.adventure-card-preview .exp-chart{gap:4px}.adventure-card-preview .exp-pattern-grid>span{aspect-ratio:1.6;font-size:.6rem}.adventure-card-preview .exp-map svg{max-height:110px}.adventure-card-preview .exp-sorted-item{font-size:.58rem;padding:2px}.adventure-card-preview .exp-sorted-item svg{width:12px;height:12px}.adventure-card-preview .exp-bin>strong{font-size:.60rem}
+.expedition-room .learning-demo.maths-intro{margin:0}.expedition-room .adventure-game-hero{padding:14px 18px}.expedition-room .adventure-game-hero p{font-size:.94rem}.expedition-room .adventure-workbench{gap:12px}.expedition-header{background:linear-gradient(125deg,#1f3755,#166762);color:#fff;border-radius:23px;padding:20px}.expedition-header h1,.expedition-header p{color:#fff}.expedition-header h1{margin-top:0}
+.expedition-mission-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--world-border);border-radius:14px;background:var(--world-pale);color:var(--ink-primary)}
+@media(max-width:420px){.exp-flow-strip{grid-template-columns:1fr 1fr}.exp-step-arrow{display:none}.exp-pattern-fields{grid-template-columns:1fr}.exp-pattern-grid>span,.exp-pattern-grid>button{aspect-ratio:1.6}.exp-quantity-grid,.exp-bin-grid{grid-template-columns:1fr 1fr}.exp-chart-row{grid-template-columns:minmax(50px,1fr) 1.4fr 26px}}
+@media(prefers-reduced-motion:reduce){.exp-reservoir span{transition:none}}
+
+.exp-tile-button{min-height:44px;min-width:44px;cursor:pointer;font:inherit;padding:4px;box-shadow:0 2px 0 #42536a}
+.exp-tile-button:focus-visible{outline:3px solid #193850;outline-offset:2px}
+.exp-chapter-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700}.exp-chapter-filter select{max-width:100%;flex:1;min-height:44px}
+.expedition-home{background:linear-gradient(120deg,#fff2cb,#e2f6e6);border-color:#b59a64;box-shadow:0 5px 0 #b59a64}.expedition-home .adventure-home-icon{background:#724b1f;box-shadow:0 4px 0 #513717}
+:root[data-reduced-motion=true] .exp-reservoir span{transition:none}
+
+.adventure-card-preview .exp-model-heading{display:none}
+.adventure-card-preview .exp-model{padding-top:29px;width:100%;align-content:center}
+.adventure-card-preview .exp-map{padding-top:10px}.adventure-card-preview .exp-map .exp-route{display:none}
+.adventure-card-preview .exp-pattern-fields{grid-template-columns:1fr 1fr}
+.expedition-mission-status progress{flex:1;min-width:70px;max-width:220px;height:13px;accent-color:var(--world-primary)}

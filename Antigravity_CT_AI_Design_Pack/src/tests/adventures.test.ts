@@ -3,11 +3,12 @@ import {ADVENTURES,ALL_EXPLORATIONS,SANDBOXES,defaultRecord,recordKey,sanitizeAd
 import {createDefaultEnvelope} from '@/features/progress/storage';
 import {exportEnvelopeToJson,parseAndValidateImportJson} from '@/features/progress/exportImport';
 describe('TWAU adventure mechanics',()=>{
- it('covers each chapter once, with 66 authored fixed-goal levels and four open experiences',()=>{
+ it('covers original chapters once and each Grade 5 chapter twice, with 126 authored fixed-goal levels and four open experiences',()=>{
   expect(ADVENTURES.filter(a=>a.grade===3).map(a=>a.chapter)).toEqual(Array.from({length:12},(_,i)=>i+1));
   expect(ADVENTURES.filter(a=>a.grade===4).map(a=>a.chapter)).toEqual(Array.from({length:10},(_,i)=>i+1));
-  expect(ADVENTURES.reduce((n,a)=>n+a.levels.length,0)).toBe(66);
-  expect(new Set(ALL_EXPLORATIONS.map(a=>a.id)).size).toBe(26);
+  expect(ADVENTURES.filter(a=>a.grade===5).map(a=>a.chapter)).toEqual(Array.from({length:10},(_,i)=>[i+1,i+1]).flat());
+  expect(ADVENTURES.reduce((n,a)=>n+a.levels.length,0)).toBe(126);
+  expect(new Set(ALL_EXPLORATIONS.map(a=>a.id)).size).toBe(55);
   expect(SANDBOXES.length).toBe(4);
  });
  for(const a of ADVENTURES)for(const l of a.levels){

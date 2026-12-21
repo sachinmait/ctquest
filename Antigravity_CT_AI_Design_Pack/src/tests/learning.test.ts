@@ -6,15 +6,15 @@ import {createDefaultEnvelope} from '@/features/progress/storage';
 import {exportEnvelopeToJson,parseAndValidateImportJson} from '@/features/progress/exportImport';
 describe('Learning enrichment',()=>{
  it('covers every existing experience exactly once, with unique learning copy and questions',()=>{
-  expect(EXPERIENCES).toHaveLength(184);
-  expect(LESSONS).toHaveLength(184);
-  expect(learningLibrary).toHaveLength(184);
+  expect(EXPERIENCES).toHaveLength(213);
+  expect(LESSONS).toHaveLength(213);
+  expect(learningLibrary).toHaveLength(213);
   expect([...LESSONS.map(l=>l.id)].sort()).toEqual(EXPERIENCES.map(e=>e.id).sort());
-  for(const key of ['id','discover','takeaway','connection','question'] as const)expect(new Set(LESSONS.map(l=>l[key])).size,key+': '+LESSONS.filter((l,i)=>LESSONS.findIndex(x=>x[key]===l[key])!==i).map(l=>l.id+' '+l[key]).join('; ')).toBe(184);
-  expect(new Set(LESSONS.filter(l=>!l.id.startsWith('math-')).map(l=>l.how)).size).toBe(98);
+  for(const key of ['id','discover','takeaway','connection','question'] as const)expect(new Set(LESSONS.map(l=>l[key])).size,key+': '+LESSONS.filter((l,i)=>LESSONS.findIndex(x=>x[key]===l[key])!==i).map(l=>l.id+' '+l[key]).join('; ')).toBe(213);
+  expect(new Set(LESSONS.filter(l=>!l.id.startsWith('math-')).map(l=>l.how)).size).toBe(127);
   for(const l of LESSONS){expect(l.subjects.length).toBeGreaterThan(0);expect(l.subjects.every(s=>Object.hasOwn(SUBJECTS,s))).toBe(true);expect(SKILLS).toContain(l.skill);expect(DEMOS[l.skill].choices).toHaveLength(2);expect(l.choices).toHaveLength(3);expect(new Set(l.choices).size).toBe(3);expect(l.correct).toBeGreaterThanOrEqual(0);expect(l.correct).toBeLessThan(3);}
   for(const i of [0,1,2])expect(LESSONS.filter(l=>l.correct===i).length).toBeGreaterThan(10);
-  expect(learningLibrary.filter(l=>l.kind==='Adventure'&&l.chapter)).toHaveLength(22);
+  expect(learningLibrary.filter(l=>l.kind==='Adventure'&&l.chapter)).toHaveLength(42);
  });
  it('does not mistake a wrong or absent answer for a correct check',()=>{
   for(const l of LESSONS){expect(answeredCorrectly(l.id,undefined)).toBe(false);for(let i=0;i<3;i++)expect(answeredCorrectly(l.id,i)).toBe(i===l.correct);}

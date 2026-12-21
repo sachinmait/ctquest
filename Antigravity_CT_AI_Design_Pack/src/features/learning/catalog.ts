@@ -1,4 +1,5 @@
 import {CONTENT} from './content';
+import {EXPEDITIONS} from '@/features/expedition/content';
 import {MATH_GAMES,howTo} from '@/features/maths/catalog';
 export const SUBJECTS={CT:'Computational thinking & AI',TWAU:'The World Around Us',Maths:'Mathematics',Art:'Art & design',Language:'Language',Digital:'Digital citizenship'} as const;
 export type Subject=keyof typeof SUBJECTS;
@@ -17,6 +18,11 @@ for(const g of MATH_GAMES){
  const offset=Array.from(g.id).reduce((n,c)=>n+c.charCodeAt(0),0)%3;
  const choices=g.answers.slice(1);choices.splice(offset,0,g.answers[0]);
  LESSONS.push({id:g.id,grade:g.grade,subjects:['Maths','CT'],skill:g.skill,discover:g.discover,how:howTo(g.levels[0]!)+' '+g.levels[0]!.goal,takeaway:g.takeaway,connection:g.connection,question:g.question,choices,correct:offset});
+}
+for(const g of EXPEDITIONS){
+ const offset=Array.from(g.id).reduce((n,c)=>n+c.charCodeAt(0),0)%3;
+ const choices=g.lesson.answers.slice(1);choices.splice(offset,0,g.lesson.answers[0]);
+ LESSONS.push({id:g.id,grade:g.grade,subjects:g.lesson.subjects,skill:g.lesson.skill,discover:g.lesson.discover,how:g.lesson.how,takeaway:g.lesson.takeaway,connection:g.offline,question:g.lesson.question,choices,correct:offset});
 }
 export const getLesson=(id:string)=>LESSONS.find(l=>l.id===id);
 export type LearningAnswers=Record<string,number>;
