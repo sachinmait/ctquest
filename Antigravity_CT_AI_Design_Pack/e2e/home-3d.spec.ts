@@ -9,6 +9,7 @@ test('homepage opens the real 3D world immediately and every marker navigates to
  await expect(page.getByRole('heading',{name:'Explore your world'})).toBeVisible();
  const map=page.locator('.home-world-showcase'),canvas=map.getByTestId('island-canvas');
  await expect(canvas).toBeVisible({timeout:30000});
+ await expect(canvas).toHaveAttribute("data-ready","true",{timeout:30000});
  await expect(map.getByRole('button',{name:'Explore in 3D',exact:true})).toHaveAttribute('aria-pressed','true');
  await expect(map.getByRole('button',{name:'Visit Puzzle Plaza · Maths Quest'})).toBeVisible();
  const marker=map.getByRole('button',{name:'Visit Puzzle Plaza · Maths Quest'});

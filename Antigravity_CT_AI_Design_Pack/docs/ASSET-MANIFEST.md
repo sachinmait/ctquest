@@ -64,3 +64,8 @@ Reuses existing locally bundled original world art and mentor illustrations; gam
 - `src/assets/worlds/universe-hero.webp`: original generated four-mentor landscape, locally compressed to WebP. Decorative, with existing accessible companion profiles retained.
 - `src/features/universe/Island3D.tsx`: original procedural Three.js landscape geometry, no downloaded models; existing bundled MIT dependency and license.
 - `src/features/universe/GameArtwork.tsx`: locally rendered CSS/icon compositions derived from existing game definitions. No external images or fonts.
+
+## Living Atlas original model assets (22 December 2026)
+- `src/assets/atlas/world-{3,4,5}.glb`: original procedural authored scenes exported using Blender; no third-party artwork, textures, remote files or logos.
+- `src/assets/atlas/poster-{3,4,5}.jpg`: original offline renders of these scenes from the matching default camera, generated in Blender Cycles. `poster-markers.json` records projected positions for the accessible equivalent.
+- Authoring and validation source: `tools/worlds/build_atlas.py`, `render_atlas.py`, `validate-atlas.mjs`. All part of the CT Quest project.

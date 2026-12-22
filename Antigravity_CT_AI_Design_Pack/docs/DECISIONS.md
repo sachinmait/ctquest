@@ -113,3 +113,6 @@ User-approved visual direction: immersive original adventure island inspired by 
 ## Homepage Live 3D World (21 December 2026)
 
 User requested live 3D on the homepage. The homepage map now defaults to 3D on supported browsers; the separate learning path remains illustrated-first. Retain the fallback, grade progress, native control keyboard access, no continuous animation, and direct route navigation. The original mentor artwork, source curriculum, objective game mechanics, worksheets and progress storage are unchanged. See HOMEPAGE-3D-WORLD.md.
+
+## Living Atlas (22 December 2026)
+The learner requested higher-quality 3D worlds and modern tooling. Author original Blender/glTF assets and matching rendered poster maps rather than changing renderer or introducing a remote editor or service. Current scope is a modelled interactive navigation world, not a fully navigable third-person game. Maintain existing curriculum, route and storage schema. The previously requested 3D homepage remains the explicit exception to the historic 2D-first homepage guideline. Performance and real browser checks are reported separately from asset validation.

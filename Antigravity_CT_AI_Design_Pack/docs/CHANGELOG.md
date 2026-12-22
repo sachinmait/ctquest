@@ -1,5 +1,10 @@
 # CT Quest — Changelog
 
+## Living Atlas (22 December 2026)
+- Replaced the run-time primitive island with original grade-specific Blender/glTF models, four connected subject islands, a compass hub, water animation, kinetic landmarks and matching offline-rendered maps.
+- Full-width homepage map, smooth pointer orbit, zoom, clickable terrain and accessible markers, pause motion and reduced-motion/offscreen handling.
+- No new runtime package or curriculum change. See LIVING-ATLAS.md and LIVING-ATLAS-TEST-REPORT.md.
+
 ## Learning path and expandable navigation (21 December 2026)
 - Introduced grade-specific guided trails for Maths, Future Tech, TWAU and Challenge World, sourced directly from the existing game catalog; all activities remain open.
 - Added progress by grade, trail, stop and game; prioritised partially completed games; adventure resume links start at the first uncleared level.

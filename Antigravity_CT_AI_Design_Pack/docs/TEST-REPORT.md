@@ -129,3 +129,6 @@ See QUEST-UNIVERSE-TEST-REPORT.md for 627 passing unit/integration tests, final 
 
 ## Live homepage 3D world
 See [HOMEPAGE-3D-TEST-REPORT.md](HOMEPAGE-3D-TEST-REPORT.md) for observed release checks and limitations. Typecheck, lint, build, 627 unit tests, 14 focused browser regression cases, and 6 final post-CSS focused browser cases passed.
+
+## Living Atlas
+See [LIVING-ATLAS-TEST-REPORT.md](LIVING-ATLAS-TEST-REPORT.md) for model decode, raycast, projected poster alignment, 631 unit/regression tests, typecheck, lint, static build, actual asset sizes and limitations. Live browser acceptance remains outstanding.
