@@ -1,6 +1,5 @@
 import { HelpCircle, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
-import { ReadAloudButton } from '@/features/audio/localSpeech';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { COMPANIONS } from '@/features/companions/companions';
 import type { WorksheetMode } from '@/features/progress/storage';
@@ -59,16 +58,6 @@ export function HintLadderBox({
   const activeExpression =
     level === 4 ? 'demonstrating' : level === 5 ? 'encouraging' : level === 3 ? 'thinking' : 'hint';
 
-  const latestText =
-    level === 1
-      ? guidingQuestion
-      : level === 2
-        ? conceptualClue
-        : level === 3
-          ? highlightStep
-          : level === 4
-            ? similarExample
-            : solutionExplanation;
 
   const buttonLabel =
     level === 0
@@ -107,7 +96,6 @@ export function HintLadderBox({
           </button>
         )}
 
-        {level > 0 && <ReadAloudButton text={latestText} label="Listen to hint" />}
 
         {level === 0 && recommendedLevel >= 2 && (
           <span className="pill pill-warn">

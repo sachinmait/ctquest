@@ -31,7 +31,8 @@ describe('Phase 1 App Navigation & Companion Preferences', () => {
     expect(screen.getByRole('button',{name:/Free explore/i})).toHaveAttribute('aria-pressed','true');
     await user.click(screen.getByRole('link',{name:/Enter my world/}));
     expect(container.querySelector('.quest-shell')).toHaveAttribute('data-landing','false');
-    expect(screen.getByRole('link',{name:'My learning path'})).toBeInTheDocument();
+    expect(within(container.querySelector('#quest-sidebar') as HTMLElement).getByRole('link',{name:'Learning path'})).toBeInTheDocument();
+    expect(screen.queryByRole('link',{name:'My learning path'})).not.toBeInTheDocument();
     await user.click(screen.getByRole('link',{name:'CT Quest home'}));
     expect(container.querySelector('.quest-shell')).toHaveAttribute('data-landing','true');
     expect(screen.queryByRole('link',{name:'My learning path'})).not.toBeInTheDocument();

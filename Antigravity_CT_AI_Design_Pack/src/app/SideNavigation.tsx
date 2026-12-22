@@ -10,10 +10,10 @@ function links(grade:MathGrade,route:string):Item[]{
  return [
   {label:'Play',short:'Play',to:'/',icon:Compass,section:'main',matches:p=>p==='/'},
   {label:'Learning path',short:'Path',to:learningPathHref(grade,route),icon:Route,section:'main',matches:path('/learning-path')},
-  {label:'Maths Quest',short:'Maths',to:'/maths/grade/'+grade,icon:Calculator,section:'worlds',matches:path('/maths')},
-  {label:'Future Tech',short:'Tech',to:'/grade/'+grade,icon:Bot,section:'worlds',matches:p=>path('/grade')(p)||path('/play')(p)||p.startsWith('/future-tech/')||p.startsWith('/explore/tech-5-')||path('/mission')(p)},
-  {label:'Explore',short:'Explore',to:'/explore/grade/'+grade,icon:Globe,section:'worlds',matches:p=>path('/explore')(p)&&!p.startsWith('/explore/challenge')&&!p.startsWith('/explore/tech-5-')},
-  {label:'Challenge World',short:'Challenge',to:'/explore/challenges?grade='+grade,icon:Rocket,section:'worlds',matches:p=>p.startsWith('/explore/challenge')},
+  {label:'Maths Quest',short:'Maths',to:'/learning-path?grade='+grade+'&world=maths',icon:Calculator,section:'worlds',matches:path('/maths')},
+  {label:'Future Tech',short:'Tech',to:'/learning-path?grade='+grade+'&world=tech',icon:Bot,section:'worlds',matches:p=>path('/grade')(p)||path('/play')(p)||p.startsWith('/future-tech/')||p.startsWith('/explore/tech-5-')||path('/mission')(p)},
+  {label:'Explore',short:'Explore',to:'/learning-path?grade='+grade+'&world=twau',icon:Globe,section:'worlds',matches:p=>path('/explore')(p)&&!p.startsWith('/explore/challenge')&&!p.startsWith('/explore/tech-5-')},
+  {label:'Challenge World',short:'Challenge',to:'/learning-path?grade='+grade+'&world=challenges',icon:Rocket,section:'worlds',matches:p=>p.startsWith('/explore/challenge')},
   {label:'Make Lab',short:'Make Lab',to:'/studio',icon:Palette,section:'worlds',matches:path('/studio')},
   {label:'Subjects',short:'Subjects',to:'/subjects?grade='+grade,icon:BookOpen,section:'more',matches:path('/subjects')},
   {label:'My work',short:'My work',to:'/portfolio',icon:FolderHeart,section:'more',matches:path('/portfolio')},
@@ -26,7 +26,9 @@ function NavigationLinks({grade,compact=false,onNavigate,quick=false}:{grade:Mat
  const items=links(grade,pathname+search).filter(item=>!quick||['Play','Learning path','Explore','Make Lab','My work'].includes(item.label));
  return <ul className={quick?'nav-list':'side-nav-list'}>{items.map(item=>{
   const Icon=item.icon;
-  return <li key={item.label} data-section={item.section}><Link to={item.to} onClick={onNavigate} className={quick?'nav-link':'side-nav-link'} aria-current={item.matches(pathname)?'page':undefined} aria-label={item.label} title={compact?item.label:undefined}><Icon size={quick?18:22} aria-hidden="true"/><span>{compact||quick?item.short:item.label}</span></Link></li>;
+  const world=new URLSearchParams(search).get('world');
+  const active=pathname==='/learning-path'?(quick||!world?item.label==='Learning path':item.section==='worlds'&&item.to.endsWith('&world='+world)):item.matches(pathname);
+  return <li key={item.label} data-section={item.section}><Link to={item.to} onClick={onNavigate} className={quick?'nav-link':'side-nav-link'} aria-current={active?'page':undefined} aria-label={item.label} title={compact?item.label:undefined}><Icon size={quick?18:22} aria-hidden="true"/><span>{compact||quick?item.short:item.label}</span></Link></li>;
  })}</ul>;
 }
 export function DesktopNavigation({grade,expanded,onToggle}:{grade:MathGrade;expanded:boolean;onToggle:()=>void}){

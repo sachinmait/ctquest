@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { COMPANIONS, type CompanionId, type MentorExpression } from '@/features/companions/companions';
 import { useProgress } from '@/features/progress/ProgressContext';
-import { ReadAloudButton } from '@/features/audio/localSpeech';
 import { gameSound, silenceGameSounds } from '@/features/audio/gameSounds';
 
 export function SoundToggle(){
@@ -24,7 +23,7 @@ export function GameCoach({title,instruction,feedback,level,help,onHelp}:{title:
    <span>{COMPANIONS[id].name} <ChevronDown size={13} aria-hidden="true"/></span>
   </button>
   <div className="coach-bubble"><h2>{title}</h2><p>{instruction}</p></div>
-  <ReadAloudButton label="Listen" text={instruction}/>
+
  </div>;
 }
 export function GameCelebration({on}:{on:boolean}){

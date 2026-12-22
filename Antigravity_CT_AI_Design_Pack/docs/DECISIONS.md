@@ -122,3 +122,11 @@ Walk on safe pre-authored links joining the hub, four bridges and four arrival p
 
 ## CT Quest 2.0 — 22 December 2026
 User-approved grades 3–5, laptop/desktop/tablet equally, child-selected guided/free modes, optional local narration only for instructions, teacher interface retired, away-from-screen tasks and field notes removed from learner interface. The source curriculum and historical data are retained. We chose shared state model conversion instead of recreating or replacing the existing games; no new dependencies. Physical beacons launch existing games in a dialog with merged normal progress. Broad terrain-native puzzles remain a later milestone.
+
+## CT Quest 2.1 Teaching first (22 December 2026)
+
+See [Teaching first update](CT-QUEST-TEACHING-FIRST.md) for the scoped learner experience, changes, tests, and limitations.
+
+## CT Quest 2.2 reading-first guidance (22 December 2026)
+
+See [Visual teaching update](CT-QUEST-VISUAL-TEACHING.md) for implementation, checks and scope. This update replaces optional learner voice narration with visible written guidance.

@@ -175,3 +175,11 @@ User requested live 3D on the homepage. The homepage map now defaults to 3D on s
 - New 3D game boards for 36 existing games, 108 levels, with shared original assessment and 2D fallback.
 - Short mentor intros, instruction-only voice, learning takeaways with subject tags. Removed learner-facing teacher interface, field notes and required unplugged UI; preserved original curriculum and historical records.
 - Dedicated regression, real-browser evidence and limitations in CT-QUEST-2-TEST-REPORT.md.
+
+## CT Quest 2.1 Teaching first (22 December 2026)
+
+See [Teaching first update](CT-QUEST-TEACHING-FIRST.md) for the scoped learner experience, changes, tests, and limitations.
+
+## CT Quest 2.2 reading-first guidance (22 December 2026)
+
+See [Visual teaching update](CT-QUEST-VISUAL-TEACHING.md) for implementation, checks and scope. This update replaces optional learner voice narration with visible written guidance.

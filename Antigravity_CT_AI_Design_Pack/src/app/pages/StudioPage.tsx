@@ -50,7 +50,7 @@ function StudioEditor({spec}:{spec:StudioSpec}){
    {resetOpen&&<div className="studio-reset" role="group" aria-label="Confirm reset"><p>Replace this design with the starter design? Other work stays saved.</p><button className="btn btn-secondary" onClick={()=>setResetOpen(false)}>Keep my design</button><button className="btn btn-primary" onClick={()=>{saveStudio(spec.id,[...spec.initial],false);setNotice('');setResetKey(k=>k+1);setResetOpen(false);}}>Reset this design</button></div>}
    <div className="studio-save-status" role="status">{notice|| (draft?.saved?'Creation saved.':draft?'Draft kept.':'Make changes to begin.')} {local?'On this device.':'This session only.'}</div>
   </section>
-  {(draft?.saved||envelope.learningAnswers?.["studio-"+spec.id]!==undefined)&&<LearningRecap id={"studio-"+spec.id}/>}
+  {draft?.saved&&<LearningRecap id={"studio-"+spec.id}/>}
  </div>;
 }
 export function StudioPage(){const {unitId}=useParams();const spec=getStudio(unitId);if(!unitId)return <StudioGallery/>;return spec?<StudioEditor key={spec.id} spec={spec}/>:<NotFoundPage title="Project not found"/>;}

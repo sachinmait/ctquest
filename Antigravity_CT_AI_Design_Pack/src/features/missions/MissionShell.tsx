@@ -15,7 +15,6 @@ import { Link } from 'react-router-dom';
 import { isActiveMission } from '@/features/arcade/release';
 import { KidIcon } from '@/components/KidIcon';
 import { computeMissionMastery } from '@/features/adaptive/adaptiveEngine';
-import { ReadAloudButton } from '@/features/audio/localSpeech';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import {
   COMPANIONS,
@@ -186,7 +185,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
           {isActiveMission(mission.id)&&<><Link className="btn btn-primary" to={`/play/${mission.id}`}>Play game <ArrowRight size={18}/></Link><Link className="btn btn-secondary" to={`/play/${mission.id}-B`}>Second game <ArrowRight size={18}/></Link></>}
           <span className="save-note" role="status">{storageStatus === 'ready' && !envelope.guestMode ? 'Work saved on this device' : 'Guest session · export to keep your work'}</span>
           <details className="mission-tools"><summary>Learning tools</summary><div className="stack-sm">
-            <ReadAloudButton text={`${config.title}. ${config.objective}`} label="Listen to objective" />
+
             <div className="segmented-bar" role="group" aria-label="Worksheet support mode">
               <button type="button" className="segmented-btn" aria-pressed={draft.mode === 'guided'} onClick={() => updateDraft(prev => ({...prev, mode:'guided'}))}>Guided Mode</button>
               <button type="button" className="segmented-btn" aria-pressed={draft.mode === 'independent'} onClick={() => updateDraft(prev => ({...prev, mode:'independent'}))}>Independent Mode</button>
@@ -234,10 +233,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                 <section className="card stack-md" aria-labelledby="connect-heading">
                   <div className="meta-row" style={{ justifyContent: 'space-between' }}>
                     <span className="pill pill-world">Explore</span>
-                    <ReadAloudButton
-                      text={`${config.scenario} ${config.connect.predictionQuestion}`}
-                      label="Listen"
-                    />
+
                   </div>
 
                   <div className="companion-bubble">
@@ -338,10 +334,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                         <KidIcon name="lightbulb" size={14} />
                         <span>Key idea</span>
                       </span>
-                      <ReadAloudButton
-                        text={`${understandConcept.conceptTitle}. ${understandConcept.explanation}. Key rule: ${understandConcept.keyRule}`}
-                        label="Listen to explanation"
-                      />
+
                     </div>
                     <h2 id="understand-heading" style={{ fontSize: '1.2rem', marginBottom: 0 }}>
                       {understandConcept.conceptTitle}

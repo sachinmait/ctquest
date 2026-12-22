@@ -75,7 +75,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           </div>
           {!landing&&<QuickNavigation grade={grade}/>}
-          {!landing&&<div className="quest-header-path"><Link to={learningPathHref(grade,pathname+search)}>My learning path</Link></div>}
+          {!landing&&pathname!=='/learning-path'&&<div className="quest-header-path"><Link to={learningPathHref(grade,pathname+search)}>My learning path</Link></div>}
 
 
           <Link

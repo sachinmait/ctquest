@@ -138,3 +138,11 @@ See [LIVING-ATLAS-TEST-REPORT.md](LIVING-ATLAS-TEST-REPORT.md) for model decode,
 
 ## CT Quest 2.0 continuation
 New milestone test evidence and precise scope limitations: see [CT-QUEST-2-TEST-REPORT.md](CT-QUEST-2-TEST-REPORT.md). Historic test results above describe earlier releases.
+
+## CT Quest 2.1 Teaching first (22 December 2026)
+
+See [Teaching first update](CT-QUEST-TEACHING-FIRST.md) for the scoped learner experience, changes, tests, and limitations.
+
+## CT Quest 2.2 reading-first guidance (22 December 2026)
+
+See [Visual teaching update](CT-QUEST-VISUAL-TEACHING.md) for implementation, checks and scope. This update replaces optional learner voice narration with visible written guidance.

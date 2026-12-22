@@ -489,3 +489,11 @@ User requested live 3D on the homepage. The homepage map now defaults to 3D on s
 
 ## CT Quest 2.0
 Approved learner-first release: single 3D homepage with navigation only inside, choice of learning path or free walking, first spatial conversion wave, existing game players integrated into worlds, simple instructions and no mandatory field notes/teacher interface. Follow-on work: additional landscape-native puzzles, expanding accurate spatial mechanics, physical-device testing, accessibility and pilot.
+
+## CT Quest 2.1 Teaching first (22 December 2026)
+
+See [Teaching first update](CT-QUEST-TEACHING-FIRST.md) for the scoped learner experience, changes, tests, and limitations.
+
+## CT Quest 2.2 reading-first guidance (22 December 2026)
+
+See [Visual teaching update](CT-QUEST-VISUAL-TEACHING.md) for implementation, checks and scope. This update replaces optional learner voice narration with visible written guidance.

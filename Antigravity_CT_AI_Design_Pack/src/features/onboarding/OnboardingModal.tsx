@@ -1,6 +1,5 @@
 import { ArrowLeft, ArrowRight, Compass, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { ReadAloudButton } from '@/features/audio/localSpeech';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import {
   COMPANIONS,
@@ -97,7 +96,7 @@ export function OnboardingModal({ open, onClose }: OnboardingModalProps) {
             </span>
           </span>
           <div className="meta-row">
-            <ReadAloudButton text={`${step.title}. ${step.body} ${step.tip}`} label="Listen" />
+
             <button
               type="button"
               className="btn btn-secondary"

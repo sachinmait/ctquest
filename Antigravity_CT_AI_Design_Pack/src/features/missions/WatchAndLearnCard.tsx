@@ -1,6 +1,5 @@
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { ReadAloudButton } from '@/features/audio/localSpeech';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { COMPANIONS } from '@/features/companions/companions';
 import type { MissionLessonConfig, WorkedExampleSection } from '@/features/worksheets/types';
@@ -103,7 +102,6 @@ export function WatchAndLearnCard({
     setStepIdx(0);
   };
 
-  const spokenText = `${activeStep.label}. ${activeStep.detail}. Why this works: ${activeStep.whyItWorks}`;
 
   return (
     <section className="card watch-learn-card stack-sm" aria-labelledby={`watch-heading-${config.missionId}`}>
@@ -124,7 +122,6 @@ export function WatchAndLearnCard({
           </div>
         </div>
 
-        <ReadAloudButton text={spokenText} label="Listen to step" />
       </div>
 
       {config.practiceExample && <div className="meta-row" role="group" aria-label="Worked examples">
