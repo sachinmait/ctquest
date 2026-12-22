@@ -29,7 +29,7 @@ describe('Teaching first and focused grade navigation',()=>{
   expect(container.querySelector('.atlas-poster')).not.toBeInTheDocument();
   expect(screen.getByRole('link',{name:'Start next game'})).toBeVisible();
   await user.selectOptions(screen.getByRole('combobox',{name:'Learning world'}),'tech');
-  expect(screen.getByRole('heading',{name:'Future Tech',exact:true})).toBeVisible();
+  expect(screen.getByRole('heading',{name:'Future Tech'})).toBeVisible();
   await user.click(screen.getByRole('button',{name:'Explore world map'}));
   expect(container.querySelector('.atlas-poster')).toBeInTheDocument();
   await user.click(screen.getByRole('button',{name:'Hide world map'}));
