@@ -188,3 +188,28 @@
 @media(prefers-contrast:more){.example-chip,.example-diagram{border:1px solid currentColor}}
 .example-beads i{font-style:normal;display:grid;place-items:center;color:white;font-size:10px;font-weight:800}
 .example-beads i[data-colour=Y]{color:#382b16}
+
+/* Spatial workshop: fold, orbit and inspect real objects. */
+.spatial-stage{background:#f2f8fc;border:1px solid #9ec5cb;box-shadow:0 12px 32px #21445c19;}
+.spatial-canvas{touch-action:pan-y;cursor:grab;height:clamp(300px,40vw,520px)}
+.spatial-canvas:active{cursor:grabbing}
+.spatial-camera{background:#fff;gap:7px;padding:9px}
+.spatial-camera .btn{min-height:44px;font-size:.86rem}
+.net-fold-controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:14px;background:#fff;border-top:1px solid #d8e9eb}
+.net-fold-controls label{display:flex;align-items:center;gap:10px;flex:1;min-width:220px;font-weight:700}
+.net-fold-controls input{flex:1;min-width:80px;min-height:44px;accent-color:#176f72}
+.net-fold-controls output{min-width:3.4rem;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.spatial-canvas{height:325px}.net-fold-controls label{min-width:100%;font-size:.94rem}}
+@media print{.net-fold-controls{display:none}}
+.adventure-board:has(.spatial-workshop){grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.adventure-board .spatial-canvas{height:clamp(300px,35vw,450px)}
+.adventure-board .spatial-original-3d > .adventure-scene{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);}
+@media(max-width:950px){.adventure-board:has(.spatial-workshop){grid-template-columns:1fr}.adventure-board:has(.spatial-workshop) .adventure-view{position:static}}
+@media print{.adventure-board .spatial-original-3d > .adventure-scene{position:static;inline-size:auto;block-size:auto;clip-path:none}}
+
+.spatial-original-3d .math-net{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+@media print{.spatial-original-3d .math-net{position:static;inline-size:auto;block-size:auto;clip-path:none}}
+.studio-preview:has(.spatial-workshop){min-width:0}
+.studio-preview .spatial-canvas{height:clamp(280px,30vw,380px)}
+.spatial-original-3d .studio-garden,.spatial-original-3d .studio-gadget{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+@media print{.spatial-original-3d .studio-garden,.spatial-original-3d .studio-gadget{position:static;inline-size:auto;block-size:auto;clip-path:none}.spatial-original-3d .studio-pixels{display:grid}}

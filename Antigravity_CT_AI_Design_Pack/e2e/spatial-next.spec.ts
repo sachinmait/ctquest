@@ -1,0 +1,47 @@
+import {test,expect} from '@playwright/test';
+import {ADVENTURES} from '../src/features/adventures/catalog';
+test('cube net folds, rotates, and retains correct assessment',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/#/maths/play/math-4-1-a');
+ await expect(page.getByRole('heading',{name:'Cube Net Workshop'})).toBeVisible();
+ await expect(page.locator('.spatial-canvas')).toBeVisible({timeout:15000});
+ await expect(page.getByRole('region',{name:'Before you play'})).toBeVisible();
+ const slider=page.locator('.net-fold-controls input');
+ await expect(slider).toHaveValue('0');
+ await page.locator('.spatial-stage').screenshot({path:info.outputPath('cube-flat.png')});
+ await page.getByRole('button',{name:'Fold into cube'}).click();
+ await expect(slider).toHaveValue('100',{timeout:5000});
+ await page.getByRole('button',{name:'Turn right'}).click();
+ await page.getByRole('button',{name:'Zoom in'}).click();
+ await page.locator('.spatial-stage').screenshot({path:info.outputPath('cube-folded.png')});
+ await page.getByRole('button',{name:'Sun',exact:true}).click();
+ await page.getByRole('button',{name:'Check my work'}).click();
+ await expect(page.getByText('Not quite yet. Let’s try another way.',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Bell',exact:true}).click();
+ await page.getByRole('button',{name:'Check my work'}).click();
+ await expect(page.getByText('Level cleared!',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'2D board'}).click();
+ await expect(page.locator('.math-net')).toBeVisible();
+ expect(errors).toEqual([]);
+});
+test('waterworks scene reflects actual choices and authentic pass/fail',async({page},info)=>{
+ const level=ADVENTURES.find(a=>a.id==='3-7')!.levels[0]!;
+ await page.goto('/#/explore/3-7');
+ await expect(page.locator('.spatial-canvas')).toBeVisible({timeout:15000});
+ await page.getByRole('button',{name:'Test my setup'}).click();
+ await expect(page.locator('.adventure-test h3')).toHaveText('Try another setup');
+ for(const [i,v] of level.example.entries())await page.locator('button[data-control="'+i+'"][data-option="'+v+'"]').click();
+ await page.getByRole('button',{name:'Test my setup'}).click();
+ await expect(page.locator('.adventure-test h3')).toHaveText('Level cleared');
+ await page.locator('.spatial-stage').screenshot({path:info.outputPath('waterworks.png')});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
+test('cube remains playable when WebGL cannot initialize',async({page})=>{
+ await page.addInitScript(()=>{const orig=HTMLCanvasElement.prototype.getContext;Object.defineProperty(HTMLCanvasElement.prototype,'getContext',{value:function(this:HTMLCanvasElement,type:string,...args:unknown[]){if(type.startsWith('webgl'))return null;return Reflect.apply(orig,this,[type,...args]);}});});
+ await page.goto('/#/maths/play/math-4-1-a');
+ await expect(page.getByText('3D is unavailable. Keep playing on the 2D board.')).toBeVisible();
+ await expect(page.locator('.math-net')).toBeVisible();
+ await page.getByRole('button',{name:'Bell',exact:true}).click();
+ await page.getByRole('button',{name:'Check my work'}).click();
+ await expect(page.getByText('Level cleared!',{exact:true})).toBeVisible();
+});

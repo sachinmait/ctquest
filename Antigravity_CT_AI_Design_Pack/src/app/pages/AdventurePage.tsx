@@ -1,3 +1,5 @@
+import {SpatialStage} from '@/features/spatial/SpatialStage';
+import {environmentModel,environmentAction} from '@/features/spatial/environment';
 import {TECH_GAMES,STATIONS} from '@/features/futuretech/content';
 import {TWAU_CHAPTERS} from '@/features/expedition/content';
 import {LearningIntro,LearningRecap,LearningRetry} from '@/features/learning/LearningGuide';
@@ -60,6 +62,7 @@ export function Room({spec,index,level,setIndex}:{spec:Adventure;index:number;le
  const {envelope,storageStatus,saveAdventure,setLastVisitedRoute}=useProgress();
  const key=recordKey(spec.id,index),draft=envelope.adventureDrafts?.[key]??defaultRecord(level);
  const [hint,setHint]=useState(0),[reset,setReset]=useState(false),[spatial,setSpatial]=useState(true);
+ const environment=environmentModel(level,draft.values,index);
  const data=draft.tested?level.run(draft.tested):null;
  const current=Boolean(draft.tested?.every((n,i)=>n===draft.values[i]));
  const feedback=data&&current&&!spec.creative?data.passed:null;
@@ -79,7 +82,7 @@ export function Room({spec,index,level,setIndex}:{spec:Adventure;index:number;le
    {hint>0&&<div className="game-hint"><Lightbulb size={20}/><div><strong>Hint {hint} of 5</strong><p>{hint===1?level.hint:hint===2?level.run(draft.values).detail:hint===3?`Start by checking “${level.controls[0]!.label}”. Compare the next control with the goal.`:hint===4?`One possible starting choice is ${level.controls[0]!.options[level.example[0]!]}. Test it and compare the result.`:spec.creative?'Try changing just one choice. Compare your old and new outcomes.':`One possible working setup: ${level.controls.map((c,i)=>c.label+': '+c.options[level.example[i]!]).join('; ')}. Try a fresh level afterwards.`}</p></div><button className="btn btn-secondary" disabled={hint===3&&!draft.tested&&!spec.creative} onClick={()=>setHint(h=>h===5?1:h+1)}>{hint===5?'Back to first hint':hint===3&&!draft.tested&&!spec.creative?'Test a setup first':'More help'}</button></div>}
    {level.context&&level.scene==='playground'&&<p className="adventure-context">{level.context}</p>}
    <div className={"adventure-board"+(level.model?.kind==='train'?' tech-train-board':'')}>
-    <div className="adventure-view"><div className="adventure-live-scene">{(level.scene==='pottery'||level.scene==='sky')&&typeof window!=='undefined'&&'WebGLRenderingContext' in window&&<><button className="btn btn-secondary" onClick={()=>setSpatial(v=>!v)}>{spatial?'Hide 3D model':'Show 3D model'}</button>{spatial&&<Suspense fallback={<p>Opening the 3D model…</p>}><Adventure3D scene={level.scene} values={draft.values}/></Suspense>}</>}<AdventureScene spec={spec} level={level} values={draft.values} index={index} onChange={change}/></div><div className="adventure-print-only"><p>{draft.tested?'Last tested setup':'Current untested setup'}</p><AdventureScene spec={spec} level={level} values={draft.tested??draft.values} index={index}/></div></div>
+    <div className="adventure-view"><div className="adventure-live-scene">{(level.scene==='pottery'||level.scene==='sky')&&typeof window!=='undefined'&&'WebGLRenderingContext' in window&&<><button className="btn btn-secondary" onClick={()=>setSpatial(v=>!v)}>{spatial?'Hide 3D model':'Show 3D model'}</button>{spatial&&<Suspense fallback={<p>Opening the 3D model…</p>}><Adventure3D scene={level.scene} values={draft.values}/></Suspense>}</>}{environment?<SpatialStage model={environment} onAction={id=>{const next=environmentAction(level,draft.values,id);if(next)change(...next);}}><AdventureScene spec={spec} level={level} values={draft.values} index={index} onChange={change}/></SpatialStage>:<AdventureScene spec={spec} level={level} values={draft.values} index={index} onChange={change}/>}</div><div className="adventure-print-only"><p>{draft.tested?'Last tested setup':'Current untested setup'}</p><AdventureScene spec={spec} level={level} values={draft.tested??draft.values} index={index}/></div></div>
     {level.model?.kind!=='train'&&<ControlPanel level={level} values={draft.values} onChange={change}/>}
    </div>
    <div className="adventure-actions no-print"><button className="btn btn-secondary" onClick={()=>setReset(!reset)} aria-expanded={reset}><RotateCcw size={18}/> Reset setup</button><button className="btn btn-primary adventure-run" onClick={run}><FlaskConical size={21}/> {spec.creative?'Test my design':level.model?.kind==='train'?'Train & test':'Test my setup'}<GameCelebration on={feedback===true}/></button></div>

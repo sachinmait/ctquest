@@ -88,7 +88,7 @@ export function cubeNet(labels:string[],which:number):Slots{
  const pos=[[1,1],[0,1],[2,1],[1,0],[1,2],[3,1]];
  const opposite=[5,2,1,4,3,0];
  const a=labels[opposite[which]!]!;
- return slots('Fold the net in your mind. Which face will be opposite '+labels[which]+'?','Imagine the centre face as the base. Fold its four neighbours upward, then close the last face.','Opposite cube faces never share an edge once the net is folded.',{kind:'net',faces:pos.map(([x,y],i)=>({x:x!,y:y!,name:labels[i]!}))},[field('Opposite face',labels)],[a]);
+ return slots('Inspect the net. Which face will be opposite '+labels[which]+'?','Imagine the centre face as the base. Fold its four neighbours upward, then close the last face.','Opposite cube faces never share an edge once the net is folded.',{kind:'net',faces:pos.map(([x,y],i)=>({x:x!,y:y!,name:labels[i]!}))},[field('Opposite face',labels)],[a]);
 }
 const dirs:Record<Move,[number,number]>={up:[-1,0],right:[0,1],down:[1,0],left:[0,-1]};
 export function moveTo(p:number,m:Move,size:number,blocked:number[]):number|null{

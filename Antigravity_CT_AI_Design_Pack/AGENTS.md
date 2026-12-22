@@ -32,3 +32,6 @@ Learner-facing experience is 3D-first wherever it adds meaningful interaction, w
 
 ## CT Quest 2.2 reading-first teaching panels (22 December 2026)
 Pre-game concept text, a compact worked illustration matched to the actual game, and written How to play instructions must be visible without expanding a disclosure. Do not display voice narration controls for instruction, explanations, hints or tours. Retain optional gameplay sound effects (default off), screen-reader semantics, and existing assessment logic. Worked examples use their own data, not game answer keys. Keep diagrams concise and local, and preserve task text in the game coach.
+
+## CT Quest 2.3 meaningful spatial workshops
+Default to interactive 3D for concepts involving spatial geometry, movement, measurement or physical systems when the model helps the child learn. Use the original task state and validated assessment; do not expose answer keys in models. A flat net must genuinely fold along connected edges. Keep clear 2D equivalents and keyboard-accessible controls, and prefer 2D for concepts that benefit from exact text, diagrams, reading or data comparisons. Audit the active experience catalogue and distinguish direct manipulation from visualisation-only scenes. New model coverage does not prove real-device usability; record actual test results.

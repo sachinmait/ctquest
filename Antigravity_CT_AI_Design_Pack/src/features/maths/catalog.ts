@@ -24,7 +24,7 @@ export function howTo(c:Challenge):string{
    code:'Turn the alphabet wheel until the letters line up with the shift in the challenge. Look up each letter and choose its matching letter. Check your message.',
    sequence:'Look at the numbers or shapes in order. Work out the rule and choose the missing parts.',
    cubes:'Look at the stacks from different directions. Use the 3D view or the top plan to count the cubes, then choose your answer.',
-   net:'Look at the six squares. Imagine folding the net into a cube, then choose the face that fits the question.',
+   net:'Move the fold slider or tap Fold into cube. Turn the cube to inspect its six faces. Choose the face opposite the named face. You can also use the flat net.',
    fraction:'Look at the equal parts of each whole. Fill the strips or compare their shaded lengths, then choose your answer.',
    measure:'Choose how many of each item you need. Watch the total change and compare it with the target.',
    chart:'Read the labels and the scale or key. Count or compare the groups, then choose your answer.',

@@ -19,7 +19,7 @@ describe('CT Quest 2.0 spatial game models',()=>{
  });
  for(const g of MATH_GAMES)for(const [index,c] of g.levels.entries()){const a=blank(c),model=mathModel(c,a);if(!model)continue;
   it(g.id+' level '+(index+1)+' uses legal actions only',()=>{
-   expect(model.objects.length).toBeGreaterThan(0);expect(model.objects.every(o=>[o.x,o.y,o.z,o.w,o.h,o.d].every(Number.isFinite))).toBe(true);
+   expect(model.objects.length+(model.net?.length??0)).toBeGreaterThan(0);expect(model.objects.every(o=>[o.x,o.y,o.z,o.w,o.h,o.d].every(Number.isFinite))).toBe(true);
    for(const action of [...new Set(model.objects.map(o=>o.action).filter(Boolean))]){
     const patch=mathAction(c,a,action!);expect(patch).not.toBeNull();
     if(c.kind==='path'&&patch?.moves){expect(moveTo(c.start,patch.moves[0]!,c.size,c.blocked)).not.toBeNull();expect(pathResult(c,patch.moves).visited.length).toBe(2);}

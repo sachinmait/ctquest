@@ -183,3 +183,7 @@ See [Teaching first update](CT-QUEST-TEACHING-FIRST.md) for the scoped learner e
 ## CT Quest 2.2 reading-first guidance (22 December 2026)
 
 See [Visual teaching update](CT-QUEST-VISUAL-TEACHING.md) for implementation, checks and scope. This update replaces optional learner voice narration with visible written guidance.
+
+## CT Quest 2.3 Spatial Workshops (22 December 2026)
+
+Hinged net folding, shared spatial camera controls, additional live models, a complete 229-experience audit, and focused browser tests. See [update](SPATIAL-NEXT-UPDATE.md) and [test report](SPATIAL-NEXT-TEST-REPORT.md) for exact coverage and limitations.
