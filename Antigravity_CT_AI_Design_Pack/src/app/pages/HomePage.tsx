@@ -3,7 +3,7 @@ import type {MathGrade} from '@/features/maths/types';
 import {collectionFrom} from '@/features/universe/collection';
 import {getPath,pathStats,trackGames,trackFromRoute} from '@/features/learningPath/path';
 import {Award,MapPin,Sparkles} from 'lucide-react';
-import heroArt from '@/assets/worlds/universe-hero.webp';
+import heroArt from '@/assets/explorer/crew.jpg';
 import {MathsWorldPicker} from '@/features/maths/MathsWorlds';
 import {getMathGame} from '@/features/maths/catalog';
 import {TECH_GAMES,levelCount as techLevelCount} from '@/features/adventures/catalog';
@@ -49,7 +49,7 @@ export function HomePage() {
           {resume&&<div className="meta-row"><Link className="btn btn-primary" to={envelope.lastVisitedRoute!}>Continue playing <ArrowRight size={18} /></Link></div>}
           <div className="quest-hero-guide"><CompanionAvatar companionId={mentor.id} size={46} expression={journey.cleared>0?'recognising':'explaining'} animated decorative /><p>{journey.cleared>0?'Welcome back! I’m '+mentor.name+'. Ready for another adventure?':'Hi! I’m '+mentor.name+'. Let’s explore together!'}</p></div>
         </div>
-        <div className="quest-hero-art"><img src={heroArt} alt="" width={1440} height={960} fetchPriority="high"/></div>
+        <div className="quest-hero-art"><img src={heroArt} alt="" width={1000} height={600} fetchPriority="high"/></div>
       </section>
       <section className="home-world-showcase" aria-labelledby="home-island-heading">
         <div className="home-island-banner"><h2 id="home-island-heading" tabIndex={-1}><MapPin size={22} aria-hidden="true"/> Explore your world</h2><span>{journey.completed} of {journey.total} games cleared</span></div>

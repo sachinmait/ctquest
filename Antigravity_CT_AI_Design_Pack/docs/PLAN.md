@@ -480,3 +480,9 @@ User requested live 3D on the homepage. The homepage map now defaults to 3D on s
 - Local lazy glTF loading, continuous orbit, zoom, accessible destination buttons, actual geometry raycasting, ambient motion opt-out and failure fallback.
 - Full-width homepage world and compact mentor banner, preserve existing learning trail and game navigation.
 - Gate: asset geometry/route validation, typecheck/lint/build/unit checks; developer-run browser/mobile acceptance still required if browser environment is unavailable.
+
+## Explorer chapter
+- Add optional walk mode with a local terrain graph and articulated player, four original 3D mentors, three outfit palettes and accessible direction/route controls.
+- Mentor encounters recommend actual grade-specific uncleared games and offer authored thinking tips. Keep Map and Explore in 3D modes, all existing routes and progress; no incentives for visiting.
+- Upgrade grade and track covers and the shared cast artwork using original rendered 3D assets.
+- Gate: route geometry, actor geometry, existing content identity, unit/DOM/build checks; real browser/hardware acceptance remains mandatory before publication.

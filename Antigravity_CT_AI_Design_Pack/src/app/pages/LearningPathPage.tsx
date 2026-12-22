@@ -1,3 +1,4 @@
+import {TRACK_ART} from '@/features/universe/explorerArt';
 import {WorldMap} from '@/features/universe/WorldMap';
 import {GameArtwork} from '@/features/universe/GameArtwork';
 import {ArrowRight,Check,ChevronDown,Compass,Globe,MapPin,Palette,Rocket,Route,Calculator,Bot,Flag} from 'lucide-react';
@@ -36,7 +37,7 @@ export function LearningPathPage(){
   <section aria-labelledby="path-tracks-title" className="stack-md">
    <h2 id="path-tracks-title">Choose a trail</h2>
    <WorldMap grade={grade} selected={selected} onSelect={id=>change(grade,id)} finished={tracks.filter(t=>{const s=pathStats(trackGames(t),envelope);return s.total>0&&s.completed===s.total;}).map(t=>t.id)}/>
-   <div className="path-track-grid" role="group" aria-label="Learning trails">{TRACKS.map(t=>{const s=pathStats(trackGames(tracks.find(x=>x.id===t.id)!),envelope);const Icon=icons[t.id];return <button type="button" key={t.id} className={'path-track-card path-track-'+t.id} aria-pressed={selected===t.id} onClick={()=>change(grade,t.id)}><span className="path-track-icon"><Icon size={28} aria-hidden="true"/></span><strong>{t.title}</strong><span className="path-track-description">{t.description}</span><small>{s.completed}/{s.total} games cleared</small><progress max={s.total} value={s.completed} aria-label={t.title+' progress'}/></button>;})}</div>
+   <div className="path-track-grid" role="group" aria-label="Learning trails">{TRACKS.map(t=>{const s=pathStats(trackGames(tracks.find(x=>x.id===t.id)!),envelope);const Icon=icons[t.id];return <button type="button" key={t.id} className={'path-track-card path-track-'+t.id} aria-pressed={selected===t.id} onClick={()=>change(grade,t.id)}><span className="path-track-photo"><img src={TRACK_ART[grade][t.id]} alt="" width={768} height={512}/><span className="path-track-icon"><Icon size={28} aria-hidden="true"/></span></span><strong>{t.title}</strong><span className="path-track-description">{t.description}</span><small>{s.completed}/{s.total} games cleared</small><progress max={s.total} value={s.completed} aria-label={t.title+' progress'}/></button>;})}</div>
   </section>
   <section className="path-next" aria-labelledby="path-next-title">
    <div className="path-next-icon">{next?<Compass size={32} aria-hidden="true"/>:<Check size={32} aria-hidden="true"/>}</div>

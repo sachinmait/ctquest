@@ -1,7 +1,7 @@
 import rawCurriculum from '@content/curriculum-map.json';
-import grade3Art from '@/assets/worlds/world-0.webp';
-import grade4Art from '@/assets/worlds/world-1.webp';
-import grade5Art from '@/assets/worlds/world-2.webp';
+import grade3Art from '@/assets/explorer/tech-3.jpg';
+import grade4Art from '@/assets/explorer/tech-4.jpg';
+import grade5Art from '@/assets/explorer/tech-5.jpg';
 import grade6Art from '@/assets/worlds/world-3.webp';
 import type {
   CurriculumManifest,
@@ -32,7 +32,7 @@ export const GRADE_WORLD_META: Record<GradeNumber, GradeWorldMeta> = {
     tagline: 'Patterns, everyday algorithms, nature cycles, sensors, and digital kindness.',
     coverSrc: grade3Art,
     coverAlt:
-      'Illustrated school garden with stepping-stone arrow grid, terracotta sapling pot, butterfly, leaves, and monsoon cloud.',
+      '3D robot observatory with colourful machinery and a curious myna guide.',
     landmarks: ['Garden Trail', 'Sorting Workshop', 'Sensor Studio', 'Kindness Pavilion'],
     ratioLabel: '80% hands-on offline · 20% digital',
   },
@@ -42,7 +42,7 @@ export const GRADE_WORLD_META: Record<GradeNumber, GradeWorldMeta> = {
     tagline: 'Repeat loops, If-Then-Else rules, binary codes, pixel postcards, and spotting fakes.',
     coverSrc: grade4Art,
     coverAlt:
-      'Illustrated courtyard with geometric rangoli, traffic crossing signal, 4-by-4 pixel mosaic lantern, and loop block tile.',
+      '3D code workshop with colourful blocks, a robot, and a myna guide.',
     landmarks: ['Code Crossing', 'Pixel Studio', 'Rule & Example Lab', 'Detective Gallery'],
     ratioLabel: '80% hands-on offline · 20% digital',
   },
@@ -52,7 +52,7 @@ export const GRADE_WORLD_META: Record<GradeNumber, GradeWorldMeta> = {
     tagline: 'System simulations, messy school audits, real browser-local classifiers, and fairness.',
     coverSrc: grade5Art,
     coverAlt:
-      'Illustrated science station with bar chart board, drip-irrigation tank and potted plant, moisture dial, and fruit specimen tray.',
+      '3D AI discovery lab with a robot, observation instruments and a myna guide.',
     landmarks: ['Water & Ecosystem Lab', 'Data Audit Desk', 'Local Classifier Lab', 'Fairness Studio'],
     ratioLabel: '50% hands-on offline · 50% digital',
   },

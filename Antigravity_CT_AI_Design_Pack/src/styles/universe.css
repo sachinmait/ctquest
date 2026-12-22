@@ -226,3 +226,64 @@
  }
 }
 @media screen and (max-width:530px){.atlas-poster .atlas-pin{max-width:38%}}
+
+/* Explorer chapter: art from the same original 3D sets, and a playable camera. */
+.maths-world-art {position:relative;overflow:hidden;aspect-ratio:16/9;}
+.maths-world-art img.maths-world-cover {opacity:1;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 56%;}
+.maths-world-art .maths-grade-icon {position:absolute;z-index:1;background:#fff;color:#173d37;}
+.product-world h3 {font-family:var(--font-heading);font-weight:700;}
+.mentor-avatar-wrap img {object-fit:cover;border-radius:50%;}
+.home-discovery-grid>a::before {background-image:url('../assets/explorer/twau-3.jpg');background-size:cover;background-position:center 48%;height:130px;}
+.home-discovery-grid>a.expedition-home::before {background-image:url('../assets/explorer/challenges-5.jpg');background-position:center 48%;}
+.home-discovery-grid>a.studio-home-banner::before {background-image:url('../assets/explorer/challenges-4.jpg');background-position:center 48%;}
+.home-discovery-grid>a {padding-top:144px;}
+.path-track-photo {display:block;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:16/9;width:100%;}
+.path-track-photo img {display:block;width:100%;height:100%;object-fit:cover;}
+.path-track-photo .path-track-icon {position:absolute;left:8px;bottom:8px;background:#fff;}
+.walk-mode-button[aria-pressed=true] {box-shadow:inset 0 0 0 2px #ffdd82;}
+.walk-world {color:#183c40;min-width:0;}
+.walk-viewport {background:#75c5db;}
+.walk-viewport canvas {cursor:pointer;}
+.walk-hud {position:absolute;inset:10px 10px auto;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none;flex-wrap:wrap;}
+.walk-hud>span {display:flex;align-items:center;gap:6px;border-radius:14px;background:#143c4bed;color:white;padding:8px 12px;font-weight:800;font-size:.86rem;}
+.walk-hud .btn {pointer-events:auto;background:white;color:#143c4b;font-size:.8rem;min-height:44px;}
+.walk-controls {display:grid;gap:14px;padding:14px;background:#f6fbfc;border-top:1px solid #cde4e6;}
+.walk-control-panel {display:flex;align-items:center;gap:16px;min-width:0;}
+.walk-dpad {display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px;flex:none;}
+.walk-dpad button {border:1px solid #b3d1d6;border-radius:13px;background:white;color:#23565f;display:grid;place-items:center;box-shadow:0 3px 0 #b3d1d6;cursor:pointer;min-width:44px;min-height:44px;}
+.walk-dpad button:active {transform:translateY(2px);box-shadow:0 1px 0 #b3d1d6;}
+.walk-up {grid-column:2;grid-row:1}.walk-left {grid-column:1;grid-row:2}.walk-down {grid-column:2;grid-row:2}.walk-right {grid-column:3;grid-row:2}
+.walk-instructions {flex:1;min-width:0;}
+.walk-instructions strong {font-size:1rem;}
+.walk-instructions p {font-size:.86rem;line-height:1.4;margin:4px 0 8px;color:#355c62;}
+.walk-mini-actions,.walk-mentor-actions {display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.walk-mini-actions .btn,.walk-mentor-actions .btn {min-height:44px;padding:6px 12px;font-size:.85rem;}
+.walk-outfits {display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
+.walk-outfits strong {font-size:.88rem;}
+.walk-outfits button {display:flex;align-items:center;gap:6px;min-height:44px;background:white;border:1px solid #b3d1d6;color:#23565f;padding:6px 9px;border-radius:12px;font-size:.83rem;font-weight:700;cursor:pointer;}
+.walk-outfits button[aria-pressed=true] {border:2px solid #166c69;background:#e0f3ec;}
+.walk-outfits button span {width:20px;height:20px;border:4px solid;border-radius:50%;}
+.walk-destinations {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.walk-destinations button {display:flex;flex-direction:column;gap:5px;align-items:flex-start;border:1px solid #bed7db;border-radius:13px;overflow:hidden;background:white;color:#244e54;padding:0 0 9px;font:inherit;text-align:left;cursor:pointer;min-width:0;}
+.walk-destinations button[aria-pressed=true] {border:2px solid #21776d;background:#e7faf0;}
+.walk-destinations img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;}
+.walk-destinations span {display:flex;align-items:center;gap:4px;font-size:.8rem;font-weight:800;padding:0 7px;}
+.walk-destinations small {font-size:.72rem;padding:0 7px;color:#3e6367;}
+.walk-destinations svg {flex:none;}
+.walk-mentor {background:white;border:2px solid #b5dacf;border-radius:20px;padding:14px;display:flex;align-items:flex-start;gap:12px;box-shadow:0 4px 0 #d9ece5;}
+.walk-mentor-copy {flex:1;min-width:0;}
+.walk-mentor h3 {margin:0 0 5px;color:#175851;font-size:1.13rem;}
+.walk-mentor p {margin:4px 0 9px;line-height:1.45;}
+.walk-mentor .walk-next-label {font-size:.84rem;color:#35595c;}
+.walk-world button:disabled {opacity:.55;cursor:not-allowed;}
+.walk-world button:focus-visible,.walk-world a:focus-visible {outline:3px solid #8053b8;outline-offset:3px;}
+@media(max-width:1150px){.walk-destinations{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:580px){.walk-controls{padding:10px;gap:10px}.walk-control-panel{gap:10px;align-items:flex-start;flex-wrap:wrap}.walk-instructions{flex-basis:145px}.walk-dpad{grid-template-columns:repeat(3,44px)}.walk-mentor{padding:10px;gap:8px}.walk-mentor .mentor-avatar-wrap{max-width:49px;max-height:49px}.walk-mentor .mentor-avatar-wrap img{max-width:49px;max-height:49px}.walk-hud>span{font-size:.75rem}.walk-hud .btn{font-size:.73rem;padding:6px 8px;}.walk-mentor-actions .btn{max-width:100%;white-space:normal;}}
+@media(prefers-reduced-motion:reduce){.walk-world *{transition:none!important;animation:none!important;}}
+@media screen and (min-width:681px){
+ .universe-home-live .welcome-banner{grid-template-columns:minmax(0,1fr) minmax(230px,.58fr)}
+ .universe-home-live .welcome-banner .quest-hero-art img{object-fit:contain;background:#bfdada;object-position:center}
+}
+@media screen and (max-width:680px){
+ .universe-home-live .welcome-banner .quest-hero-art img{object-position:50% center}
+}

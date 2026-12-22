@@ -1,5 +1,10 @@
 # CT Quest — Changelog
 
+## Explorer chapter (22 December 2026)
+- Playable original explorer with three outfit colour choices, graph-constrained movement, camera follow, overview, directional/tap controls, mentor encounters and real game links.
+- New original twelve world cards, crew and four mentor portraits; repaired nature bridge entrances.
+- No new dependencies, content deletion, progress schema change or backend. See EXPLORER-UPDATE.md and EXPLORER-TEST-REPORT.md.
+
 ## Living Atlas (22 December 2026)
 - Replaced the run-time primitive island with original grade-specific Blender/glTF models, four connected subject islands, a compass hub, water animation, kinetic landmarks and matching offline-rendered maps.
 - Full-width homepage map, smooth pointer orbit, zoom, clickable terrain and accessible markers, pause motion and reduced-motion/offscreen handling.

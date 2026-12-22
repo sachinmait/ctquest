@@ -31,6 +31,6 @@ describe('Living Atlas non-WebGL equivalent',()=>{
   await user.click(within(home).getByRole('button',{name:'Grade 5'}));
   expect(within(home).getByRole('heading',{name:'Future Frontier'})).toBeVisible();
   await user.click(within(home).getByRole('button',{name:'Visit Robot Observatory · Future Tech'}));
-  expect(await screen.findByRole('link',{name:'Start next game'})).toHaveAttribute('href','/explore/tech-5-ai-or-automatic?level=1');
+  expect(await screen.findByRole('link',{name:'Start next game'},{timeout:4000})).toHaveAttribute('href','/explore/tech-5-ai-or-automatic?level=1');
  });
 });

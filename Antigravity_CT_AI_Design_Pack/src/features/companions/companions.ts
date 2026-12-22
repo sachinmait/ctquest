@@ -1,7 +1,7 @@
-import binniSvg from '@/assets/companions/binni.svg';
-import kikoSvg from '@/assets/companions/kiko.svg';
-import nilaSvg from '@/assets/companions/nila.svg';
-import taraSvg from '@/assets/companions/tara.svg';
+import binniPortrait from '@/assets/explorer/binni-portrait.jpg';
+import kikoPortrait from '@/assets/explorer/kiko-portrait.jpg';
+import nilaPortrait from '@/assets/explorer/nila-portrait.jpg';
+import taraPortrait from '@/assets/explorer/tara-portrait.jpg';
 
 export type CompanionId = 'tara' | 'binni' | 'kiko' | 'nila';
 
@@ -44,8 +44,8 @@ export const COMPANIONS: Record<CompanionId, CompanionProfile> = {
     pedagogicalRole: 'concept',
     role: 'Introduces concepts through familiar situations, observations and questions.',
     responsibility: 'Discover and Understand stages: activates prior knowledge and explains core ideas simply.',
-    avatarSrc: taraSvg,
-    avatarAlt: 'Tara, the Concept Mentor myna with a golden beak, indigo wings and an explorer satchel.',
+    avatarSrc: taraPortrait,
+    avatarAlt: 'Tara, the Concept Mentor myna with a golden beak, dark wings and yellow eye patches.',
     homeGreeting: 'Choose a grade below to begin. Before you test an idea, look closely at the situation and make a prediction.',
     missionTip: 'Read the example carefully and predict what will happen before running your steps.',
     accentColor: '#174EA6',
@@ -59,7 +59,7 @@ export const COMPANIONS: Record<CompanionId, CompanionProfile> = {
     pedagogicalRole: 'activity',
     role: 'Demonstrates worked examples, gives clear instructions and guides practical experiments.',
     responsibility: 'Watch and Learn and Guided Practice stages: models each step before you try it yourself.',
-    avatarSrc: binniSvg,
+    avatarSrc: binniPortrait,
     avatarAlt: 'Binni, the Activity Mentor elephant holding a green field notebook.',
     homeGreeting: 'Every task can be broken into smaller steps. Choose a grade below to watch a worked example and practice.',
     missionTip: 'Watch how each step works in the worked example, then apply the same method one step at a time.',
@@ -74,7 +74,7 @@ export const COMPANIONS: Record<CompanionId, CompanionProfile> = {
     pedagogicalRole: 'problem-solving',
     role: 'Provides progressive hints, helps locate mistakes and builds debugging habits.',
     responsibility: 'Independent Challenge and Remediation stages: guides you calmly when an answer does not work as expected.',
-    avatarSrc: kikoSvg,
+    avatarSrc: kikoPortrait,
     avatarAlt: 'Kiko, the Problem-Solving Mentor turtle with a mint shell and a coral scarf.',
     homeGreeting: 'Take your time. Test your solution, inspect any mistake calmly and use Need Help if you get stuck.',
     missionTip: 'When a result looks unexpected, trace one step backwards to find where the rule changed.',
@@ -89,8 +89,8 @@ export const COMPANIONS: Record<CompanionId, CompanionProfile> = {
     pedagogicalRole: 'reflection',
     role: 'Encourages clear reasoning, evaluates understanding and introduces responsible technology practices.',
     responsibility: 'Reflect, Create and Progress stages: checks evidence, ethics and readiness for the next topic.',
-    avatarSrc: nilaSvg,
-    avatarAlt: 'Nila, the Reflection Mentor firefly with a warm lantern glow and a small lens.',
+    avatarSrc: nilaPortrait,
+    avatarAlt: 'Nila, the Reflection Mentor firefly with a golden body, wings and a small lens.',
     homeGreeting: 'Good investigators check their evidence, explain their reasoning and think about how technology affects people.',
     missionTip: 'Check who or what might be missing from your test cases before trusting a result.',
     accentColor: '#006A70',

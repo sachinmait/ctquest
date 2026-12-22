@@ -132,3 +132,6 @@ See [HOMEPAGE-3D-TEST-REPORT.md](HOMEPAGE-3D-TEST-REPORT.md) for observed releas
 
 ## Living Atlas
 See [LIVING-ATLAS-TEST-REPORT.md](LIVING-ATLAS-TEST-REPORT.md) for model decode, raycast, projected poster alignment, 631 unit/regression tests, typecheck, lint, static build, actual asset sizes and limitations. Live browser acceptance remains outstanding.
+
+## Explorer chapter follow-up (22 December 2026)
+639/639 Vitest checks passed, TypeScript, lint, curriculum, static build, atlas/actor decoding and 936 walking ground intersections passed. All prior content paths preserved. Playwright execution blocked by missing Chromium executable; real browser acceptance has not passed and remains necessary. See EXPLORER-TEST-REPORT.md for precise scope and local test instructions.

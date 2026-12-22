@@ -253,7 +253,7 @@ class World:
             xx=x-.98+j*.5;yy=y-.42+.11*sin(j)
             self.ell(xx,yy,z+.23,(.19,.17,.025),'leaf')
             self.ball(xx,yy,z+.28,.075,'pink')
-        for xx,yy,s in [(-2.21,.95,1.17),(-1.38,1.44,.9),(.24,1.5,1.13),(1.55,1.25,.89),(2.32,.4,.76)]:
+        for xx,yy,s in [(-2.21,.95,1.17),(-1.38,1.44,.9),(.24,1.5,1.13),(-2.42,.18,.89),(2.32,.4,.76)]:
             self.tree(x+xx,y+yy,z,s,pine=g==4 and xx<0)
         if g==3:
             self.house(x+1.55,y-.2,z,.73,'leaf')
@@ -405,6 +405,9 @@ class World:
                 else:self.flowers(xx,yy,.22,2)
             # Flanking lanterns on every island entrance.
             v=Vector((x,y)).normalized();p=Vector((x,y))-v*2.39;perp=Vector((-v.y,v.x))
+            for k in range(3):
+                q=Vector((x,y))-v*(2.19-k*.14)
+                self.ell(q.x,q.y,.222,(.15,.13,.023),'cream')
             for side in (-1,1):
                 q=p+perp*.75*side
                 self.cyl(q.x,q.y,.54,.07,.64,'wood');self.ball(q.x,q.y,.91,.13,'yellow')
@@ -438,7 +441,7 @@ class World:
                 self.ell(x+j*.36,y+.08*sin(j),-.63,(.26,.08,.025),'foam')
         self.grade_details()
         self.export()
-    def export(self):
+    def export(self,dest=None):
         bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
         mats={}
         for key,val in self.colors.items():
@@ -459,8 +462,9 @@ class World:
             obj=bpy.data.objects.new(group+'_'+mat,mesh);bpy.context.collection.objects.link(obj)
             if group in groups:obj.parent=groups[group]
             mesh.calc_loop_triangles();tris+=len(mesh.loop_triangles)
-        path=out/f'world-{self.g}.glb'
+        path=dest or out/f'world-{self.g}.glb'
         bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',export_materials='EXPORT',export_animations=False,export_yup=True,export_apply=True)
         print(f'ATLAS grade {self.g}: {tris} triangles, {len(self.b)} material batches, {path.stat().st_size} bytes',flush=True)
 
-for grade in grades:World(grade).build()
+if __name__=="__main__":
+    for grade in grades:World(grade).build()

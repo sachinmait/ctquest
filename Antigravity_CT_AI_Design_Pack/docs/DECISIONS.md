@@ -116,3 +116,6 @@ User requested live 3D on the homepage. The homepage map now defaults to 3D on s
 
 ## Living Atlas (22 December 2026)
 The learner requested higher-quality 3D worlds and modern tooling. Author original Blender/glTF assets and matching rendered poster maps rather than changing renderer or introducing a remote editor or service. Current scope is a modelled interactive navigation world, not a fully navigable third-person game. Maintain existing curriculum, route and storage schema. The previously requested 3D homepage remains the explicit exception to the historic 2D-first homepage guideline. Performance and real browser checks are reported separately from asset validation.
+
+## Explorer chapter
+Walk on safe pre-authored links joining the hub, four bridges and four arrival points instead of adding a physics engine or free-roam collision map. User-initiated routing, individual direction buttons and a whole-map camera complement a close follow camera. Keep 2D and ordinary 3D navigation; no progress credit for movement. New dialogue is deterministic and grade appropriate. Existing user progress schema, package lock, learner games, curriculum and all assessment rules are unchanged. Outfit and position are transient. See EXPLORER-UPDATE.md.

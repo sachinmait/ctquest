@@ -69,3 +69,9 @@ Reuses existing locally bundled original world art and mentor illustrations; gam
 - `src/assets/atlas/world-{3,4,5}.glb`: original procedural authored scenes exported using Blender; no third-party artwork, textures, remote files or logos.
 - `src/assets/atlas/poster-{3,4,5}.jpg`: original offline renders of these scenes from the matching default camera, generated in Blender Cycles. `poster-markers.json` records projected positions for the accessible equivalent.
 - Authoring and validation source: `tools/worlds/build_atlas.py`, `render_atlas.py`, `validate-atlas.mjs`. All part of the CT Quest project.
+
+## Explorer chapter (22 December 2026)
+- `src/assets/explorer/{explorer,binni,tara,kiko,nila}.glb`: five original low-poly Blender models. Explorer includes separate hip/shoulder pivots, tintable outfit materials and local procedural animation; guide geometry is original, with names matching the established mentor cast.
+- `src/assets/explorer/{maths,tech,twau,challenges}-{3,4,5}.jpg`: twelve original 768×512 local offline renders using matching grade-specific models; decorative card art.
+- `src/assets/explorer/{binni,tara,kiko,nila}-portrait.jpg`: four original 384×384 portrait renders; `crew.jpg`: 1000×600 cast render. New images are standalone local assets, not copied from another game or textbook.
+- `src/assets/explorer/walk-heights.json`: original route height measurements derived by raycasting the actual local atlas meshes. The three existing atlas GLBs, posters and marker positions were regenerated after clearing the nature entrance. See tools/worlds/build_explorers.py, render_explorer_art.py, validate-explorers.mjs and validate-walk.mjs.

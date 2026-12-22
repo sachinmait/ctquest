@@ -70,3 +70,6 @@ Source curriculum controls weekly scope and required outcomes; this package prov
 
 ### TWAU Adventure Lab (Grades 3–4)
 Open **Explore** for 22 chapter-linked adventures (66 levels) and four open studios. Existing 64 arcade games (192 levels), 8 Make Lab projects and the original notebooks remain accessible. Every new activity includes an in-app editable prediction/test/observation note and offline extension; tests use simplified teaching models, not real-world measurements. Saved records appear in My work and JSON backup. See [TWAU Adventure Lab](docs/TWAU-ADVENTURE-LAB.md) for content mapping, implementation and limitations.
+
+### Explorer chapter
+Choose **Walk with explorer** from the grade world's map on Play or My learning path. Explore safe connected paths, meet the four guides, get a thinking tip and enter the next real game. Original rendered covers and the new crew share the same local 3D artwork. Map and orbiting 3D remain available. No new server, dependency or progress schema. See [Explorer update](docs/EXPLORER-UPDATE.md) and [verification](docs/EXPLORER-TEST-REPORT.md).

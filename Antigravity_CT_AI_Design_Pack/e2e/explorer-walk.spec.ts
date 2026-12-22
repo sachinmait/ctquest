@@ -1,0 +1,36 @@
+import {test,expect} from '@playwright/test';
+test('explorer walks to real mentors and opens grade-specific games',async({page})=>{
+ const errors:string[]=[],external:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',r=>{if(!r.request().url().startsWith('http://127.0.0.1:4173')){external.push(r.request().url());return r.abort();}return r.continue();});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/#/learning-path?grade=5&world=tech');
+ await page.getByRole('button',{name:'Walk with explorer'}).click();
+ const walk=page.getByTestId('walk-world');
+ await expect(walk.getByTestId('walk-canvas')).toHaveAttribute('data-ready','true',{timeout:30000});
+ await walk.getByRole('button',{name:'Cosmic'}).click();
+ await expect(walk.getByRole('button',{name:'Cosmic'})).toHaveAttribute('aria-pressed','true');
+ await walk.getByRole('button',{name:'See whole island'}).click();
+ await walk.getByRole('button',{name:'Walk to Robot Observatory'}).click();
+ await expect(walk.getByRole('heading',{name:'Tara · Robot Observatory'})).toBeVisible();
+ await walk.getByRole('button',{name:'Ask for a tip'}).click();
+ await expect(walk.getByText(/An AI can learn from examples/)).toBeVisible();
+ await walk.getByRole('button',{name:'Walk to Puzzle Plaza'}).click();
+ await expect(walk.getByRole('heading',{name:'Binni · Puzzle Plaza'})).toBeVisible();
+ await walk.getByRole('button',{name:'Walk to Nature Reserve'}).click();
+ await expect(walk.getByRole('heading',{name:'Nila · Nature Reserve'})).toBeVisible();
+ await walk.getByRole('button',{name:'Walk to Mission Workshop'}).click();
+ await expect(walk.getByRole('heading',{name:'Kiko · Mission Workshop'})).toBeVisible();
+ await walk.getByRole('button',{name:'Walk to Robot Observatory'}).click();
+ await expect(walk.getByRole('link',{name:'Play game'})).toHaveAttribute('href','/explore/tech-5-ai-or-automatic?level=1');
+ await page.setViewportSize({width:320,height:780});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await walk.getByRole('link',{name:'Play game'}).click();await expect(page).toHaveURL(/tech-5-ai-or-automatic/);
+ expect(external).toEqual([]);expect(errors).toEqual([]);
+});
+test('explorer asset failure preserves static map and route access',async({page})=>{
+ await page.route('**/explorer-*.glb',r=>r.abort());
+ await page.goto('/#/learning-path?grade=3&world=maths');
+ await page.getByRole('button',{name:'Walk with explorer'}).click();
+ await expect(page.getByText(/3D is unavailable/)).toBeVisible({timeout:30000});
+ await page.getByRole('button',{name:'Visit Puzzle Plaza · Maths Quest'}).click();
+ await expect(page.getByRole('link',{name:'Start next game'})).toBeVisible();
+});
