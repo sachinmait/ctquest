@@ -161,7 +161,7 @@ export function CapstoneTask({
             }`}
           >
             {checkRecord.status === 'review-pending'
-              ? 'Criteria Met · Teacher Review Pending'
+              ? 'Criteria met · creation saved'
               : 'Needs More Evidence'}
           </span>
         )}

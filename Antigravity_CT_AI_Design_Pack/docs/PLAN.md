@@ -486,3 +486,6 @@ User requested live 3D on the homepage. The homepage map now defaults to 3D on s
 - Mentor encounters recommend actual grade-specific uncleared games and offer authored thinking tips. Keep Map and Explore in 3D modes, all existing routes and progress; no incentives for visiting.
 - Upgrade grade and track covers and the shared cast artwork using original rendered 3D assets.
 - Gate: route geometry, actor geometry, existing content identity, unit/DOM/build checks; real browser/hardware acceptance remains mandatory before publication.
+
+## CT Quest 2.0
+Approved learner-first release: single 3D homepage with navigation only inside, choice of learning path or free walking, first spatial conversion wave, existing game players integrated into worlds, simple instructions and no mandatory field notes/teacher interface. Follow-on work: additional landscape-native puzzles, expanding accurate spatial mechanics, physical-device testing, accessibility and pilot.

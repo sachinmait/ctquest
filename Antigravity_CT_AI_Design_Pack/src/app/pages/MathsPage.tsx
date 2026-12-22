@@ -1,7 +1,7 @@
 import {GameArtwork} from '@/features/universe/GameArtwork';
 import {useState,useEffect} from 'react';
 import {Link,useParams,useSearchParams} from 'react-router-dom';
-import {ArrowLeft,ArrowRight,Calculator,CheckCircle2,Grid3x3,Shapes,Route,Layers,ChartColumn,Compass,RotateCcw,Lightbulb,Hash,Scale,Clock,Flag,BookOpen} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Calculator,CheckCircle2,Grid3x3,Shapes,Route,Layers,ChartColumn,Compass,RotateCcw,Lightbulb,Hash,Scale,Clock,Flag} from 'lucide-react';
 import {useProgress} from '@/features/progress/ProgressContext';
 import {GameCoach,GameCelebration,SoundToggle} from '@/features/arcade/delight/GameDelight';
 import {gameSound} from '@/features/audio/gameSounds';
@@ -34,13 +34,13 @@ function MathsGallery({grade}:{grade:MathGrade}){
  return <Link className="maths-game-card" key={g.id} to={'/maths/play/'+g.id}><GameArtwork id={g.id}/><div><h3>{g.title}</h3><p>{g.discover}</p><span className="maths-card-meta">{cleared}/3 levels {cleared===3?<CheckCircle2 size={20}/>:<ArrowRight size={20}/>}</span></div></Link>;
  })}</div></section>)}</div>;
 }
-function MathsPlayer({game}:{game:MathGame}){
+export function MathsPlayer({game,embedded=false}:{game:MathGame;embedded?:boolean}){
  const {envelope,setLastVisitedRoute}=useProgress();const [params,setParams]=useSearchParams();
- const completed=envelope.mathProgress?.[game.id]??[];const requested=Number(params.get('level'));const [initial]=useState(()=>Math.max(0,[1,2,3].findIndex(x=>!completed.includes(x))));const index=Number.isInteger(requested)&&requested>=1&&requested<=3?requested-1:initial;
+ const completed=envelope.mathProgress?.[game.id]??[];const requested=Number(params.get('level'));const [initial]=useState(()=>Math.max(0,[1,2,3].findIndex(x=>!completed.includes(x))));const [localIndex,setLocalIndex]=useState(initial);const index=embedded?localIndex:Number.isInteger(requested)&&requested>=1&&requested<=3?requested-1:initial;const selectLevel=(n:number)=>embedded?setLocalIndex(n):setParams({level:String(n+1)});
  useEffect(()=>{setLastVisitedRoute('/maths/play/'+game.id+'?level='+(index+1));},[game.id,index,setLastVisitedRoute]);
  return <div className="stack-lg maths-player" data-grade={game.grade}><div className="arcade-top"><Link className="btn btn-secondary" to={'/maths/grade/'+game.grade}><ArrowLeft size={18}/> Grade {game.grade} Maths</Link><SoundToggle/></div><section className="maths-header"><div><h1>{game.title}</h1><p>{chapterLabel(game.grade,game.chapter)} · {completed.length}/3 levels cleared</p></div><ChallengeIcon c={game.levels[index]!}/></section>
- <LearningIntro id={game.id} compact/><div className="meta-row" role="group" aria-label="Choose level">{game.levels.map((_,i)=><button key={i} type="button" className="btn btn-secondary" aria-pressed={i===index} onClick={()=>setParams({level:String(i+1)})}>{completed.includes(i+1)?<CheckCircle2 size={18}/>:<Flag size={18}/>} Level {i+1}</button>)}</div>
- <MathsRound key={game.id+'-'+index} game={game} index={index} onNext={()=>setParams({level:String(index+2)})}/>
+ <LearningIntro id={game.id} instruction={howTo(game.levels[index]!)+" "+game.levels[index]!.goal}/><div className="meta-row" role="group" aria-label="Choose level">{game.levels.map((_,i)=><button key={i} type="button" className="btn btn-secondary" aria-pressed={i===index} onClick={()=>selectLevel(i)}>{completed.includes(i+1)?<CheckCircle2 size={18}/>:<Flag size={18}/>} Level {i+1}</button>)}</div>
+ <MathsRound key={game.id+'-'+index} game={game} index={index} onNext={()=>selectLevel(index+1)}/>
  </div>;
 }
 function MathsRound({game,index,onNext}:{game:MathGame;index:number;onNext:()=>void}){
@@ -54,8 +54,4 @@ function MathsRound({game,index,onNext}:{game:MathGame;index:number;onNext:()=>v
  {help&&<LearningRetry hint={c.hint}/>}
  {feedback!==null&&<div className="math-feedback" data-passed={feedback} role="status"><GameCelebration on={feedback}/><div><strong>{feedback?'Level cleared!':'Not quite yet. Let’s try another way.'}</strong><p>{feedback?c.why:c.hint}</p></div>{feedback&&(index<2?<button className="btn btn-primary" onClick={onNext}>Next level <ArrowRight size={18}/></button>:<Link className="btn btn-primary" to={'/maths/grade/'+game.grade}>More quests <ArrowRight size={18}/></Link>)}</div>}
  </section>{(feedback===true||(envelope.mathProgress?.[game.id]?.length??0)>0)&&<LearningRecap id={game.id}/>}</>;
-}
-export function MathsTeacherPage(){
- const [grade,setGrade]=useState<MathGrade>(3);
- return <div className="stack-lg" data-grade={grade}><Link to="/teacher" className="btn btn-secondary"><ArrowLeft size={18}/> Teacher guide</Link><h1>Mathematics and computational thinking</h1><p>Original activities mapped to the chapter sequence of the CBSE 2026–27 primary CT &amp; AI handbooks. These are supplementary practice, not CBSE-approved materials or a complete measure of curriculum mastery. Integrate short play sessions with classroom and hands-on work.</p><div className="maths-teacher-links"><BookOpen size={20}/> <a href="https://cbseacademic.nic.in/ct-ai.html" target="_blank" rel="noreferrer">Official CBSE framework and handbooks</a><p>Grade 5 TWAU mapping and interdisciplinary challenges are available in the <Link to="/explore/teacher">Explore teacher guide</Link>.</p></div><label>Choose grade <select className="select-input" value={grade} onChange={e=>setGrade(Number(e.target.value) as MathGrade)}>{[3,4,5].map(n=><option value={n} key={n}>Grade {n}</option>)}</select></label>{mathGamesForGrade(grade).map(g=><article key={g.id} className="card stack-sm"><small>{chapterLabel(grade,g.chapter)}</small><h2><Link to={'/maths/play/'+g.id}>{g.title}</Link></h2><p><strong>CT competency:</strong> {g.competency}</p><p><strong>Learning outcome:</strong> {g.takeaway}</p><p><strong>Hands-on connection:</strong> {g.connection}</p><details><summary>Challenge guidance and evidence</summary>{g.levels.map((c,i)=><p key={i}><strong>Level {i+1}:</strong> {c.goal} {howTo(c)} Evidence: {c.why}</p>)}<p>Ask the learner to explain their approach or demonstrate it using objects. Game checks are not human review.</p></details></article>)}</div>;
 }

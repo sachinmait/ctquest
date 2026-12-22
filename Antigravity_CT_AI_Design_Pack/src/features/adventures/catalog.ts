@@ -28,7 +28,7 @@ export function sanitizeAdventureDrafts(raw:unknown):AdventureDrafts{
   // A cleared level requires a known passing test snapshot. No open design is automatically marked correct.
   const passedTest=validValues(level,d.passedTest)&&level.run(d.passedTest).passed?[...d.passedTest]:undefined;
   const cleared=!s.creative&&d.cleared===true&&Boolean(passedTest);
-  out[key]={values:[...values],tested,passedTest,cleared,prediction:pick(d.prediction),reflection:pick(d.reflection),saved:d.saved===true&&Boolean(tested?.every((n,i)=>n===values[i]))&&pick(d.prediction)>0&&pick(d.reflection)>0};
+  out[key]={values:[...values],tested,passedTest,cleared,prediction:pick(d.prediction),reflection:pick(d.reflection),saved:d.saved===true&&Boolean(tested?.every((n,i)=>n===values[i]))&&(s.creative||(pick(d.prediction)>0&&pick(d.reflection)>0))};
  }
  return out;
 }

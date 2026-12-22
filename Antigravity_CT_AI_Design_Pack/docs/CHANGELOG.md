@@ -168,3 +168,10 @@ User-approved visual direction: immersive original adventure island inspired by 
 ## Homepage Live 3D World (21 December 2026)
 
 User requested live 3D on the homepage. The homepage map now defaults to 3D on supported browsers; the separate learning path remains illustrated-first. Retain the fallback, grade progress, native control keyboard access, no continuous animation, and direct route navigation. The original mentor artwork, source curriculum, objective game mechanics, worksheets and progress storage are unchanged. See HOMEPAGE-3D-WORLD.md.
+
+## 2026-12-22 — CT Quest 2.0 learner-first world
+- Clean homepage with no sidebar; selectable guided/free mode and responsive single island entry.
+- Actual embedded game players and clickable game crystals inside walking worlds.
+- New 3D game boards for 36 existing games, 108 levels, with shared original assessment and 2D fallback.
+- Short mentor intros, instruction-only voice, learning takeaways with subject tags. Removed learner-facing teacher interface, field notes and required unplugged UI; preserved original curriculum and historical records.
+- Dedicated regression, real-browser evidence and limitations in CT-QUEST-2-TEST-REPORT.md.

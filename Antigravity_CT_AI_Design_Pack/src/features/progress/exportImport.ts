@@ -113,7 +113,7 @@ export function parseAndValidateImportJson(rawText: string): ImportValidationRes
       typeof candidate.lastVisitedRoute === 'string' && candidate.lastVisitedRoute.startsWith('/')
         ? candidate.lastVisitedRoute.slice(0, 80)
         : null,
-    preferences: { ...candidate.preferences },
+    preferences: { ...candidate.preferences, journeyMode:candidate.preferences.journeyMode==='free'?'free':'guided' },
     progress: candidate.progress && typeof candidate.progress === 'object' ? { ...candidate.progress } : {},
     arcadeProgress: sanitizeArcadeProgress(candidate.arcadeProgress),
     studioDrafts: sanitizeStudioDrafts(candidate.studioDrafts),

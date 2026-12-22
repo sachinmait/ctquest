@@ -1,6 +1,5 @@
 import {Collection} from '@/features/universe/CollectionGallery';
 import {MathsPassport} from '@/features/maths/MathsWorlds';
-import {LearningPassport} from './SubjectsPage';
 import { ADVENTURES,CHALLENGES,TECH_GAMES,ALL_EXPLORATIONS,recordKey,levelCount as adventureLevelCount } from '@/features/adventures/catalog';
 import { STUDIO_SPECS } from '@/features/studio/catalog';
 import { studioSummary, pixelRows } from '@/features/studio/engine';
@@ -151,7 +150,7 @@ export function PortfolioPage() {
                 <div className="meta-row">
                   <span className="pill pill-world">{missionTitle}</span>
                   <span className={`pill ${reviewed ? 'pill-ok' : 'pill-warn'}`}>
-                    {reviewed ? 'Teacher Reviewed Locally' : 'Saved · Teacher Review Pending'}
+                    {reviewed ? 'Reviewed previously' : 'Saved creation'}
                   </span>
                 </div>
                 <h3 style={{ marginBottom: 0 }}>
@@ -181,11 +180,10 @@ export function PortfolioPage() {
       )}
 
       <MathsPassport/>
-      <LearningPassport/>
-      <section className="card stack-md" aria-labelledby="field-notes-heading">
-        <div className="mission-heading-row"><div><h2 id="field-notes-heading">My field notes</h2><p>Saved TWAU experiments, challenge plans and open-studio designs.</p></div><Link to="/explore" className="btn btn-primary no-print">Explore more <ArrowRight size={18}/></Link></div>
-        <div className="studio-portfolio-grid">{ALL_EXPLORATIONS.flatMap(a=>a.levels.flatMap((l,i)=>{const d=envelope.adventureDrafts?.[recordKey(a.id,i)];if(!d)return [];const data=d.tested?l.run(d.tested):null;return [<article className="studio-portfolio-card" key={recordKey(a.id,i)}><span className="studio-portfolio-icon"><GameIcon name={a.icon} size={29}/></span><div><h3>{a.title}</h3><p>{l.title} · {d.saved?'Notes saved':'Draft'}{d.cleared?' · Level cleared':''}</p>{data&&<small>{data.tiles.map(t=>t.label+': '+t.value).join(' · ')}</small>}</div><Link to={`/explore/${a.id}?level=${i+1}`} className="btn btn-secondary no-print">Open notes</Link></article>];}))}</div>
-        {!Object.keys(envelope.adventureDrafts??{}).length&&<p>No notes yet. Try an adventure or open studio.</p>}
+      <section className="card stack-md" aria-labelledby="discoveries-heading">
+        <div className="mission-heading-row"><div><h2 id="discoveries-heading">My discoveries</h2><p>Your experiments, challenge plans and open designs.</p></div><Link to="/explore" className="btn btn-primary no-print">Explore more <ArrowRight size={18}/></Link></div>
+        <div className="studio-portfolio-grid">{ALL_EXPLORATIONS.flatMap(a=>a.levels.flatMap((l,i)=>{const d=envelope.adventureDrafts?.[recordKey(a.id,i)];if(!d)return [];const data=d.tested?l.run(d.tested):null;return [<article className="studio-portfolio-card" key={recordKey(a.id,i)}><span className="studio-portfolio-icon"><GameIcon name={a.icon} size={29}/></span><div><h3>{a.title}</h3><p>{l.title} · {d.tested?'Tested':'Draft'}{d.cleared?' · Level cleared':''}</p>{data&&<small>{data.tiles.map(t=>t.label+': '+t.value).join(' · ')}</small>}</div><Link to={`/explore/${a.id}?level=${i+1}`} className="btn btn-secondary no-print">Explore again</Link></article>];}))}</div>
+        {!Object.keys(envelope.adventureDrafts??{}).length&&<p>Try an adventure or open studio.</p>}
       </section>
       {/* Skill Passport Stamps */}
       <section aria-labelledby="passport-units-heading" className="stack-md">

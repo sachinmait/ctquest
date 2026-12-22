@@ -31,7 +31,7 @@ describe('Product release regression', () => {
     expect(runCapstonePrototype({...answer,prototypeTemplateId:'local-knn',ruleOrThresholdValue:3,prototypeTestInput:'5,40,95'})).toHaveLength(0);
     expect(runCapstonePrototype({...answer,prototypeTemplateId:'local-knn',ruleOrThresholdValue:3,prototypeTestInput:'10,40,95'})).toHaveLength(3);
   });
-  it('renders every mission and every six-step stage in the React DOM', {timeout:90000}, () => {
+  it('renders every mission and every five on-screen stage in the React DOM', {timeout:90000}, () => {
     const scroll=vi.spyOn(window,'scrollTo').mockImplementation(()=>{});
     let stages=0;
     try {
@@ -41,7 +41,7 @@ describe('Product release regression', () => {
         expect(screen.getByRole('heading',{name:getMissionLessonConfig(m.id)!.title,level:1}),m.id).toBeInTheDocument();
         const rail=screen.getByRole('navigation',{name:'Mission steps'});
         const buttons=within(rail).getAllByRole('button');
-        expect(buttons).toHaveLength(6);
+        expect(buttons).toHaveLength(5);
         for (const b of buttons) {
           fireEvent.click(b);
           expect(b).toHaveAttribute('aria-current','step');
@@ -50,7 +50,7 @@ describe('Product release regression', () => {
         }
         cleanup();
       }
-      expect(stages).toBe(354);
+      expect(stages).toBe(295);
     } finally {cleanup();scroll.mockRestore();}
   });
 });

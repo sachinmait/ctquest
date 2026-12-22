@@ -41,6 +41,7 @@ interface ProgressContextValue {
   setContrastMode: (mode: ContrastMode) => void;
   setReducedMotion: (reduced: boolean) => void;
   setAudioEnabled: (enabled: boolean) => void;
+  setJourneyMode: (mode: 'guided' | 'free') => void;
   recordLearningAnswer: (id:string, answer:number) => void;
   saveAdventure: (key: string, draft: FieldRecord) => void;
   saveStudio: (id: StudioId, values: number[], saved: boolean) => void;
@@ -136,6 +137,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     },
     [persist],
   );
+
+  const setJourneyMode = useCallback((journeyMode:'guided'|'free')=>{
+    persist(prev=>({...prev,preferences:{...prev.preferences,journeyMode}}));
+  },[persist]);
 
   const setAudioEnabled = useCallback(
     (audioEnabled: boolean) => {
@@ -283,6 +288,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setContrastMode,
       setReducedMotion,
       setAudioEnabled,
+      setJourneyMode,
       setLastVisitedRoute,
       completeGameLevel,
       completeMathLevel,
@@ -306,6 +312,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setContrastMode,
       setReducedMotion,
       setAudioEnabled,
+      setJourneyMode,
       setLastVisitedRoute,
       completeGameLevel,
       completeMathLevel,

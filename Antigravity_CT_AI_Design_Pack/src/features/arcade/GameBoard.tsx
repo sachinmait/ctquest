@@ -1,7 +1,8 @@
+import {SpatialStage} from '@/features/spatial/SpatialStage';
+import {arcadeModel,arcadeAction} from '@/features/spatial/models';
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bot, Flag, Footprints, Gem, Lock, Minus, PersonStanding, Play, Plus, Repeat, RotateCcw } from 'lucide-react';
 import { GameIcon } from './GameIcon';
-import { Selective3DToggle } from '@/features/viz3d/Selective3DToggle';
 import { classify, traceMaze, traceTraffic } from './engine';
 import type { Attempt, Bucket, Direction, Level, Result, Tile } from './types';
 
@@ -86,7 +87,7 @@ function PixelBoard({level,a,update}:{level:Extract<Level,{kind:'pixels'}>;a:Att
  const currentRows=Array.from({length:8},(_,r)=>a.pixels.slice(r*8,(r+1)*8).map(v=>v?'1':'0').join(''));
  return <div className="stack-md"><div className="pixel-workbench"><div><h3>{level.mode==='code'?'Secret row code':'Target picture'}</h3>{level.mode==='code'?<div className="pixel-code">{level.rows.map((r,i)=><code key={i}>{r}</code>)}</div>:<div className="pixel-palette" role="img" aria-label={`Target pixel pattern rows: ${level.rows.join(', ')}`}>{level.rows.join('').split('').map((v,i)=><span key={i} className={v==='1'?'lit':''}/>)}</div>}</div><div><h3>Paint your pixels</h3><div className="pixel-palette editable">{a.pixels.map((v,i)=><button type="button" key={i} className={v?'lit':''} aria-pressed={v} aria-label={`Row ${Math.floor(i/8)+1}, column ${i%8+1}, ${v?'coloured':'empty'}`} onClick={()=>update({pixels:a.pixels.map((x,n)=>n===i?!x:x)})}/>)}</div></div><div><h3>Your row code</h3><div className="pixel-code" role="group" aria-label="Encoded row values">{currentRows.map((r,i)=><code key={i}>{r}</code>)}</div></div></div>
  <details className="pixel-access"><summary>Choose a pixel by row and column</summary><div className="pixel-access-controls"><label>Row <select value={row} onChange={e=>setRow(Number(e.target.value))}>{Array.from({length:8},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}</select></label><label>Column <select value={column} onChange={e=>setColumn(Number(e.target.value))}>{Array.from({length:8},(_,i)=><option key={i} value={i+1}>{i+1}</option>)}</select></label><button type="button" className="btn btn-secondary" onClick={()=>update({pixels:a.pixels.map((x,n)=>n===selectedPixel?!x:x)})}>{a.pixels[selectedPixel]?'Erase':'Colour'} pixel</button></div></details>
- <Selective3DToggle kind="pixels"  pixelGrid={Array.from({length:8},(_,r)=>a.pixels.slice(r*8,(r+1)*8).map(v=>v?1:0))} pixelMax={1}/></div>;
+</div>;
 }
 function ChartBoard({level,a,update}:{level:Extract<Level,{kind:'chart'}>;a:Attempt;update:Props['update']}){
  return <div className="chart-play"><div className="observation-tray" role="group" aria-label="Objects to count">{level.observations.map((id,i)=>{const b=level.buckets.find(x=>x.id===id)!;return <span key={i} data-colour={colors[Number(id.slice(1))%6]} role="img" aria-label={b.label}><GameIcon name={b.icon} size={32}/></span>})}</div><div className="arcade-bars">{level.buckets.map((b,i)=>{const n=a.counts[b.id]??0;return <div key={b.id} className="arcade-bar"><strong>{n}</strong><div className="bar-column" role="group" aria-label={`${b.label}: ${n}`}>{Array.from({length:n},(_,j)=><span data-colour={colors[i%6]} key={j}/>)}</div><GameIcon name={b.icon} size={28}/><strong>{b.label}</strong><div className="bar-buttons"><button type="button" className="btn btn-secondary" disabled={n<=0} onClick={()=>update({counts:{...a.counts,[b.id]:n-1}})} aria-label={`Remove one ${b.label}`}><Minus size={20}/></button><button type="button" className="btn btn-secondary" disabled={n>=level.observations.length} onClick={()=>update({counts:{...a.counts,[b.id]:n+1}})} aria-label={`Add one ${b.label}`}><Plus size={20}/></button></div></div>})}</div></div>;
@@ -98,7 +99,7 @@ function ClassifierBoard({level,a,update,feedback}:{level:Extract<Level,{kind:'c
 function TreeBoard({level,a,update,feedback}:Props&{level:Extract<Level,{kind:'tree'}>}){
  return <div className="stack-md"><h3>Pick one question</h3><Palette tiles={level.questions} chosen={a.question} onChoose={id=>update({question:id,mapping:{}})}/><div className="decision-root"><GameIcon name="help"/>{level.questions.find(q=>q.id===a.question)?.label??'Your question'}</div><div className="tree-branches">{(['yes','no'] as const).map(key=><div className="tree-side" key={key}><label htmlFor={`tree-${key}`}>{key==='yes'?'Yes':'No'}</label><select id={`tree-${key}`} value={a[key]} onChange={e=>update({[key]:e.target.value,mapping:{}})}><option value="">Choose group</option>{level.leaves.map(l=><option key={l.id} value={l.id}>{l.label}</option>)}</select></div>)}</div><SortBoard level={level} a={a} update={update} feedback={feedback} tiles={level.items.map(t=>({...t,note:t.facts}))} buckets={level.leaves}/></div>;
 }
-export function GameBoard(props:Props){
+function GameBoard2D(props:Props){
  const {level,a,update,feedback}=props;
  switch(level.kind){
   case 'order':return <OrderBoard level={level} a={a} update={update}/>;
@@ -115,3 +116,5 @@ export function GameBoard(props:Props){
   case 'tree':return <TreeBoard {...props} level={level}/>;
  }
 }
+
+export function GameBoard(props:Props){const model=arcadeModel(props.level,props.a,props.feedback);const board=<GameBoard2D {...props}/>;return model?<SpatialStage model={model} onAction={id=>{const patch=arcadeAction(props.level,props.a,id);if(patch)props.update(patch);}}>{board}</SpatialStage>:board;}

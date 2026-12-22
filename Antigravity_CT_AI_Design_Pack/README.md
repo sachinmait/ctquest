@@ -73,3 +73,6 @@ Open **Explore** for 22 chapter-linked adventures (66 levels) and four open stud
 
 ### Explorer chapter
 Choose **Walk with explorer** from the grade world's map on Play or My learning path. Explore safe connected paths, meet the four guides, get a thinking tip and enter the next real game. Original rendered covers and the new crew share the same local 3D artwork. Map and orbiting 3D remain available. No new server, dependency or progress schema. See [Explorer update](docs/EXPLORER-UPDATE.md) and [verification](docs/EXPLORER-TEST-REPORT.md).
+
+## CT Quest 2.0
+The current learner-first release places the 3D world on the homepage without a sidebar. Select a grade and guided/free journey; the navigation appears after you enter. See [CT Quest 2.0 update](docs/CT-QUEST-2-UPDATE.md) and [focused test report](docs/CT-QUEST-2-TEST-REPORT.md). The teacher UI and mandatory out-of-screen flow are retired; source curriculum and previous local records are retained.

@@ -314,7 +314,7 @@ export function SettingsPage() {
         <p style={{ marginBottom: 0, color: 'var(--ink-secondary)' }}>
           Progress and Make Lab designs are saved only on this browser and are never synced automatically. Export a
           versioned JSON backup to move progress to another device, or export a safe CSV progress
-          summary for teacher review.
+          summary for your records.
         </p>
 
         <div className="meta-row">

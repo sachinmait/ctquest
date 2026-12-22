@@ -135,3 +135,6 @@ See [LIVING-ATLAS-TEST-REPORT.md](LIVING-ATLAS-TEST-REPORT.md) for model decode,
 
 ## Explorer chapter follow-up (22 December 2026)
 639/639 Vitest checks passed, TypeScript, lint, curriculum, static build, atlas/actor decoding and 936 walking ground intersections passed. All prior content paths preserved. Playwright execution blocked by missing Chromium executable; real browser acceptance has not passed and remains necessary. See EXPLORER-TEST-REPORT.md for precise scope and local test instructions.
+
+## CT Quest 2.0 continuation
+New milestone test evidence and precise scope limitations: see [CT-QUEST-2-TEST-REPORT.md](CT-QUEST-2-TEST-REPORT.md). Historic test results above describe earlier releases.

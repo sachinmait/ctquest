@@ -119,3 +119,6 @@ The learner requested higher-quality 3D worlds and modern tooling. Author origin
 
 ## Explorer chapter
 Walk on safe pre-authored links joining the hub, four bridges and four arrival points instead of adding a physics engine or free-roam collision map. User-initiated routing, individual direction buttons and a whole-map camera complement a close follow camera. Keep 2D and ordinary 3D navigation; no progress credit for movement. New dialogue is deterministic and grade appropriate. Existing user progress schema, package lock, learner games, curriculum and all assessment rules are unchanged. Outfit and position are transient. See EXPLORER-UPDATE.md.
+
+## CT Quest 2.0 — 22 December 2026
+User-approved grades 3–5, laptop/desktop/tablet equally, child-selected guided/free modes, optional local narration only for instructions, teacher interface retired, away-from-screen tasks and field notes removed from learner interface. The source curriculum and historical data are retained. We chose shared state model conversion instead of recreating or replacing the existing games; no new dependencies. Physical beacons launch existing games in a dialog with merged normal progress. Broad terrain-native puzzles remain a later milestone.

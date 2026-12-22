@@ -35,6 +35,7 @@ function resolveActiveGrade(pathname: string): string | null {
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname,search } = useLocation();
   const { envelope, storageStatus } = useProgress();
+  const landing = pathname === "/";
   const activeGrade = resolveActiveGrade(pathname);
   const grade = gradeFromRoute(pathname+search)??gradeFromRoute(envelope.lastVisitedRoute)??3;
   const [expanded,setExpanded]=useState(false);
@@ -56,14 +57,14 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   return (
-    <div className="app-shell quest-shell" data-sidebar-expanded={expanded}>
+    <div className="app-shell quest-shell" data-sidebar-expanded={expanded} data-landing={landing}>
       <a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById("main-content")?.focus(); }}>
         Skip to main content
       </a>
 
       <header className="site-header">
         <div className="header-inner">
-          <div className="quest-brand-group"><MobileNavigation grade={grade} dialogRef={mobileDialog}/> 
+          <div className="quest-brand-group">{!landing&&<MobileNavigation grade={grade} dialogRef={mobileDialog}/>} 
           <Link to="/" className="brand-link" aria-label="CT Quest home">
             <img src={emblemSvg} alt="" aria-hidden="true" width={46} height={46} />
             <span>
@@ -73,8 +74,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
 
           </div>
-          <QuickNavigation grade={grade}/>
-          <div className="quest-header-path"><Link to={learningPathHref(grade,pathname+search)}>My learning path</Link></div>
+          {!landing&&<QuickNavigation grade={grade}/>}
+          {!landing&&<div className="quest-header-path"><Link to={learningPathHref(grade,pathname+search)}>My learning path</Link></div>}
 
 
           <Link
@@ -91,7 +92,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <DesktopNavigation grade={grade} expanded={expanded} onToggle={()=>setExpanded(x=>!x)}/>
+      {!landing&&<DesktopNavigation grade={grade} expanded={expanded} onToggle={()=>setExpanded(x=>!x)}/>}
       <main id="main-content" className="main-content" tabIndex={-1}>
         {storageStatus === 'unavailable' && (
           <div className="banner banner-warn" role="status" style={{ marginBottom: '20px' }}>
@@ -111,7 +112,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="footer-inner">
           <span><strong>CT Quest</strong> · Learn by doing</span>
-          <div className="footer-links"><Link to="/teacher">For teachers</Link><Link to="/settings">Privacy &amp; saved work</Link></div>
+          <div className="footer-links"><Link to="/settings">Privacy &amp; saved work</Link></div>
         </div>
       </footer>
     </div>

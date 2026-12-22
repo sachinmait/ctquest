@@ -126,7 +126,7 @@ export function FlowchartArtifactTask({
       passed: true,
       assisted: false,
       feedback:
-        'Illustrated flowchart saved to your local portfolio! You can edit it anytime, print it on A4 paper, and share it for teacher review.',
+        'Illustrated flowchart saved to your local portfolio! You can edit it anytime, or print it if you like.',
       status: 'review-pending',
     });
   };

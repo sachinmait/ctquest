@@ -626,33 +626,10 @@ export function ReviewMyWorkPanel({ config, draft, onJumpToStep }: ReviewMyWorkP
 
       <p style={{ marginBottom: 0, color: 'var(--ink-secondary)' }}>
         Every task stays editable inside the app. Objective checks and human-reviewed reflections
-        are shown separately so you always know what is verified and what is ready for teacher
-        review.
+        are shown separately so you know what is checked and what you created.
       </p>
 
       <div className="stack-sm">
-        <div className="review-row">
-          <div>
-            <strong>Offline Classroom Observation</strong>
-            <p style={{ marginBottom: 0, fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)' }}>
-              {draft.offlineObservation.trim() || 'No offline note recorded yet.'}
-            </p>
-          </div>
-          <div className="meta-row no-print">
-            <span className={`pill ${draft.offlineCompleted ? 'pill-ok' : ''}`}>
-              {draft.offlineCompleted ? 'Recorded offline work' : 'Optional'}
-            </span>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => onJumpToStep('offline')}
-            >
-              <Edit3 size={16} aria-hidden="true" />
-              <span>Edit</span>
-            </button>
-          </div>
-        </div>
-
         {config.worksheet.map((task) => {
           const rec = draft.checks[task.id];
           const statusLabel = !rec
@@ -663,8 +640,8 @@ export function ReviewMyWorkPanel({ config, draft, onJumpToStep }: ReviewMyWorkP
                 : 'Passed Independently'
               : rec.status === 'review-pending'
                 ? draft.teacherReviewed
-                  ? 'Teacher Reviewed Locally'
-                  : 'Submitted · Teacher Review Pending'
+                  ? 'Reviewed previously'
+                  : 'Saved creation (not scored)'
                 : 'Needs Revision';
 
           return (

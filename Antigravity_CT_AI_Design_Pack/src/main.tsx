@@ -35,3 +35,4 @@ createRoot(rootEl).render(
     <App />
   </StrictMode>,
 );
+import './styles/quest2.css';

@@ -28,7 +28,7 @@ describe('Living Atlas non-WebGL equivalent',()=>{
   const user=userEvent.setup();
   render(<ProgressProvider><MemoryRouter initialEntries={['/']}><AppRoutes/></MemoryRouter></ProgressProvider>);
   const home=screen.getByRole('region',{name:'Explore your world'});
-  await user.click(within(home).getByRole('button',{name:'Grade 5'}));
+  await user.click(screen.getByRole('button',{name:'Grade 5'}));
   expect(within(home).getByRole('heading',{name:'Future Frontier'})).toBeVisible();
   await user.click(within(home).getByRole('button',{name:'Visit Robot Observatory · Future Tech'}));
   expect(await screen.findByRole('link',{name:'Start next game'},{timeout:4000})).toHaveAttribute('href','/explore/tech-5-ai-or-automatic?level=1');

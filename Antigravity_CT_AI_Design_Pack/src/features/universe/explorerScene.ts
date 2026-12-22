@@ -29,7 +29,7 @@ function release(o:THREE.Object3D){
 }
 export type WalkSnapshot={ready:boolean;moving:boolean;place:TrackId|null;destination:TrackId|null;node:string};
 export type WalkControls={go:(track:TrackId)=>void;step:(x:number,z:number)=>void;stop:()=>void;reset:()=>void;view:(follow:boolean)=>void;turn:(direction:number)=>void;outfit:(index:number)=>void};
-export function createExplorerScene(el:HTMLCanvasElement,grade:MathGrade,report:(s:WalkSnapshot)=>void,fail:()=>void){
+export function createExplorerScene(el:HTMLCanvasElement,grade:MathGrade,report:(s:WalkSnapshot)=>void,fail:()=>void,discover?:(track:TrackId)=>void){
  const renderer=new THREE.WebGLRenderer({canvas:el,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.1;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  const scene=new THREE.Scene();scene.background=new THREE.Color(ATLAS_WATER[grade].deep);
@@ -42,11 +42,11 @@ export function createExplorerScene(el:HTMLCanvasElement,grade:MathGrade,report:
  const ring=new THREE.Mesh(new THREE.RingGeometry(.37,.44,36),new THREE.MeshBasicMaterial({color:0xffe06b,side:THREE.DoubleSide,transparent:true,opacity:.94}));ring.rotation.x=-Math.PI/2;root.add(ring);
  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.33,24),new THREE.MeshBasicMaterial({color:0x183e38,transparent:true,opacity:.22,depthWrite:false}));shadow.rotation.x=-Math.PI/2;root.add(shadow);shadow.position.y=.011;ring.position.y=.018;
  let state=createWalker(),player:THREE.Group|undefined,atlas:THREE.Group|undefined,ready=false,stopped=false,visible=true,follow=true,angle=.13,raf=0,last=0,time=0,width=0,height=0,signature='',outfit=0;
- const actors:THREE.Group[]=[],loaded:THREE.Group[]=[];
+ const actors:THREE.Group[]=[],loaded:THREE.Group[]=[],beacons:THREE.Group[]=[];let pending:TrackId|null=null;
  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
  const reduced=()=>media.matches||document.documentElement.dataset.reducedMotion==='true';
  const controller=new AbortController();
- const emit=()=>{const next:WalkSnapshot={ready,moving:walkingMoving(state),place:walkingPlace(state),destination:state.destination,node:state.node};const k=JSON.stringify(next);if(k!==signature){signature=k;report(next);}};
+ const emit=()=>{const next:WalkSnapshot={ready,moving:walkingMoving(state),place:walkingPlace(state),destination:state.destination,node:state.node};const k=JSON.stringify(next);if(k!==signature){signature=k;report(next);}if(pending&&next.place===pending&&!next.moving){const place=pending;pending=null;discover?.(place);}};
  const cameraUpdate=()=>{const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight),r=w/h;const v=follow?Math.max(3.0,3.9/r):Math.max(8.2,11.7/r);
   const p=follow?walkingPoint(state):{x:0,z:0};camera.left=-v*r;camera.right=v*r;camera.top=v;camera.bottom=-v;camera.position.set(p.x+Math.sin(angle)*23,23,p.z+Math.cos(angle)*23);camera.lookAt(p.x,.7,p.z);camera.updateProjectionMatrix();camera.updateMatrixWorld();
   if(w!==width||h!==height){renderer.setSize(w,h,false);width=w;height=h;}
@@ -69,14 +69,15 @@ export function createExplorerScene(el:HTMLCanvasElement,grade:MathGrade,report:
  };
  const command=(next:WalkingState)=>{if(!ready||stopped)return;state=next;draw();emit();schedule();};
  const colour=()=>{if(!player)return;const palette=OUTFITS[outfit]!;player.traverse(o=>{if(o instanceof THREE.Mesh){for(const m of Array.isArray(o.material)?o.material:[o.material])if(m instanceof THREE.MeshStandardMaterial&&m.name in palette){const value=palette[m.name as keyof typeof palette];if(value.startsWith('#'))m.color.set(value);}}});draw();};
- const controls:WalkControls={go:id=>command(walkTo(state,'visit-'+id)),step:(x,z)=>command(chooseStep(state,{x:x*Math.cos(angle)+z*Math.sin(angle),z:-x*Math.sin(angle)+z*Math.cos(angle)})),stop:()=>command(haltWalk(state)),reset:()=>command(createWalker()),view:f=>{follow=f;draw();},turn:d=>{angle+=d*Math.PI/4;draw();},outfit:i=>{outfit=i;colour();}};
+ const controls:WalkControls={go:id=>{pending=null;command(walkTo(state,'visit-'+id));},step:(x,z)=>{pending=null;command(chooseStep(state,{x:x*Math.cos(angle)+z*Math.sin(angle),z:-x*Math.sin(angle)+z*Math.cos(angle)}));},stop:()=>{pending=null;command(haltWalk(state));},reset:()=>{pending=null;command(createWalker());},view:f=>{follow=f;draw();},turn:d=>{angle+=d*Math.PI/4;draw();},outfit:i=>{outfit=i;colour();}};
  const resize=new ResizeObserver(draw);resize.observe(el);
  const intersection=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??false;if(visible)draw();schedule();});intersection.observe(el);
  const motion=new MutationObserver(schedule);motion.observe(document.documentElement,{attributes:true,attributeFilter:['data-reduced-motion']});
  media.addEventListener('change',schedule);document.addEventListener('visibilitychange',schedule);
  const lost=(event:Event)=>{event.preventDefault();fail();};el.addEventListener('webglcontextlost',lost);
  const click=(event:MouseEvent)=>{if(!ready||!atlas)return;const rect=el.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2),camera);
-  const hit=ray.intersectObject(atlas,true)[0];if(!hit)return;
+  const beacon=ray.intersectObjects(beacons,true)[0];if(beacon&&discover){let obj:THREE.Object3D|null=beacon.object;while(obj&&!obj.userData.track)obj=obj.parent;const track=obj?.userData.track as TrackId|undefined;if(track){pending=track;command(walkTo(state,'visit-'+track));return;}}
+  pending=null;const hit=ray.intersectObject(atlas,true)[0];if(!hit)return;
   const n=nearestWalkNode(hit.point,1.0);if(n){command(walkTo(state,n));return;}
   const place=PLACES.find(p=>{const target=WALK_NODES['visit-'+p.id]!;return Math.hypot(target.x-hit.point.x,target.z-hit.point.z)<3;});if(place)controls.go(place.id);
  };
@@ -89,8 +90,13 @@ export function createExplorerScene(el:HTMLCanvasElement,grade:MathGrade,report:
   for(const place of PLACES){const model=await load(models[place.id]);const p=WALK_NODES['visit-'+place.id]!,r=Math.hypot(p.x,p.z);const x=p.x-p.z/r*.56,z=p.z+p.x/r*.56;
    ray.set(new THREE.Vector3(x,1.25,z),new THREE.Vector3(0,-1,0));const y=ray.intersectObject(atlas,true)[0]?.point.y;
    model.position.set(x,y!==undefined&&y<.86&&y>.1?y:groundHeight(grade,{...createWalker(),node:p.id}),z);model.rotation.y=Math.atan2(-p.x,-p.z);model.scale.setScalar(.89);scene.add(model);actors.push(model);
+   if(discover){const beacon=new THREE.Group();beacon.userData.track=place.id;beacon.position.set(p.x+p.z/r*.7,groundHeight(grade,{...createWalker(),node:p.id})+.03,p.z-p.x/r*.7);
+    const base=new THREE.Mesh(new THREE.CylinderGeometry(.27,.34,.22,12),new THREE.MeshStandardMaterial({color:0xffd888,roughness:.55}));base.position.y=.11;beacon.add(base);
+    const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.31),new THREE.MeshStandardMaterial({color:place.colour,emissive:place.colour,emissiveIntensity:.45,roughness:.25}));gem.position.y=.53;gem.rotation.y=.35;beacon.add(gem);
+    const halo=new THREE.Mesh(new THREE.TorusGeometry(.37,.032,8,32),new THREE.MeshBasicMaterial({color:0xffe57a}));halo.rotation.x=Math.PI/2;halo.position.y=.24;beacon.add(halo);scene.add(beacon);beacons.push(beacon);
+   }
   }
   if(stopped)return;ready=true;colour();draw();emit();schedule();
  }catch{if(!stopped)fail();}})();
- return {controls,dispose:()=>{stopped=true;controller.abort();if(raf)cancelAnimationFrame(raf);resize.disconnect();intersection.disconnect();motion.disconnect();media.removeEventListener('change',schedule);document.removeEventListener('visibilitychange',schedule);el.removeEventListener('webglcontextlost',lost);el.removeEventListener('click',click);loaded.forEach(release);release(ocean);release(ring);release(shadow);key.shadow.map?.dispose();renderer.dispose();}};
+ return {controls,dispose:()=>{stopped=true;controller.abort();if(raf)cancelAnimationFrame(raf);resize.disconnect();intersection.disconnect();motion.disconnect();media.removeEventListener('change',schedule);document.removeEventListener('visibilitychange',schedule);el.removeEventListener('webglcontextlost',lost);el.removeEventListener('click',click);loaded.forEach(release);beacons.forEach(release);release(ocean);release(ring);release(shadow);key.shadow.map?.dispose();renderer.dispose();}};
 }

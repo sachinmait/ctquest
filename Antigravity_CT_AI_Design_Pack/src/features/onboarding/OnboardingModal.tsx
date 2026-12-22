@@ -21,15 +21,15 @@ const TOUR_STEPS: TourStep[] = [
     mentorId: 'tara',
     expression: 'explaining',
     title: 'Choose your world',
-    body: 'Choose your grade and open any mission. I’ll help you discover the idea.',
+    body: 'Choose your grade. Follow the journey or explore any place you like.',
     tip: 'You can revisit any earlier mission at any time without losing your saved work.',
   },
   {
     mentorId: 'binni',
     expression: 'demonstrating',
     title: 'Watch, then try',
-    body: 'Watch my example in Play, then try the activity at your own pace.',
-    tip: 'Hands-on offline activities list their materials and note whether an adult should help.',
+    body: 'I’ll tell you what to do. Try the game at your own pace.',
+    tip: 'Tap How to play for a short explanation; Listen reads instructions aloud if a local voice is available.',
   },
   {
     mentorId: 'kiko',

@@ -1,3 +1,5 @@
+import {SpatialStage} from '@/features/spatial/SpatialStage';
+import {expansionModel,expansionAction} from '@/features/spatial/models';
 import { ChevronLeft, ChevronRight, Minus, Plus, Check, X, RotateCcw } from 'lucide-react';
 import { GameIcon } from '../GameIcon';
 import type { Control, Puzzle, Visual, VisualCard } from './types';
@@ -42,9 +44,11 @@ function ControlTile({control:c,index,value,onChange}:{control:Control;index:num
   <div className="xp-options">{c.options.map((option,i)=><button className="xp-option" data-control={index} data-value={i} type="button" aria-pressed={value===i} onClick={()=>onChange(i)} key={i}>{option}</button>)}</div>}
  </section>;
 }
-export function ExpansionBoard({puzzle,values,update,reset}:{puzzle:Puzzle;values:number[];update:(index:number,value:number)=>void;reset:()=>void}){
+function ExpansionBoard2D({puzzle,values,update,reset}:{puzzle:Puzzle;values:number[];update:(index:number,value:number)=>void;reset:()=>void}){
  const view=puzzle.view(values);
  const direct=new Set(view.cards.flatMap(c=>c.control===undefined?[]:[c.control]));
  const controls=puzzle.controls.map((c,i)=>({c,i})).filter(({i})=>!direct.has(i));
  return <div className="xp-board"><Scene v={view} puzzle={puzzle} values={values} update={update}/><div className="xp-interaction"><div className="xp-control-heading"><h3>{controls.length?'Your moves':'Tap the pieces to play'}</h3><button className="btn btn-secondary" type="button" onClick={reset}><RotateCcw size={18}/> Start over</button></div>{controls.length>0&&<div className="xp-controls">{controls.map(({c,i})=><ControlTile key={i} control={c} index={i} value={values[i]??c.initial} onChange={x=>update(i,x)}/>)}</div>}</div></div>;
 }
+
+export function ExpansionBoard(props:{puzzle:Puzzle;values:number[];update:(index:number,value:number)=>void;reset:()=>void}){const model=expansionModel(props.puzzle,props.values),board=<ExpansionBoard2D {...props}/>;return model?<SpatialStage model={model} onAction={id=>expansionAction(props.puzzle,props.values,id).forEach(([i,n])=>props.update(i,n))}>{board}</SpatialStage>:board;}

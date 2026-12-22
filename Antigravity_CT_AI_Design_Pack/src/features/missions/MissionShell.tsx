@@ -6,7 +6,6 @@ import {
   PauseCircle,
   Printer,
   RotateCcw,
-  ShieldCheck,
   Sparkles,
   Star,
   XCircle,
@@ -23,7 +22,7 @@ import {
   getGradeCompanionLine,
   getStageMentor,
 } from '@/features/companions/companions';
-import { formatMinutes, getMissionById } from '@/features/curriculum/curriculum';
+import { getMissionById } from '@/features/curriculum/curriculum';
 import type { MissionContext } from '@/features/curriculum/types';
 import { useProgress } from '@/features/progress/ProgressContext';
 import {
@@ -39,19 +38,11 @@ import { WatchAndLearnCard } from './WatchAndLearnCard';
 
 const STEPS: { id: MissionStepId; label: string; stageHint: string }[] = [
   { id: 'connect', label: '1. Connect', stageHint: 'Discover & Understand' },
-  { id: 'offline', label: '2. Offline', stageHint: 'Hands-On Exploration' },
-  { id: 'play', label: '3. Play', stageHint: 'Watch & Guided Practice' },
-  { id: 'challenge', label: '4. Challenge', stageHint: 'Independent Challenge' },
-  { id: 'reflect', label: '5. Reflect', stageHint: 'Explain & Self-Check' },
-  { id: 'artifact', label: '6. Artifact', stageHint: 'Create & Progress' },
+  { id: 'play', label: '2. Play', stageHint: 'Watch & Guided Practice' },
+  { id: 'challenge', label: '3. Challenge', stageHint: 'Independent Challenge' },
+  { id: 'reflect', label: '4. Reflect', stageHint: 'Explain & Self-Check' },
+  { id: 'artifact', label: '5. Artifact', stageHint: 'Create & Progress' },
 ];
-
-function requiresAdultSupervision(config: MissionLessonConfig): boolean {
-  const combined = `${config.offline.summary} ${config.offline.safetyNote}`.toLowerCase();
-  return /electrical|switch|interview|staff|scissors|scale|outdoor|supervis|adult|guardian|teacher permission/.test(
-    combined,
-  );
-}
 
 interface MissionShellProps {
   ctx: MissionContext;
@@ -69,11 +60,11 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
     setLastVisitedRoute,
   } = useProgress();
 
-  const draft = getMissionDraft(config);
+  const savedDraft = getMissionDraft(config);
+  const draft:MissionDraft = savedDraft.activeStep==='offline'?{...savedDraft,activeStep:'play'}:savedDraft;
   const progress = computeMissionProgress(draft, config);
   const mastery = computeMissionMastery(draft, config);
   const preferredCompanion = COMPANIONS[envelope.preferences.companionId];
-  const needsAdult = requiresAdultSupervision(config);
 
   const [showReview, setShowReview] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -91,7 +82,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
 
   const setActiveStep = (step: MissionStepId) => {
     setShowReview(false);
-    updateDraft((prev) => ({ ...prev, activeStep: step }));
+    updateDraft((prev) => ({ ...prev, activeStep: step==='offline'?'play':step }));
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
@@ -105,9 +96,6 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
 
   const isStepDone = (stepId: MissionStepId): boolean => {
     if (stepId === 'connect') return predictionCorrect;
-    if (stepId === 'offline') {
-      return draft.offlineCompleted || draft.offlineObservation.trim().length > 0;
-    }
     const stepTasks = config.worksheet.filter((t) => t.step === stepId);
     if (stepTasks.length === 0) return false;
     return stepTasks.every((t) => {
@@ -117,7 +105,6 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
   };
 
   const tara = getStageMentor('discover');
-  const binni = getStageMentor('practice');
   const kiko = getStageMentor('challenge');
   const nila = getStageMentor('reflect');
 
@@ -372,140 +359,6 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
               </div>
             )}
 
-            {/* Step 2: OFFLINE — Self-Guided Hands-On Activity with Materials & Supervision Tag */}
-            {draft.activeStep === 'offline' && (
-              <section className="card stack-md" aria-labelledby="offline-heading">
-                <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-                  <div className="meta-row">
-                    <span className="pill pill-world">Try it away from your screen</span>
-                    <span className="pill">
-                      Activity time: {formatMinutes(mission.unpluggedMinutes)}
-                    </span>
-                    <span className={`pill ${needsAdult ? 'pill-warn' : 'pill-ok'}`}>
-                      <ShieldCheck size={14} aria-hidden="true" />
-                      <span>
-                        {needsAdult
-                          ? 'Adult supervision recommended'
-                          : 'Try on your own'}
-                      </span>
-                    </span>
-                  </div>
-                  <ReadAloudButton
-                    text={`Offline hands-on activity. ${config.offline.summary}. Materials: ${config.teacher.materials.join(', ')}`}
-                    label="Listen"
-                  />
-                </div>
-
-                <div className="companion-bubble">
-                  <CompanionAvatar companionId={binni.id} expression="demonstrating" size={56} />
-                  <div>
-                    <strong>
-                      {binni.name} · {binni.mentorTitle}
-                    </strong>
-                    <p style={{ marginBottom: 0 }}>{config.offline.summary}</p>
-                  </div>
-                </div>
-
-                <h2 id="offline-heading" style={{ fontSize: '1.25rem', marginBottom: 0 }}>
-                  Explore Offline First
-                </h2>
-
-                <div className="sim-control-card stack-sm">
-                  <strong>Materials needed:</strong>
-                  <ul style={{ margin: '2px 0 0 18px', padding: 0 }}>
-                    {config.teacher.materials.map((m) => (
-                      <li key={m}>{m}</li>
-                    ))}
-                  </ul>
-                  {needsAdult && (
-                    <p style={{ margin: '6px 0 0', fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)' }}>
-                      <strong>If you are learning alone:</strong>{' '}
-                      {config.teacher.noDeviceOption}
-                    </p>
-                  )}
-                </div>
-
-                <div className="banner banner-warn">
-                  <strong>Safety &amp; guidance note:</strong> {config.offline.safetyNote}
-                </div>
-
-                <div className="stack-sm">
-                  <strong>Try each step, then tick it off:</strong>
-                  {config.offline.checklist.map((stepText, idx) => (
-                    <label key={stepText} className="checkbox-row">
-                      <input
-                        type="checkbox"
-                        checked={Boolean(draft.offlineChecklist[idx])}
-                        onChange={(e) => {
-                          const nextList = config.offline.checklist.map((_, i) =>
-                            i === idx ? e.target.checked : Boolean(draft.offlineChecklist[i]),
-                          );
-                          updateDraft((prev) => ({
-                            ...prev,
-                            offlineChecklist: nextList,
-                            offlineCompleted: nextList.some(Boolean),
-                          }));
-                        }}
-                      />
-                      <span>{stepText}</span>
-                    </label>
-                  ))}
-                </div>
-
-                <div className="stack-sm">
-                  <label htmlFor="offline-obs-input" className="form-label">
-                    {config.offline.recordingPrompt}
-                  </label>
-                  <div className="meta-row">
-                    {config.offline.observationChips.map((chip) => (
-                      <button
-                        key={chip}
-                        type="button"
-                        className="btn btn-secondary"
-                        onClick={() =>
-                          updateDraft((prev) => ({
-                            ...prev,
-                            offlineObservation: chip,
-                            offlineCompleted: true,
-                          }))
-                        }
-                      >
-                        {chip}
-                      </button>
-                    ))}
-                  </div>
-                  <textarea
-                    id="offline-obs-input"
-                    className="text-area"
-                    rows={2}
-                    maxLength={280}
-                    placeholder="Record an observation from your hands-on task (no personal names)..."
-                    value={draft.offlineObservation}
-                    onChange={(e) =>
-                      updateDraft((prev) => ({
-                        ...prev,
-                        offlineObservation: e.target.value,
-                        offlineCompleted:
-                          e.target.value.trim().length > 0 || prev.offlineChecklist.some(Boolean),
-                      }))
-                    }
-                  />
-                </div>
-
-                <div className="meta-row no-print">
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => window.print()}
-                  >
-                    <Printer size={18} aria-hidden="true" />
-                    <span>Print activity (optional)</span>
-                  </button>
-                </div>
-              </section>
-            )}
-
-            {/* Step 3: STAGE C (WATCH & LEARN) + STAGE D (GUIDED PRACTICE) — Led by Binni */}
             {draft.activeStep === 'play' && (
               <div className="stack-md">
                 <WatchAndLearnCard
@@ -592,7 +445,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                     </strong>
                     <p style={{ marginBottom: 0, fontSize: 'var(--text-sm)' }}>
                       {draft.activeStep === 'reflect'
-                        ? 'Tell me what you discovered in your own words. Your teacher can read your ideas later.'
+                        ? 'Tell me what you discovered in your own words. Save your own ideas.'
                         : 'Make something that shows what you learned. You can save it in My work.'}
                     </p>
                   </div>

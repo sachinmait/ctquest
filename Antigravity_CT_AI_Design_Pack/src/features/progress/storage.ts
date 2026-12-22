@@ -63,6 +63,7 @@ export interface UserPreferences {
   contrastMode: ContrastMode;
   reducedMotion: boolean;
   audioEnabled: boolean;
+  journeyMode?: 'guided' | 'free';
 }
 
 export interface ProgressEnvelope {
@@ -229,6 +230,7 @@ export function createDefaultEnvelope(guestMode = false): ProgressEnvelope {
       contrastMode: 'standard',
       reducedMotion: false,
       audioEnabled: false,
+      journeyMode: 'guided',
     },
     progress: {},
     drafts: {},
@@ -281,6 +283,7 @@ export function loadLocalEnvelope(): { envelope: ProgressEnvelope; status: Stora
       envelope: {
         ...parsed,
         alias: sanitizeAlias(parsed.alias),
+        preferences: {...parsed.preferences,journeyMode:parsed.preferences.journeyMode==='free'?'free':'guided'},
         arcadeProgress: sanitizeArcadeProgress(parsed.arcadeProgress),
         studioDrafts: sanitizeStudioDrafts(parsed.studioDrafts),
         adventureDrafts: sanitizeAdventureDrafts(parsed.adventureDrafts),

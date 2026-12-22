@@ -28,7 +28,7 @@ export function ReflectionTask({
         passed: false,
         assisted: false,
         feedback:
-          'Choose a starter sentence, type a short reason, or check "Explained aloud to teacher" before saving.',
+          'Choose a starter sentence, or type a short reason before saving.',
         status: 'needs-revision',
       });
       return;
@@ -37,7 +37,7 @@ export function ReflectionTask({
       passed: true,
       assisted: false,
       feedback:
-        'Reflection saved in your notebook! Open-response reflections are marked Review Pending until a teacher or facilitator reviews them.',
+        'Your idea is saved. There is no automatic score for this explanation.',
       status: 'review-pending',
     });
   };
@@ -53,7 +53,7 @@ export function ReflectionTask({
             }`}
           >
             {checkRecord.status === 'review-pending'
-              ? 'Saved · Teacher Review Pending'
+              ? 'Idea saved'
               : 'Needs Input'}
           </span>
         )}
@@ -64,8 +64,7 @@ export function ReflectionTask({
       </h3>
 
       <p style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)', marginBottom: 0 }}>
-        No typing required in Grade 3! Pick a starter card below, add your own words if you like, or
-        explain aloud to your teacher.
+        Pick a starter card below. You can add your own words if you like.
       </p>
 
       {/* Tap-to-pick starter cards */}
@@ -112,21 +111,11 @@ export function ReflectionTask({
         />
       </div>
 
-      {/* Option 3: Teacher-observed oral explanation */}
-      <label className="checkbox-row">
-        <input
-          type="checkbox"
-          checked={value.teacherObserved}
-          onChange={(e) => onChange({ ...value, teacherObserved: e.target.checked })}
-        />
-        <span>Option 3: I explained my reason aloud to my teacher or partner in class.</span>
-      </label>
-
       {/* Transparent Rubric Checklist */}
       <div className="banner">
         <ClipboardCheck size={20} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
         <div>
-          <strong>What makes a strong reflection (Teacher Rubric):</strong>
+          <strong>What makes a strong explanation:</strong>
           <ul style={{ margin: '6px 0 0', paddingLeft: 20 }}>
             {task.rubric.map((item) => (
               <li key={item}>{item}</li>

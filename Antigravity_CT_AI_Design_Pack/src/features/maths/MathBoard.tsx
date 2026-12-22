@@ -1,3 +1,5 @@
+import {SpatialStage} from '@/features/spatial/SpatialStage';
+import {mathModel,mathAction} from '@/features/spatial/models';
 import {useState} from 'react';
 import {ArrowUp,ArrowDown,ArrowLeft,ArrowRight,RotateCw,RotateCcw,Undo2,Flag,Box} from 'lucide-react';
 import {type Challenge,type Attempt,type Slots,type Visual,type Move,type PourAction,moveTo,pathResult,pourState,POUR_ACTIONS} from './engine';
@@ -37,7 +39,7 @@ function PaintGrid({c,a,change}:{c:Extract<Challenge,{kind:'paint'}>;a:Attempt;c
  return <div className="math-grid-pair"><div><h3>Source design</h3>{grid(true)}</div><div><h3>Your design</h3>{grid(false)}<small>{c.operation}</small></div></div>;
 }
 const moves:{id:Move;label:string;Icon:typeof ArrowUp}[]=[{id:'up',label:'Up',Icon:ArrowUp},{id:'left',label:'Left',Icon:ArrowLeft},{id:'down',label:'Down',Icon:ArrowDown},{id:'right',label:'Right',Icon:ArrowRight}];
-export function MathBoard({c,a,change}:{c:Challenge;a:Attempt;change:Change}){
+function MathBoard2D({c,a,change}:{c:Challenge;a:Attempt;change:Change}){
  const [notice,setNotice]=useState('');
  if(c.kind==='slots')return <div className="math-slot-board"><div className="math-visual"><SlotVisual c={c} values={a.values}/></div><div className="math-fields">{c.fields.map((f,i)=><fieldset className="math-field" key={i}><legend>{f.label}</legend>{f.options.length<=6?<div className="math-options">{f.options.map((o,j)=><button className="btn btn-secondary" type="button" key={o} data-field={i} data-option={j} aria-pressed={a.values[i]===j} onClick={()=>change({values:a.values.map((n,k)=>k===i?j:n)})}>{o}</button>)}</div>:<select aria-label={f.label} data-field={i} value={a.values[i]} className="select-input" onChange={e=>change({values:a.values.map((n,k)=>k===i?Number(e.target.value):n)})}><option value={-1}>Choose…</option>{f.options.map((o,j)=><option key={o} value={j}>{o}</option>)}</select>}</fieldset>)}</div></div>;
  if(c.kind==='paint')return <PaintGrid c={c} a={a} change={change}/>;
@@ -45,3 +47,5 @@ export function MathBoard({c,a,change}:{c:Challenge;a:Attempt;change:Change}){
  if(c.kind==='pour'){const amount=pourState(c,a.pours);const labels:Record<PourAction,string>={fillA:'Fill A',fillB:'Fill B',emptyA:'Empty A',emptyB:'Empty B',AB:'Pour A into B',BA:'Pour B into A'};return <div className="math-pour"><div className="math-jugs">{c.capacity.map((n,i)=><div key={i}><strong>Jug {i===0?'A':'B'} · {amount[i]} / {n} L</strong><div className="math-jug" role="img" aria-label={amount[i]+' of '+n+' litres'}><span style={{height:(amount[i]!/n*100)+'%'}}/></div></div>)}</div><p role="status">Target: {c.target} L in either jug. {a.pours.length} transfers or actions.</p><div className="math-actions">{POUR_ACTIONS.map(id=><button type="button" className="btn btn-secondary" data-pour={id} key={id} disabled={a.pours.length>=40} onClick={()=>change({pours:[...a.pours,id]})}>{labels[id]}</button>)}<button type="button" className="btn btn-secondary" disabled={!a.pours.length} onClick={()=>change({pours:a.pours.slice(0,-1)})}><Undo2 size={18}/> Undo</button></div></div>;}
  return <div className="math-pairs-wrap"><div className="math-pairs" style={{gridTemplateColumns:`repeat(${c.right.length+1}, minmax(46px,1fr))`}}><span/><>{c.right.map(x=><strong key={x}>{x}</strong>)}</>{c.left.map((x,i)=><div className="math-pair-row" key={x}><strong>{x}</strong>{c.right.map((y,j)=>{const n=i*c.right.length+j;return <button type="button" className="btn btn-secondary" data-pair={n} key={y} aria-label={x+' with '+y} aria-pressed={a.pairs.includes(n)} onClick={()=>change({pairs:a.pairs.includes(n)?a.pairs.filter(v=>v!==n):[...a.pairs,n]})}>{a.pairs.includes(n)?'✓':'+'}</button>;})}</div>)}</div><p>{a.pairs.length} pairs selected</p></div>;
 }
+
+export function MathBoard({c,a,change}:{c:Challenge;a:Attempt;change:Change}){const model=mathModel(c,a);const board=<MathBoard2D c={c} a={a} change={change}/>;return model?<SpatialStage model={model} onAction={id=>{const patch=mathAction(c,a,id);if(patch)change(patch);}}>{board}</SpatialStage>:board;}

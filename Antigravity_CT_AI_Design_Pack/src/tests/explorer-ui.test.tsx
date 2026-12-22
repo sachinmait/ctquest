@@ -19,7 +19,7 @@ vi.mock('@/features/universe/explorerScene',async(importOriginal)=>{
 describe('Explorer user interface (renderer mocked, real learning routes)',()=>{
  it('selects outfits, supports keyboard direction and shows actual Grade 5 mentor game links',async()=>{
   fixture.fail=false;const user=userEvent.setup(),onSelect=vi.fn();
-  render(<ProgressProvider><MemoryRouter><WorldMap grade={5} selected="tech" onSelect={onSelect} finished={[]}/></MemoryRouter></ProgressProvider>);
+  render(<ProgressProvider><MemoryRouter><WorldMap inlineGames={false} grade={5} selected="tech" onSelect={onSelect} finished={[]}/></MemoryRouter></ProgressProvider>);
   await user.click(screen.getByRole('button',{name:'Walk with explorer'}));
   const walk=await screen.findByTestId('walk-world');
   await user.click(await within(walk).findByRole('button',{name:'Cosmic'}));expect(fixture.outfit).toHaveBeenCalledWith(2);
@@ -33,6 +33,23 @@ describe('Explorer user interface (renderer mocked, real learning routes)',()=>{
   await user.click(within(walk).getByRole('button',{name:'Walk to Nature Reserve'}));expect(within(walk).getByRole('heading',{name:'Nila · Nature Reserve'})).toBeVisible();
   await user.click(within(walk).getByRole('button',{name:'Open trail'}));expect(onSelect).toHaveBeenCalledWith('twau');
   await user.click(screen.getByRole('button',{name:'Map'}));expect(fixture.dispose).toHaveBeenCalled();expect(screen.getByRole('button',{name:'Visit Puzzle Plaza · Maths Quest'})).toBeVisible();
+ });
+ it('opens an actual game within a world and returns to the same mentor',{timeout:15000},async()=>{
+  fixture.fail=false;const user=userEvent.setup();
+  const original=HTMLDialogElement.prototype.showModal,close=HTMLDialogElement.prototype.close;
+  HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
+  HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
+  try{
+   render(<ProgressProvider><MemoryRouter><WorldMap grade={5} selected="tech" onSelect={vi.fn()} finished={[]}/></MemoryRouter></ProgressProvider>);
+   await user.click(screen.getByRole('button',{name:'Walk with explorer'}));
+   const walk=await screen.findByTestId('walk-world');
+   await user.click(within(walk).getByRole('button',{name:'Walk to Robot Observatory'}));
+   await user.click(within(walk).getByRole('button',{name:'Play here'}));
+   const modal=await screen.findByRole('dialog',{}, {timeout:10000});
+   expect(within(modal).getByRole('button',{name:'Test my setup'})).toBeInTheDocument();
+   await user.click(within(modal).getByRole('button',{name:'Back to island'}));
+   expect(within(walk).getByRole('heading',{name:'Tara · Robot Observatory'})).toBeVisible();
+  }finally{HTMLDialogElement.prototype.showModal=original;HTMLDialogElement.prototype.close=close;}
  });
  it('returns to equivalent 2D destinations on renderer failure',async()=>{
   fixture.fail=true;const user=userEvent.setup();

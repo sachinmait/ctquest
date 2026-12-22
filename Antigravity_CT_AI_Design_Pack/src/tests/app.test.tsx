@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -20,19 +20,21 @@ describe('Phase 1 App Navigation & Companion Preferences', () => {
     window.localStorage.clear();
   });
 
-  it('renders Quest Trail home with 2 active grade worlds and switchable companions', async () => {
+  it('offers grades and journey modes without learner navigation on the homepage', async () => {
     const user = userEvent.setup();
-    renderRoute('/');
-
-    expect(screen.getByRole('heading', { name: /What will you discover today/i })).toBeInTheDocument();
-    expect(screen.getByText('Nature & Logic Explorers')).toBeInTheDocument();
-    expect(screen.getByText('Code & Pattern Builders')).toBeInTheDocument();
-    expect(screen.queryByText('Data & AI Investigators')).not.toBeInTheDocument();
-    expect(screen.queryByText('Responsible AI Innovators')).not.toBeInTheDocument();
-
-    const kikoButton = screen.getByRole('button', { name: /Kiko/i });
-    await user.click(kikoButton);
-    expect(kikoButton).toHaveAttribute('aria-pressed', 'true');
+    const {container}=renderRoute('/');
+    expect(screen.getByRole('heading',{name:/What will you discover today/i})).toBeVisible();
+    for(const grade of [3,4,5])expect(screen.getByRole('button',{name:'Grade '+grade})).toBeVisible();
+    expect(container.querySelector('.quest-shell')).toHaveAttribute('data-landing','true');
+    expect(screen.queryByRole('link',{name:'My learning path'})).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button',{name:/Free explore/i}));
+    expect(screen.getByRole('button',{name:/Free explore/i})).toHaveAttribute('aria-pressed','true');
+    await user.click(screen.getByRole('link',{name:/Enter my world/}));
+    expect(container.querySelector('.quest-shell')).toHaveAttribute('data-landing','false');
+    expect(screen.getByRole('link',{name:'My learning path'})).toBeInTheDocument();
+    await user.click(screen.getByRole('link',{name:'CT Quest home'}));
+    expect(container.querySelector('.quest-shell')).toHaveAttribute('data-landing','true');
+    expect(screen.queryByRole('link',{name:'My learning path'})).not.toBeInTheDocument();
   });
 
   it('navigates a grade world through its four units and opens a mission', async () => {
@@ -48,7 +50,7 @@ describe('Phase 1 App Navigation & Companion Preferences', () => {
   it('renders playable MissionShell across all 4 grades (Grades 3–6, 59/59) and friendly 404 on invalid IDs', () => {
     renderRoute('/mission/G3-U1-M1');
     expect(screen.getByRole('heading', { name: 'Everyday Algorithms' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /3\. Play/i })).toBeInTheDocument();
+    expect(within(screen.getByRole('navigation',{name:'Mission steps'})).getByRole('button', { name: /2\. Play/i })).toBeInTheDocument();
 
     renderRoute('/mission/G4-U2-M1');
     expect(screen.getByRole('heading', { name: 'Binary Basics' })).toBeInTheDocument();
@@ -66,14 +68,9 @@ describe('Phase 1 App Navigation & Companion Preferences', () => {
     expect(screen.getByRole('heading', { name: /Mission ID not found/i })).toBeInTheDocument();
   });
 
-  it('filters Teacher Guide by grade and unit', async () => {
-    const user = userEvent.setup();
+  it('redirects a legacy teacher route to the clean homepage', () => {
     renderRoute('/teacher');
-
-    expect(screen.getByText(/Showing 32 of 32 mission blocks/i)).toBeInTheDocument();
-    await user.click(screen.getByLabelText(/Include archived Grades 5–6/i));
-    expect(screen.getByText(/Showing 59 of 59 mission blocks/i)).toBeInTheDocument();
-    await user.selectOptions(screen.getByLabelText(/Filter by grade/i), '6');
-    expect(screen.getByText(/Showing 14 of 59 mission blocks/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading',{name:/What will you discover today/i})).toBeVisible();
+    expect(screen.queryByRole('heading',{name:/Teacher Guide/i})).not.toBeInTheDocument();
   });
 });

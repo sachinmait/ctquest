@@ -360,7 +360,7 @@ export function FairnessLabTask({
       {/* Limitations Note */}
       <div className="form-field" style={{ marginBottom: 0 }}>
         <label htmlFor={`fair-note-${task.id}`} className="form-label">
-          Limitations & Uncertainty Log (Teacher reviewed): Even if your model exceeds{' '}
+          What might affect your result? Even if your model exceeds{' '}
           {task.config.goalAccuracyPercent}%, what unseen fruit conditions could still trick it?
         </label>
         <textarea
